@@ -390,7 +390,7 @@ export default function SupplierProfileClient({
                     <AvailabilityCalendar supplierId={supplier.id} />
                   </div>
                   <p className="mt-5 border-t border-border pt-4 text-center text-sm text-text-muted">
-                    הפגישה נמשכת כ־60 דקות · וידאו, טלפון או פנים אל פנים
+                    הפגישה נמשכת כ־60 דקות · שיחת וידאו או טלפון
                   </p>
                 </div>
               </section>
@@ -463,7 +463,7 @@ export default function SupplierProfileClient({
                   <div className="space-y-2 border-t border-border pt-4 text-sm leading-relaxed text-text-muted">
                     <p>
                       הקשר הראשון עם הספק נעשה דרך פגישת היכרות. לאחר אישור הפגישה תקבלו את
-                      פרטי הקשר ומקום המפגש.
+                      פרטי הקשר של הספק.
                     </p>
                     <p className="font-semibold text-text-main">הפגישה חינמית ואינה מחייבת בחירה</p>
                   </div>

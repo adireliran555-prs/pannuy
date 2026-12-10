@@ -4,7 +4,7 @@ import { use, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import useSWR from "swr";
 import Image from "next/image";
-import { Video, Phone, Users, ChevronRight, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { Video, Phone, ChevronRight, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import StepProgress from "@/components/ui/StepProgress";
 import Spinner from "@/components/ui/Spinner";
@@ -18,7 +18,6 @@ import { CATEGORY_LABELS_SINGULAR as CATEGORY_LABELS } from "@/lib/categories";
 const MEETING_TYPE_ENUM: Record<string, string> = {
   video: "VIDEO",
   phone: "PHONE",
-  "in-person": "IN_PERSON",
 };
 
 const PLACEHOLDER_PHOTO =
@@ -83,18 +82,11 @@ const MEETING_TYPES = [
     icon: Phone,
     sub: "שיחה ישירה",
   },
-  {
-    id: "in-person",
-    label: "פגישה פנים אל פנים",
-    icon: Users,
-    sub: "מקום לתיאום",
-  },
 ];
 
 const MEETING_TYPE_LABELS: Record<string, string> = {
   video: "שיחת וידאו",
   phone: "שיחת טלפון",
-  "in-person": "פגישה פנים אל פנים",
 };
 
 interface PageProps {

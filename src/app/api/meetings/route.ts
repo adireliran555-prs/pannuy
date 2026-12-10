@@ -15,7 +15,8 @@ const createSchema = z
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     startTime: z.string().regex(timeRe),
     endTime: z.string().regex(timeRe),
-    meetingType: z.enum(MeetingType).optional(),
+    // New meetings are video or phone only; IN_PERSON stays in the enum for old rows.
+    meetingType: z.enum([MeetingType.VIDEO, MeetingType.PHONE]).optional(),
     notes: z.string().max(2000).optional().nullable(),
   })
   .refine((v) => v.endTime > v.startTime, { path: ["endTime"] });
