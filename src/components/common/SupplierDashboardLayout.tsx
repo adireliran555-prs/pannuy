@@ -52,14 +52,14 @@ export default function SupplierDashboardLayout({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="flex gap-8">
           {/* Sidebar */}
-          <aside className="hidden sm:block w-56 flex-shrink-0">
-            <div className="bg-white rounded-2xl border border-border p-4 sticky top-24">
-              <div className="mb-4 px-2 pb-3 border-b border-border">
-                <div className="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center text-primary-strong font-black text-lg mb-2">
+          <aside className="hidden sm:block w-56 shrink-0">
+            <div className="sticky top-24 rounded-2xl border border-border bg-white p-3">
+              <div className="mb-3 border-b border-border px-2 pb-4 pt-1">
+                <div className="font-display mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary-wash text-xl font-bold text-primary-strong">
                   {supplierInitial || "ס"}
                 </div>
-                <h2 className="font-bold text-text-main text-base">פאנל הספקים</h2>
-                <p className="text-text-muted text-xs">ניהול העסק שלכם</p>
+                <h2 className="text-lg font-bold leading-tight text-text-main">פאנל הספקים</h2>
+                <p className="text-xs text-text-muted">ניהול העסק שלכם</p>
                 {isAdmin && (
                   <Link href="/admin" className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary-strong underline">
                     <Shield className="h-3.5 w-3.5" /> פאנל ניהול
@@ -73,14 +73,15 @@ export default function SupplierDashboardLayout({
                     <Link
                       key={href}
                       href={href}
+                      aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition",
+                        "pressable flex h-11 items-center gap-3 rounded-xl px-3 text-sm",
                         isActive
-                          ? "bg-primary-light text-primary-dark"
-                          : "text-text-muted hover:bg-gray-50 hover:text-text-main"
+                          ? "bg-primary-wash font-bold text-primary-dark"
+                          : "font-medium text-text-muted hover:bg-surface hover:text-text-main"
                       )}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-4 w-4" strokeWidth={isActive ? 2.25 : 1.75} />
                       {label}
                     </Link>
                   );
@@ -88,7 +89,7 @@ export default function SupplierDashboardLayout({
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-text-muted hover:bg-red-50 hover:text-red-600 mt-2 border-t border-border pt-4"
+                  className="mt-2 flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium text-text-muted hover:bg-danger-light hover:text-danger"
                 >
                   <LogOut className="h-4 w-4" />
                   התנתקות
@@ -98,28 +99,34 @@ export default function SupplierDashboardLayout({
           </aside>
 
           {/* Main content */}
-          <main className="flex-1 min-w-0">
+          <main className="flex-1 min-w-0 pb-6 sm:pb-0">
             {children}
           </main>
         </div>
       </div>
-      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-border shadow-[0_-8px_24px_rgba(15,23,42,0.08)]">
-        <div className="grid grid-cols-5 px-1 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+      <nav aria-label="ניווט ספקים" className="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border/70 bg-white/92 backdrop-blur-md">
+        <div className="grid grid-cols-5 pb-[env(safe-area-inset-bottom)]">
           {MOBILE_NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href === "/supplier/dashboard" && pathname === "/supplier/analytics");
             return (
               <Link
                 key={href}
                 href={href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "min-w-0 flex flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-bold transition",
-                  isActive
-                    ? "bg-primary-light text-primary-dark"
-                    : "text-text-muted"
+                  "pressable relative flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 px-1",
+                  isActive ? "text-primary-strong" : "text-text-muted"
                 )}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span className="max-w-full truncate">{label}</span>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute top-0 h-0.5 w-8 rounded-full bg-primary-strong transition-opacity duration-200",
+                    isActive ? "opacity-100" : "opacity-0"
+                  )}
+                />
+                <Icon className="h-5 w-5 shrink-0" strokeWidth={isActive ? 2.25 : 1.75} />
+                <span className={cn("max-w-full truncate text-[11px]", isActive ? "font-bold" : "font-medium")}>{label}</span>
               </Link>
             );
           })}

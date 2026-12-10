@@ -66,29 +66,44 @@ export default function VideoRoom({ roomName, displayName, backHref, title, subt
   }, [roomName, displayName]);
 
   return (
-    <div className="h-screen flex flex-col bg-black text-white">
-      <header className="flex items-center justify-between gap-3 px-4 py-3 bg-neutral-900 border-b border-neutral-800">
-        <div className="min-w-0">
-          <h1 className="font-bold text-base truncate flex items-center gap-2">
-            <Video className="h-4 w-4 text-primary-strong" />
-            {title}
-          </h1>
-          <p className="text-xs text-neutral-400 truncate">{subtitle}</p>
+    <div className="relative flex h-dvh flex-col bg-ink text-white">
+      <header className="flex items-center justify-between gap-3 border-b border-white/10 bg-ink px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <span
+            aria-hidden
+            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary"
+          >
+            <Video className="h-[18px] w-[18px]" />
+          </span>
+          <div className="min-w-0">
+            <h1 className="truncate text-lg font-bold leading-tight">{title}</h1>
+            <p className="tnum truncate text-xs text-white/60">{subtitle}</p>
+          </div>
         </div>
         <Link
           href={backHref}
-          className="flex items-center gap-1 text-sm font-semibold text-neutral-200 hover:text-white flex-shrink-0"
+          className="pressable flex h-11 flex-shrink-0 items-center gap-1.5 rounded-full border border-white/20 px-4 text-sm font-semibold text-white hover:border-white/50"
         >
+          <ArrowRight className="h-4 w-4" />
           חזרה
-          <ArrowRight className="h-4 w-4 rtl:rotate-180" />
         </Link>
       </header>
-      <div ref={containerRef} className="flex-1 min-h-0" />
+      <div ref={containerRef} className="min-h-0 flex-1 bg-ink-soft" />
       {failed && (
-        <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
-          <p className="text-sm text-neutral-200">
+        <div
+          role="alert"
+          className="absolute inset-x-0 bottom-0 top-16 flex flex-col items-center justify-center gap-4 p-6 text-center"
+        >
+          <p className="max-w-xs leading-relaxed text-white/85">
             לא ניתן לטעון את חדר הוידאו. בדקו את החיבור לאינטרנט ונסו לרענן.
           </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 font-bold text-ink hover:bg-primary-light"
+          >
+            רעננו את הדף
+          </button>
         </div>
       )}
     </div>

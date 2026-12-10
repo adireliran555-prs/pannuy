@@ -37,7 +37,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           className={cn(
             "w-full h-12 rounded-xl border px-4 text-base transition-[border-color,box-shadow] duration-200",
             "bg-white text-text-main placeholder:text-text-muted",
-            "border-border-strong/70 hover:border-border-strong focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15",
+            "border-border-strong/70 hover:border-border-strong focus:outline-none focus-visible:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15",
             "disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-surface",
             error && "border-danger focus:border-danger focus:ring-danger/15",
             ltr && "text-left",

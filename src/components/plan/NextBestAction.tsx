@@ -4,7 +4,8 @@ import Link from "next/link";
 import type { PlanItemDTO } from "@/types/event";
 import { PLAN_PYRAMID, getPyramidStep } from "@/lib/event-planning";
 import { CATEGORY_LABELS, CATEGORY_LABELS_SINGULAR } from "@/lib/categories";
-import Button from "@/components/ui/Button";
+import { ArrowLeft } from "lucide-react";
+import CategoryIcon from "./CategoryIcon";
 
 interface NextBestActionProps {
   items: PlanItemDTO[];
@@ -39,19 +40,29 @@ export default function NextBestAction({ items }: NextBestActionProps) {
   const singular = CATEGORY_LABELS_SINGULAR[item.category] ?? label;
 
   return (
-    <div className="rounded-2xl border border-primary/30 bg-gradient-to-br from-primary-light to-accent-warm p-6 shadow-[var(--shadow-card)]">
-      <p className="text-xs font-black uppercase tracking-widest text-primary-strong">
-        הצעד הבא שלכם
-      </p>
-      <p className="mt-2 text-xl font-black text-text-main">
-        {step?.emoji} {label}
-      </p>
-      {step?.tagline && (
-        <p className="mt-1 text-sm text-text-muted">{step.tagline}</p>
-      )}
-      <Link href={`/plan/${item.category}`} className="mt-4 inline-block">
-        <Button variant="primary">בואו נבחר {singular}</Button>
+    <section
+      aria-label="הצעד הבא שלכם"
+      className="rounded-2xl bg-ink p-5 text-white shadow-[var(--shadow-card-hover)] sm:p-6"
+    >
+      <div className="flex items-start gap-4">
+        <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary">
+          <CategoryIcon category={item.category} className="h-6 w-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-white/70">הצעד הבא שלכם</p>
+          <h2 className="mt-0.5 text-2xl font-bold leading-tight">{label}</h2>
+          {step?.tagline && (
+            <p className="mt-1.5 text-sm leading-relaxed text-white/75">{step.tagline}</p>
+          )}
+        </div>
+      </div>
+      <Link
+        href={`/plan/${item.category}`}
+        className="pressable group mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-7 font-bold text-ink hover:bg-primary-light sm:w-auto"
+      >
+        בואו נבחר {singular}
+        <ArrowLeft className="h-4 w-4 transition-[translate] duration-200 group-hover:-translate-x-1" />
       </Link>
-    </div>
+    </section>
   );
 }

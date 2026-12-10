@@ -136,19 +136,20 @@ export default function SupplierLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-rose-50 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_0%,#F3E4D0_0%,transparent_60%)]" />
+      <div className="relative w-full max-w-md">
+        <div className="rise text-center mb-8">
           <TopEventsLogo href="/" size="lg" />
           <p className="text-text-muted text-sm mt-1">פאנל ספקים</p>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-xl p-8 space-y-6">
+        <div className="rise bg-white rounded-3xl border border-border shadow-[var(--shadow-card-hover)] p-6 sm:p-8 space-y-6" style={{ "--i": 1 } as React.CSSProperties}>
           {stage === "form" ? (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">
-                  כניסה לפאנל הספקים 📸
+                <h1 className="text-2xl font-bold text-text-main">
+                  כניסה לפאנל הספקים
                 </h1>
                 <p className="text-text-muted text-sm mt-1">
                   הכניסו את מספר הטלפון שלכם
@@ -175,7 +176,7 @@ export default function SupplierLoginPage() {
 
               <p className="text-center text-sm text-text-muted">
                 עדיין לא נרשמתם?{" "}
-                <Link href="/supplier/join" className="text-primary-strong font-semibold">
+                <Link href="/supplier/join" className="text-primary-strong font-semibold underline">
                   הצטרפו ל־{BRAND_NAME}
                 </Link>
               </p>
@@ -183,7 +184,7 @@ export default function SupplierLoginPage() {
           ) : (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">אימות 📱</h1>
+                <h1 className="text-2xl font-bold text-text-main">אימות</h1>
                 <p className="text-text-muted text-sm mt-1">
                   הזינו את קוד האימות שנשלח ל־
                   <span dir="ltr" className="font-semibold text-text-main">
@@ -194,9 +195,9 @@ export default function SupplierLoginPage() {
 
               <div className="flex flex-col items-center gap-4 py-4">
                 {devOtp && (
-                  <div className="w-full text-center bg-amber-50 border-2 border-amber-300 rounded-xl px-4 py-3 text-sm text-amber-900 space-y-1">
+                  <div className="w-full text-center bg-warning-light border border-warning/25 rounded-xl px-4 py-3 text-sm text-warning space-y-1">
                     <p className="font-bold">הקוד שלכם:</p>
-                    <p dir="ltr" className="font-black tracking-[0.3em] text-2xl">
+                    <p dir="ltr" className="tnum font-bold tracking-[0.3em] text-2xl">
                       {devOtp}
                     </p>
                   </div>
@@ -210,7 +211,7 @@ export default function SupplierLoginPage() {
                   autoFocus
                 />
                 {isLoading && (
-                  <p className="text-sm text-text-muted animate-pulse">מאמת…</p>
+                  <p role="status" className="text-sm text-text-muted">מאמת…</p>
                 )}
               </div>
 
@@ -247,9 +248,9 @@ export default function SupplierLoginPage() {
           )}
         </div>
 
-        <p className="text-center text-xs text-text-muted mt-6">
+        <p className="text-center text-sm text-text-muted mt-6">
           לקוחות?{" "}
-          <Link href="/start" className="text-primary-strong font-semibold">
+          <Link href="/start" className="text-primary-strong font-semibold underline">
             כניסה ללקוחות
           </Link>
         </p>

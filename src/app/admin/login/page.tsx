@@ -66,14 +66,14 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-slate-50 to-amber-50">
-      <div className="w-full max-w-sm bg-white rounded-3xl shadow-xl border border-border p-8">
-        <div className="flex items-center justify-center mb-6">
-          <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
-            <Shield className="h-7 w-7 text-primary-strong" />
-          </div>
+    <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-10">
+      <div className="rise w-full max-w-sm rounded-3xl border border-border bg-white p-7 shadow-[var(--shadow-card-hover)] sm:p-8">
+        <div className="mb-5 flex justify-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-primary">
+            <Shield className="h-6 w-6" />
+          </span>
         </div>
-        <h1 className="text-2xl font-black text-text-main text-center">פאנל ניהול</h1>
+        <h1 className="text-center text-3xl font-bold text-text-main">פאנל ניהול</h1>
         <p className="text-text-muted text-sm text-center mt-1 mb-6">
           {step === "phone" ? "התחברו עם הטלפון שלכם" : <>הזינו את הקוד שנשלח ל־<span dir="ltr">{phone}</span></>}
         </p>
@@ -112,10 +112,10 @@ export default function AdminLoginPage() {
                 if (v.length === 6) verify(v);
               }}
             />
-            {error && <p className="text-sm text-red-600 text-center">{error}</p>}
+            {error && <p role="alert" className="text-center text-sm font-medium text-danger">{error}</p>}
             <button
               type="button"
-              className="w-full text-sm text-text-muted hover:text-text-main"
+              className="flex min-h-11 w-full items-center justify-center rounded-full text-sm font-semibold text-text-muted hover:bg-primary-wash hover:text-text-main"
               onClick={() => { setStep("phone"); setOtp(""); setError(null); }}
             >
               חזרה

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { RotateCcw } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 export default function ErrorPage({
@@ -16,22 +17,23 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
-      <div className="w-full max-w-md text-center space-y-4 bg-white rounded-3xl border border-border shadow-[var(--shadow-card)] p-8">
-        <div className="text-5xl" aria-hidden="true">😕</div>
-        <h1 className="text-2xl font-black text-text-main">משהו השתבש</h1>
-        <p className="text-text-muted text-sm">נסו לרענן את הדף. אם הבעיה נמשכת, חזרו לדף הבית.</p>
+    <div className="flex min-h-[70vh] items-center justify-center px-6 py-16">
+      <div className="rise w-full max-w-md">
+        <h1 className="text-3xl font-bold text-text-main sm:text-4xl">משהו השתבש</h1>
+        <p className="mt-3 leading-relaxed text-text-muted">
+          נסו לרענן את הדף. אם הבעיה נמשכת, חזרו לדף הבית.
+        </p>
         {error.digest && (
-          <p className="text-xs text-text-muted" dir="ltr">
-            קוד שגיאה: {error.digest}
+          <p className="mt-4 text-xs text-text-muted">
+            קוד שגיאה: <span className="tnum" dir="ltr">{error.digest}</span>
           </p>
         )}
-        <div className="flex flex-col sm:flex-row gap-3 pt-2">
-          <Button fullWidth onClick={reset}>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button onClick={reset} size="lg" leftIcon={<RotateCcw className="h-4 w-4" />}>
             נסו שוב
           </Button>
-          <Link href="/" className="w-full">
-            <Button variant="secondary" fullWidth>
+          <Link href="/">
+            <Button variant="secondary" size="lg" fullWidth>
               לדף הבית
             </Button>
           </Link>

@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import AdminLayout from "@/components/common/AdminLayout";
 import ReferralsTable from "./ReferralsTable";
+import { AdminPageHeader } from "../_ui";
 import { ReferralStatus } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
@@ -56,28 +57,21 @@ export default async function AdminReferralsPage() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-black text-text-main">הפניות (Leads)</h1>
-          <p className="text-sm text-text-muted">
-            מעקב אחר כל הפנייה שאנחנו עושים — מהקשר הראשון ועד התוצאה.
-          </p>
-        </div>
+      <AdminPageHeader
+        title="הפניות (Leads)"
+        context="מעקב אחר כל הפנייה שאנחנו עושים, מהקשר הראשון ועד התוצאה."
+      />
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {stats.map((s) => (
-            <div
-              key={s.label}
-              className="bg-white rounded-2xl border border-border p-4 text-center"
-            >
-              <div className="text-2xl font-black text-text-main">{s.value}</div>
-              <div className="text-xs text-text-muted mt-1">{s.label}</div>
-            </div>
-          ))}
-        </div>
+      <dl className="mb-6 grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-white sm:grid-cols-3 lg:grid-cols-6">
+        {stats.map((s) => (
+          <div key={s.label} className="-mb-px -me-px border-b border-e border-border/70 px-4 py-4">
+            <dt className="text-xs text-text-muted">{s.label}</dt>
+            <dd className="font-display tnum mt-1 text-2xl font-bold text-text-main">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
 
-        <ReferralsTable initialRows={rows} />
-      </div>
+      <ReferralsTable initialRows={rows} />
     </AdminLayout>
   );
 }

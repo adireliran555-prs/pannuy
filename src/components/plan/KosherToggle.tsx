@@ -15,7 +15,7 @@ const OPTIONS: { value: boolean; label: string }[] = [
 /** Yes/no segmented control for the kosher requirement. */
 export default function KosherToggle({ value, onChange }: KosherToggleProps) {
   return (
-    <div className="flex rounded-xl border border-border bg-white p-1">
+    <div className="flex gap-1 rounded-full bg-[#F1EBE2] p-1">
       {OPTIONS.map((opt) => {
         const active = value === opt.value;
         return (
@@ -25,8 +25,10 @@ export default function KosherToggle({ value, onChange }: KosherToggleProps) {
             aria-pressed={active}
             onClick={() => onChange(opt.value)}
             className={cn(
-              "flex-1 min-h-11 rounded-lg py-2 text-sm font-semibold transition-colors duration-200",
-              active ? "bg-primary-strong text-white" : "text-text-muted"
+              "min-h-11 flex-1 rounded-full py-2 text-sm font-semibold",
+              active
+                ? "bg-white text-text-main shadow-[var(--shadow-card)]"
+                : "text-text-muted hover:text-text-main"
             )}
           >
             {opt.label}

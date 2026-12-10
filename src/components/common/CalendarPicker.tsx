@@ -98,20 +98,20 @@ export default function CalendarPicker({
           onClick={prevMonth}
           type="button"
           disabled={!canGoPrev}
-          className="p-2 rounded-full hover:bg-primary-light transition-colors text-text-muted disabled:opacity-30 disabled:pointer-events-none"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:bg-primary-wash hover:text-text-main disabled:pointer-events-none disabled:opacity-30"
           aria-label="חודש קודם"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
 
-        <span className="font-black text-text-main text-base">
+        <span className="font-display tnum text-lg font-bold text-text-main" aria-live="polite">
           {HEBREW_MONTHS[viewMonth]} {viewYear}
         </span>
 
         <button
           onClick={nextMonth}
           type="button"
-          className="p-2 rounded-full hover:bg-primary-light transition-colors text-text-muted"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:bg-primary-wash hover:text-text-main"
           aria-label="חודש הבא"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -123,7 +123,7 @@ export default function CalendarPicker({
         {HEBREW_DAYS.map((day) => (
           <div
             key={day}
-            className="text-center text-xs font-bold text-text-muted py-1"
+            className="py-1 text-center text-xs font-semibold text-text-muted"
           >
             {day}
           </div>
@@ -131,7 +131,7 @@ export default function CalendarPicker({
       </div>
 
       {/* Days grid */}
-      <div className="grid grid-cols-7 gap-0.5">
+      <div className="tnum grid grid-cols-7 gap-0.5">
         {calendarDays.map((day, idx) => {
           if (!day) return <div key={`empty-${idx}`} />;
 
@@ -145,17 +145,14 @@ export default function CalendarPicker({
               type="button"
               disabled={blocked}
               onClick={() => onDaySelect(new Date(viewYear, viewMonth, day))}
+              aria-pressed={selected}
+              aria-current={todayDay ? "date" : undefined}
               className={cn(
-                "relative w-full aspect-square flex items-center justify-center text-sm rounded-full transition duration-150",
-                !blocked &&
-                  !selected &&
-                  "hover:bg-primary-light hover:text-primary-dark calendar-day-available",
-                selected &&
-                  "bg-primary-strong text-white font-bold shadow-md calendar-day-selected",
-                blocked &&
-                  "text-gray-300 cursor-not-allowed calendar-day-blocked",
-                todayDay && !selected && "calendar-day-today font-semibold",
-                !blocked && !selected && todayDay && "ring-2 ring-primary"
+                "relative mx-auto flex aspect-square w-full max-w-12 items-center justify-center rounded-full text-sm transition-colors duration-150",
+                !blocked && !selected && "calendar-day-available font-medium text-text-main",
+                selected && "calendar-day-selected font-bold",
+                blocked && "calendar-day-blocked",
+                todayDay && !selected && "calendar-day-today font-bold"
               )}
             >
               {day}

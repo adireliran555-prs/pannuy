@@ -19,7 +19,7 @@ export default function BudgetModeToggle({
   onChange,
 }: BudgetModeToggleProps) {
   return (
-    <div className="flex rounded-xl border border-border bg-white p-1">
+    <div className="flex gap-1 rounded-full bg-[#F1EBE2] p-1">
       {OPTIONS.map((opt) => {
         const active = value === opt.mode;
         return (
@@ -29,8 +29,10 @@ export default function BudgetModeToggle({
             aria-pressed={active}
             onClick={() => onChange(opt.mode)}
             className={cn(
-              "flex-1 min-h-11 rounded-lg py-2 text-sm font-semibold transition-colors duration-200",
-              active ? "bg-primary-strong text-white" : "text-text-muted"
+              "min-h-11 flex-1 rounded-full py-2 text-sm font-semibold",
+              active
+                ? "bg-white text-text-main shadow-[var(--shadow-card)]"
+                : "text-text-muted hover:text-text-main"
             )}
           >
             {opt.label}

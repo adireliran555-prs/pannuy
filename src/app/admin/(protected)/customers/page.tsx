@@ -2,6 +2,7 @@ import prisma from "@/lib/prisma";
 import AdminLayout from "@/components/common/AdminLayout";
 import ImpersonateButton from "@/components/common/ImpersonateButton";
 import { formatRelativeHebrew } from "@/lib/utils";
+import { AdminEmpty, AdminPageHeader, AdminTable, TD, TH, TR } from "../_ui";
 
 export const dynamic = "force-dynamic";
 
@@ -22,63 +23,52 @@ export default async function AdminCustomersPage() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-black text-text-main">לקוחות</h1>
-          <p className="text-sm text-text-muted mt-1">
-            {customers.length} לקוחות אחרונים (200 אחרונים)
-          </p>
-        </div>
+      <AdminPageHeader title="לקוחות" context={`${customers.length} לקוחות אחרונים (200 אחרונים)`} />
 
-        <div className="bg-white rounded-2xl border border-border overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-surface text-text-muted text-xs uppercase tracking-wide">
-                <tr>
-                  <th className="px-4 py-3 text-start">שם</th>
-                  <th className="px-4 py-3 text-start">טלפון</th>
-                  <th className="px-4 py-3 text-start">תאריך האירוע</th>
-                  <th className="px-4 py-3 text-start">אזור</th>
-                  <th className="px-4 py-3 text-start">פגישות</th>
-                  <th className="px-4 py-3 text-start">שמורים</th>
-                  <th className="px-4 py-3 text-start">ביקורות</th>
-                  <th className="px-4 py-3 text-start">תאריך הרשמה</th>
-                  <th className="px-4 py-3"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {customers.length === 0 ? (
-                  <tr>
-                    <td colSpan={9} className="text-center py-10 text-text-muted">אין לקוחות עדיין</td>
-                  </tr>
-                ) : (
-                  customers.map((c) => (
-                    <tr key={c.id} className="hover:bg-surface/50">
-                      <td className="px-4 py-3 font-semibold text-text-main">{c.name}</td>
-                      <td className="px-4 py-3 text-text-muted" dir="ltr">{c.phone}</td>
-                      <td className="px-4 py-3 text-text-muted">
-                        {c.weddingDate
-                          ? c.weddingDate.toLocaleDateString("he-IL", { day: "numeric", month: "short", year: "numeric" })
-                          : "—"}
-                      </td>
-                      <td className="px-4 py-3 text-text-muted">{c.weddingArea ?? "—"}</td>
-                      <td className="px-4 py-3 text-text-muted">{c._count.meetings}</td>
-                      <td className="px-4 py-3 text-text-muted">{c._count.saved}</td>
-                      <td className="px-4 py-3 text-text-muted">{c._count.reviews}</td>
-                      <td className="px-4 py-3 text-xs text-text-muted whitespace-nowrap">
-                        {formatRelativeHebrew(c.createdAt)}
-                      </td>
-                      <td className="px-4 py-3">
-                        <ImpersonateButton kind="customer" id={c.id} label="צפו כלקוח" />
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+      {customers.length === 0 ? (
+        <AdminEmpty>אין לקוחות עדיין</AdminEmpty>
+      ) : (
+        <AdminTable minWidth="min-w-[880px]">
+          <thead>
+            <tr>
+              <th className={TH}>שם</th>
+              <th className={TH}>טלפון</th>
+              <th className={TH}>תאריך האירוע</th>
+              <th className={TH}>אזור</th>
+              <th className={TH}>פגישות</th>
+              <th className={TH}>שמורים</th>
+              <th className={TH}>ביקורות</th>
+              <th className={TH}>תאריך הרשמה</th>
+              <th className={TH}><span className="sr-only">פעולות</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {customers.map((c) => (
+              <tr key={c.id} className={TR}>
+                <td className={`${TD} font-semibold text-text-main`}>{c.name}</td>
+                <td className={`${TD} text-text-muted`}>
+                  <span dir="ltr">{c.phone}</span>
+                </td>
+                <td className={`${TD} whitespace-nowrap text-text-muted`}>
+                  {c.weddingDate
+                    ? c.weddingDate.toLocaleDateString("he-IL", { day: "numeric", month: "short", year: "numeric" })
+                    : "—"}
+                </td>
+                <td className={`${TD} text-text-muted`}>{c.weddingArea ?? "—"}</td>
+                <td className={`${TD} text-text-main`}>{c._count.meetings}</td>
+                <td className={`${TD} text-text-main`}>{c._count.saved}</td>
+                <td className={`${TD} text-text-main`}>{c._count.reviews}</td>
+                <td className={`${TD} whitespace-nowrap text-xs text-text-muted`}>
+                  {formatRelativeHebrew(c.createdAt)}
+                </td>
+                <td className={`${TD} text-end`}>
+                  <ImpersonateButton kind="customer" id={c.id} label="צפו כלקוח" />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </AdminTable>
+      )}
     </AdminLayout>
   );
 }

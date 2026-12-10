@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import AdminLayout from "@/components/common/AdminLayout";
 import { formatRelativeHebrew } from "@/lib/utils";
+import { AdminEmpty, AdminPageHeader } from "../_ui";
 import { Eye, UserPlus, Briefcase, CalendarCheck, Star, Bookmark } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -102,46 +103,31 @@ export default async function AdminActivityPage() {
     view: Eye,
   };
 
-  const COLORS = {
-    customer_signup: "bg-blue-50 text-blue-600",
-    supplier_signup: "bg-amber-50 text-amber-600",
-    meeting: "bg-green-50 text-green-600",
-    review: "bg-purple-50 text-purple-600",
-    save: "bg-rose-50 text-rose-600",
-    view: "bg-gray-100 text-gray-600",
-  };
-
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-black text-text-main">פעילות</h1>
-          <p className="text-sm text-text-muted mt-1">{events.length} אירועים אחרונים (30 ימים)</p>
-        </div>
+      <AdminPageHeader title="פעילות" context={`${events.length} אירועים אחרונים (30 ימים)`} />
 
-        <div className="bg-white rounded-2xl border border-border overflow-hidden">
-          {events.length === 0 ? (
-            <div className="py-10 text-center text-text-muted">אין פעילות עדיין</div>
-          ) : (
-            <ul className="divide-y divide-border">
-              {events.map((e, i) => {
-                const Icon = ICONS[e.kind];
-                return (
-                  <li key={i} className="flex items-center gap-3 px-5 py-3">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${COLORS[e.kind]}`}>
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div className="flex-1 text-sm text-text-main">{e.text}</div>
-                    <div className="text-xs text-text-muted whitespace-nowrap">
-                      {formatRelativeHebrew(e.at)}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-      </div>
+      {events.length === 0 ? (
+        <AdminEmpty>אין פעילות עדיין</AdminEmpty>
+      ) : (
+        <ul className="overflow-hidden rounded-2xl border border-border bg-white">
+          {events.map((e, i) => {
+            const Icon = ICONS[e.kind];
+            return (
+              <li
+                key={i}
+                className="flex items-center gap-3 border-b border-border/70 px-4 py-2.5 last:border-b-0 hover:bg-primary-wash/60 sm:px-5"
+              >
+                <Icon className="h-4 w-4 shrink-0 text-primary-strong" strokeWidth={1.75} aria-hidden />
+                <div className="min-w-0 flex-1 text-sm text-text-main">{e.text}</div>
+                <div className="tnum whitespace-nowrap text-xs text-text-muted">
+                  {formatRelativeHebrew(e.at)}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </AdminLayout>
   );
 }

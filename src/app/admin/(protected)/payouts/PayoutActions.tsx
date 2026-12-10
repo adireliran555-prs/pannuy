@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, CreditCard, X } from "lucide-react";
+import { ACTION } from "../_ui";
 
 type Status = "PENDING" | "APPROVED" | "PAID" | "REJECTED";
 
@@ -27,31 +28,31 @@ export default function PayoutActions({ id, status }: { id: string; status: stri
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 whitespace-nowrap">
+    <div className="flex items-center justify-end gap-2">
       {status === "PENDING" && (
         <button
           onClick={() => update("APPROVED")}
           disabled={busy}
-          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 disabled:opacity-50"
+          className={ACTION.neutral}
         >
-          <Check className="h-3 w-3" />
+          <Check className="h-3.5 w-3.5" />
           אישור
         </button>
       )}
       <button
         onClick={() => update("PAID")}
         disabled={busy}
-        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold border border-green-200 bg-green-50 text-green-700 hover:bg-green-100 disabled:opacity-50"
+        className={ACTION.success}
       >
-        <CreditCard className="h-3 w-3" />
+        <CreditCard className="h-3.5 w-3.5" />
         סימון כשולם
       </button>
       <button
         onClick={() => update("REJECTED")}
         disabled={busy}
-        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 disabled:opacity-50"
+        className={ACTION.danger}
       >
-        <X className="h-3 w-3" />
+        <X className="h-3.5 w-3.5" />
         דחייה
       </button>
     </div>

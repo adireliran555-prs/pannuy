@@ -132,27 +132,19 @@ export default function PlanDashboardPage() {
           />
         </div>
       ) : !event || !summary ? (
-        <div className="mx-auto max-w-3xl px-4 py-6">
-          <EmptyState
-            emoji="🗺️"
-            title="עוד לא התחלתם לתכנן"
-            description="נלווה אתכם צעד־צעד ונמצא ספקים פנויים בדיוק לתאריך, לאזור ולתקציב שלכם."
-            ctaLabel="בואו נתכנן אירוע יחד"
-            onCta={() => router.push("/plan/new")}
-          />
-        </div>
+        <PlanInvite onStart={() => router.push("/plan/new")} />
       ) : (
-        <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 pb-24 sm:pb-8">
+        <main className="mx-auto max-w-3xl space-y-8 px-4 py-6 pb-28 sm:px-6 sm:py-10 sm:pb-12">
           {/* Plan header */}
-          <div className="flex items-start justify-between gap-3">
+          <div className="rise flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-2xl font-black text-text-main">
+                <h1 className="text-3xl font-bold text-text-main sm:text-4xl">
                   {getEventTypeLabel(event.type)}
                 </h1>
                 <Countdown date={event.date} dateFlexible={event.dateFlexible} />
               </div>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-text-muted">
+              <div className="tnum flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-text-muted">
                 {event.date && (
                   <span className="inline-flex items-center gap-1">
                     <CalendarDays className="h-4 w-4" />
@@ -178,7 +170,7 @@ export default function PlanDashboardPage() {
                 )}
               </div>
             </div>
-            <div className="flex flex-shrink-0 flex-col items-end gap-1">
+            <div className="-ms-3 flex flex-shrink-0 flex-wrap gap-1 sm:ms-0 sm:flex-col sm:items-end">
               <Button
                 variant="ghost"
                 size="sm"
@@ -213,12 +205,12 @@ export default function PlanDashboardPage() {
                   modalTitle="בחרו את תאריך האירוע"
                   clearable
                 />
-                <label className="flex items-center gap-2 text-sm text-text-main">
+                <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-text-main">
                   <input
                     type="checkbox"
                     checked={editFlexible}
                     onChange={(e) => setEditFlexible(e.target.checked)}
-                    className="h-4 w-4 accent-[var(--color-primary-strong)]"
+                    className="h-5 w-5 accent-[var(--color-primary-strong)]"
                   />
                   התאריך גמיש
                 </label>
@@ -237,11 +229,11 @@ export default function PlanDashboardPage() {
                   value={editGuests}
                   onChange={(e) => setEditGuests(e.target.value)}
                   dir="ltr"
-                  className="w-full h-12 rounded-xl border border-border bg-white px-4 text-base text-text-main text-left focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="tnum h-12 w-full rounded-xl border border-border-strong/70 bg-white px-4 text-left text-base text-text-main transition-[border-color,box-shadow] duration-200 hover:border-border-strong focus:border-primary-strong focus:outline-none focus:ring-4 focus:ring-primary/15"
                 />
               </div>
               {editError && (
-                <p role="alert" className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+                <p role="alert" className="rounded-xl border border-danger/20 bg-danger-light px-3 py-2 text-sm font-medium text-danger">
                   {editError}
                 </p>
               )}
@@ -267,7 +259,7 @@ export default function PlanDashboardPage() {
                 התוכנית הנוכחית תישמר בארכיון ותוכלו להתחיל מחדש.
               </p>
               {resetError && (
-                <p role="alert" className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+                <p role="alert" className="rounded-xl border border-danger/20 bg-danger-light px-3 py-2 text-sm font-medium text-danger">
                   {resetError}
                 </p>
               )}
@@ -284,9 +276,9 @@ export default function PlanDashboardPage() {
 
           {/* Over-budget banner */}
           {summary.overBudget && (
-            <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
+            <div role="alert" className="rounded-2xl border border-danger/20 bg-danger-light p-4 text-danger">
               חרגתם מהתקציב ב־
-              <span dir="ltr" className="font-bold">
+              <span dir="ltr" className="tnum font-bold">
                 {formatIls(summary.committed - summary.totalBudget)}
               </span>
               . כדאי לבחור חבילה חסכונית יותר או להסיר ספק.
@@ -294,14 +286,18 @@ export default function PlanDashboardPage() {
           )}
 
           {/* Progress + budget */}
-          <Card padding="lg">
-            <div className="grid items-center gap-6 sm:grid-cols-[auto_1fr]">
+          <Card
+            padding="lg"
+            className="rise"
+            style={{ "--i": 1 } as React.CSSProperties}
+          >
+            <div className="grid items-center gap-6 sm:grid-cols-[auto_1fr] sm:gap-10">
               <div className="flex flex-col items-center gap-2">
                 <ProgressRing
                   pct={summary.progressPct}
                   sublabel="מהתוכנית הושלם"
                 />
-                <p className="text-xs text-text-muted">
+                <p className="tnum text-sm text-text-muted">
                   {summary.selectedCount} מתוך {summary.actionableCount} נבחרו
                 </p>
               </div>
@@ -358,8 +354,8 @@ function PlanSections({
   const optionalSteps = PLAN_PYRAMID.filter((s) => !s.essential);
 
   return (
-    <section className="space-y-3">
-      <h2 className="text-lg font-black text-text-main">התוכנית שלכם</h2>
+    <section className="space-y-4">
+      <h2 className="text-2xl font-bold text-text-main">התוכנית שלכם</h2>
 
       <div className="space-y-2">
         {essentialSteps.map((step) => {
@@ -374,9 +370,10 @@ function PlanSections({
           <button
             type="button"
             onClick={onToggleOptional}
-            className="flex w-full items-center justify-between rounded-xl px-1 py-2 text-sm font-semibold text-text-muted transition-colors hover:text-text-main"
+            aria-expanded={showOptional}
+            className="flex min-h-11 w-full items-center justify-between border-t border-border-strong/70 px-1 pt-3 text-sm font-semibold text-text-muted hover:text-text-main"
           >
-            <span>הרחבות רשות ({optionalSteps.length})</span>
+            <span className="tnum">הרחבות רשות ({optionalSteps.length})</span>
             {showOptional ? (
               <ChevronUp className="h-4 w-4" />
             ) : (
@@ -384,7 +381,7 @@ function PlanSections({
             )}
           </button>
           {showOptional && (
-            <div className="space-y-2">
+            <div className="rise space-y-2">
               {optionalSteps.map((step) => {
                 const item = itemByCategory.get(step.category);
                 if (!item) return null;
@@ -405,15 +402,18 @@ function PlanSections({
  *  choosing suppliers isn't the finish line — booking the meetings is. */
 function DoneState() {
   return (
-    <div className="rounded-2xl bg-success-light p-6 text-center">
-      <p className="text-xl font-black text-success">התוכנית מוכנה! 🎉</p>
-      <p className="mt-1 text-sm text-success/90">
-        כל הספקים החיוניים נבחרו. הצעד האחרון — לתאם פגישה עם כל אחד ולסגור פרטים.
+    <div className="rounded-2xl bg-ink p-6 text-white shadow-[var(--shadow-card-hover)] sm:p-8">
+      <CheckCircle2 className="h-8 w-8 text-primary" strokeWidth={1.75} />
+      <h2 className="mt-3 text-3xl font-bold">התוכנית מוכנה!</h2>
+      <p className="mt-2 max-w-md leading-relaxed text-white/75">
+        כל הספקים החיוניים נבחרו. הצעד האחרון: לתאם פגישה עם כל אחד ולסגור פרטים.
       </p>
-      <a href="#schedule-meetings" className="mt-4 inline-block">
-        <Button variant="primary" leftIcon={<CalendarPlus className="h-4 w-4" />}>
-          תאמו פגישות עם הספקים
-        </Button>
+      <a
+        href="#schedule-meetings"
+        className="pressable mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-7 font-bold text-ink hover:bg-primary-light sm:w-auto"
+      >
+        <CalendarPlus className="h-4 w-4" />
+        תאמו פגישות עם הספקים
       </a>
     </div>
   );
@@ -471,15 +471,15 @@ function ScheduleMeetings({
   if (selected.length === 0) return null;
 
   return (
-    <section id="schedule-meetings" className="scroll-mt-20 space-y-3">
+    <section id="schedule-meetings" className="scroll-mt-24 space-y-4">
       <div>
-        <h2 className="text-lg font-black text-text-main">תאמו פגישות</h2>
-        <p className="text-sm text-text-muted">
-          בחירת ספק היא רק ההתחלה — קבעו פגישה כדי לסגור את הפרטים.
+        <h2 className="text-2xl font-bold text-text-main">תאמו פגישות</h2>
+        <p className="mt-1 text-text-muted">
+          בחירת ספק היא רק ההתחלה. קבעו פגישה כדי לסגור את הפרטים.
         </p>
       </div>
 
-      <div className="space-y-2">
+      <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">
         {selected.map((item) => {
           const supplier = item.selectedSupplier!;
           const label = CATEGORY_LABELS[item.category] ?? item.category;
@@ -487,10 +487,10 @@ function ScheduleMeetings({
             .filter(Boolean)
             .join(" · ");
           return (
-            <Card key={item.id} padding="sm">
-              <div className="flex items-center gap-3">
-                {/* Supplier avatar */}
-                <div className="relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-2xl bg-primary-light">
+            <div key={item.id} className="p-3 sm:p-4">
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Supplier photo */}
+                <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl bg-primary-light">
                   {supplier.photoUrl ? (
                     <Image
                       src={supplier.photoUrl}
@@ -499,7 +499,7 @@ function ScheduleMeetings({
                       className="object-cover"
                     />
                   ) : (
-                    <span className="flex h-full w-full items-center justify-center text-lg font-black text-primary-strong">
+                    <span className="font-display flex h-full w-full items-center justify-center text-xl font-bold text-primary-strong">
                       {supplier.name.charAt(0)}
                     </span>
                   )}
@@ -507,7 +507,7 @@ function ScheduleMeetings({
 
                 {/* Name + category · package */}
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate font-bold text-text-main">
+                  <h3 className="font-display truncate text-lg font-bold leading-tight text-text-main">
                     {supplier.name}
                   </h3>
                   <p className="truncate text-sm text-text-muted">{sub}</p>
@@ -546,7 +546,7 @@ function ScheduleMeetings({
                   );
                 })()}
               </div>
-            </Card>
+            </div>
           );
         })}
       </div>
@@ -554,12 +554,53 @@ function ScheduleMeetings({
   );
 }
 
+/** First visit, no plan yet: the invitation into the guided journey. */
+function PlanInvite({ onStart }: { onStart: () => void }) {
+  const promises = [
+    "ספקים שפנויים בדיוק בתאריך ובאזור שלכם",
+    "נעזור לחלק את התקציב נכון בין הספקים",
+    "מעקב אחרי מה שנבחר ומה שעוד פתוח",
+  ];
+  return (
+    <main className="mx-auto max-w-2xl px-5 py-12 pb-28 sm:px-6 sm:py-20">
+      <h1 className="rise text-4xl font-bold leading-[1.1] text-text-main sm:text-5xl">
+        עוד לא התחלתם לתכנן
+      </h1>
+      <p
+        className="rise mt-4 max-w-lg text-lg leading-relaxed text-text-muted"
+        style={{ "--i": 1 } as React.CSSProperties}
+      >
+        נלווה אתכם צעד־צעד ונמצא ספקים פנויים בדיוק לתאריך, לאזור ולתקציב שלכם.
+      </p>
+      <ul
+        className="rise mt-8 border-t border-border-strong"
+        style={{ "--i": 2 } as React.CSSProperties}
+      >
+        {promises.map((line) => (
+          <li
+            key={line}
+            className="flex items-center gap-3 border-b border-border-strong py-4 text-text-main"
+          >
+            <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-primary-strong" strokeWidth={1.75} />
+            {line}
+          </li>
+        ))}
+      </ul>
+      <div className="rise mt-8" style={{ "--i": 3 } as React.CSSProperties}>
+        <Button size="lg" onClick={onStart} className="w-full sm:w-auto">
+          בואו נתכנן אירוע יחד
+        </Button>
+      </div>
+    </main>
+  );
+}
+
 /** Skeleton mirroring the populated dashboard layout. */
 function DashboardSkeleton() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
+    <div className="mx-auto max-w-3xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
       <div className="space-y-3">
-        <Skeleton className="h-8 w-48" />
+        <Skeleton className="h-10 w-48" />
         <Skeleton className="h-4 w-64" />
       </div>
       <Card padding="lg">

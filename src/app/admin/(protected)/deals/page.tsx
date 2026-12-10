@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import AdminLayout from "@/components/common/AdminLayout";
 import DealsTable from "./DealsTable";
+import { AdminPageHeader } from "../_ui";
 
 export const dynamic = "force-dynamic";
 
@@ -33,12 +34,10 @@ export default async function AdminDealsPage() {
 
   return (
     <AdminLayout>
-      <div className="mb-6">
-        <h1 className="text-2xl font-black text-text-main">עסקאות שדווחו</h1>
-        <p className="text-text-muted text-sm mt-1">
-          עסקאות שספקים דיווחו עליהן ידנית (מחוץ לפגישות באתר). אמתו או סמנו כשנויות במחלוקת.
-        </p>
-      </div>
+      <AdminPageHeader
+        title="עסקאות שדווחו"
+        context="עסקאות שספקים דיווחו עליהן ידנית (מחוץ לפגישות באתר). אמתו או סמנו כשנויות במחלוקת."
+      />
       <DealsTable initialRows={rows} />
     </AdminLayout>
   );

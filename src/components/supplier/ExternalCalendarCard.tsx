@@ -21,7 +21,7 @@ const INSTRUCTIONS: Record<Provider, string[]> = {
     "הדביקו את הקישור (מתחיל ב־webcal://) בשדה למטה.",
   ],
   OUTLOOK: [
-    "היכנסו ל־Outlook באינטרנט → הגדרות ⚙️ → לוח שנה → לוחות שנה משותפים.",
+    "היכנסו ל־Outlook באינטרנט → הגדרות → לוח שנה → לוחות שנה משותפים.",
     "תחת \"פרסם לוח שנה\" בחרו את היומן והרשאת \"יכול להציג את כל הפרטים\" ולחצו \"פרסם\".",
     "העתיקו את קישור ה־ICS (לא ה־HTML).",
     "הדביקו את הקישור בשדה למטה.",
@@ -70,7 +70,7 @@ export default function ExternalCalendarCard({
         setConnected(true);
         setShowHelp(false);
         setSyncedAt(new Date().toISOString());
-        setMsg({ ok: true, text: `היומן חובר וסונכרן ✓ (${j.data?.synced ?? 0} אירועים)` });
+        setMsg({ ok: true, text: `היומן חובר וסונכרן (${j.data?.synced ?? 0} אירועים)` });
         onSynced?.();
       } else {
         setMsg({ ok: false, text: j.error ?? "החיבור נכשל" });
@@ -90,7 +90,7 @@ export default function ExternalCalendarCard({
       const j = await res.json();
       if (res.ok && j.success) {
         setSyncedAt(new Date().toISOString());
-        setMsg({ ok: true, text: `סונכרן ✓ (${j.data?.synced ?? 0} אירועים)` });
+        setMsg({ ok: true, text: `סונכרן (${j.data?.synced ?? 0} אירועים)` });
         onSynced?.();
       } else {
         setMsg({ ok: false, text: j.error ?? "הסנכרון נכשל" });
@@ -131,26 +131,26 @@ export default function ExternalCalendarCard({
     <div
       className={cn(
         "rounded-2xl border p-5 space-y-4",
-        connected ? "bg-green-50 border-green-200" : "bg-white border-border"
+        connected ? "bg-success-light border-success/20" : "bg-white border-border"
       )}
     >
       <div className="flex items-start gap-3">
         <div
           className={cn(
-            "w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0",
-            connected ? "bg-green-100" : "bg-purple-50"
+            "w-11 h-11 rounded-xl flex items-center justify-center shrink-0",
+            connected ? "bg-white" : "bg-primary-wash"
           )}
         >
           {connected ? (
-            <CheckCircle className="h-6 w-6 text-green-600" />
+            <CheckCircle className="h-5 w-5 text-success" />
           ) : (
-            <Smartphone className="h-6 w-6 text-purple-600" />
+            <Smartphone className="h-5 w-5 text-primary-strong" />
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="font-bold text-text-main">
-            {connected ? `מחובר ליומן ${PROVIDER_LABEL[provider]} ✓` : "יומן iPhone (iCloud) או Outlook"}
-          </h3>
+          <h2 className="text-lg font-bold text-text-main">
+            {connected ? `מחובר ליומן ${PROVIDER_LABEL[provider]}` : "יומן iPhone (iCloud) או Outlook"}
+          </h2>
           <p className="text-text-muted text-sm mt-0.5 leading-relaxed">
             {connected
               ? "אירועים ביומן נמשכים לאתר וחוסמים את התאריכים. העדכון אוטומטי פעם ביום, או מיידי בלחיצה על סנכרון."
@@ -169,11 +169,12 @@ export default function ExternalCalendarCard({
               key={p}
               type="button"
               onClick={() => setProvider(p)}
+              aria-pressed={provider === p}
               className={cn(
-                "rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors",
+                "h-11 rounded-full border px-3 text-sm font-semibold",
                 provider === p
-                  ? "border-primary bg-primary/5 text-primary-strong"
-                  : "border-border text-text-muted hover:bg-gray-50"
+                  ? "border-primary-strong bg-primary-wash text-primary-dark"
+                  : "border-border text-text-muted hover:bg-surface"
               )}
             >
               {PROVIDER_LABEL[p]}
@@ -183,7 +184,7 @@ export default function ExternalCalendarCard({
       )}
 
       {showHelp && (
-        <ol className="list-decimal ps-5 space-y-1 text-sm text-text-main bg-gray-50 rounded-xl p-3">
+        <ol className="list-decimal space-y-1.5 rounded-xl bg-surface p-4 ps-9 text-sm leading-relaxed text-text-main marker:font-semibold marker:text-primary-strong">
           {INSTRUCTIONS[provider].map((step, i) => (
             <li key={i}>{step}</li>
           ))}
@@ -210,7 +211,7 @@ export default function ExternalCalendarCard({
               onClick={sync}
               isLoading={busy === "sync"}
               fullWidth
-              className="bg-green-600 hover:bg-green-700 border-green-600"
+              className="bg-success shadow-none hover:bg-[#27593F] hover:shadow-none"
             >
               <RefreshCw className={cn("h-4 w-4", busy === "sync" && "animate-spin")} />
               סנכרנו עכשיו
@@ -220,7 +221,7 @@ export default function ExternalCalendarCard({
               variant="secondary"
               onClick={disconnect}
               isLoading={busy === "disconnect"}
-              className="sm:flex-shrink-0"
+              className="sm:shrink-0"
             >
               נתקו יומן
             </Button>
@@ -237,7 +238,7 @@ export default function ExternalCalendarCard({
         <button
           type="button"
           onClick={() => setShowHelp((v) => !v)}
-          className="text-xs text-text-muted underline"
+          className="flex min-h-11 items-center text-sm text-primary-strong underline"
         >
           {showHelp ? "הסתירו הוראות" : "איך משנים את היומן המשותף?"}
         </button>
@@ -248,7 +249,7 @@ export default function ExternalCalendarCard({
       </p>
 
       {msg && (
-        <p className={cn("text-xs font-semibold", msg.ok ? "text-green-700" : "text-red-600")}>{msg.text}</p>
+        <p role={msg.ok ? "status" : "alert"} className={cn("text-sm font-semibold", msg.ok ? "text-success" : "text-danger")}>{msg.text}</p>
       )}
     </div>
   );

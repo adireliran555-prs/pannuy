@@ -25,7 +25,7 @@ export function CommissionTable() {
   return (
     <div className="overflow-hidden rounded-xl border border-border">
       <table className="w-full text-sm">
-        <thead className="bg-gray-50">
+        <thead className="bg-surface">
           <tr>
             <th className="text-start px-4 py-2 font-bold">סוג השירות</th>
             <th className="text-start px-4 py-2 font-bold">שיעור העמלה</th>

@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import AdminLayout from "@/components/common/AdminLayout";
 import SuppliersTable from "./SuppliersTable";
+import { AdminPageHeader } from "../_ui";
 import { CATEGORY_LABELS_SINGULAR } from "@/lib/categories";
 
 export const dynamic = "force-dynamic";
@@ -47,13 +48,8 @@ export default async function AdminSuppliersPage() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-black text-text-main">ספקים</h1>
-          <p className="text-sm text-text-muted mt-1">{suppliers.length} ספקים סה״כ</p>
-        </div>
-        <SuppliersTable initialRows={rows} />
-      </div>
+      <AdminPageHeader title="ספקים" context={`${suppliers.length} ספקים סה״כ`} />
+      <SuppliersTable initialRows={rows} />
     </AdminLayout>
   );
 }

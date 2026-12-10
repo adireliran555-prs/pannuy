@@ -15,6 +15,8 @@ export default function Spinner({ size = "md", className }: SpinnerProps) {
 
   return (
     <Loader2
+      role="status"
+      aria-label="טוען"
       className={cn("animate-spin text-primary-strong", sizes[size], className)}
     />
   );

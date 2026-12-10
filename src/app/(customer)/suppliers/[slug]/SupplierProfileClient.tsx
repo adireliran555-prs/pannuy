@@ -9,9 +9,10 @@ import {
   CheckCircle,
   ChevronRight,
   Sparkles,
+  Check,
+  CalendarX,
 } from "lucide-react";
 import Button from "@/components/ui/Button";
-import Badge from "@/components/ui/Badge";
 import PhotoGallery from "@/components/common/PhotoGallery";
 import PackageCard from "@/components/common/PackageCard";
 import AvailabilityCalendar from "@/components/common/AvailabilityCalendar";
@@ -166,7 +167,7 @@ export default function SupplierProfileClient({
 
   const handleShare = async () => {
     const url = window.location.href;
-    const text = `בדקו את ${supplier.name} ב־${BRAND_NAME} 💍`;
+    const text = `בדקו את ${supplier.name} ב־${BRAND_NAME}`;
     if (navigator.share) {
       await navigator.share({ title: supplier.name, text, url }).catch(() => {});
     } else {
@@ -179,56 +180,49 @@ export default function SupplierProfileClient({
   const bioShort = supplier.bio.length > 200 && !bioExpanded;
   const categoryLabel = CATEGORY_LABELS_SINGULAR[supplier.category] ?? supplier.category;
 
+  const goBook = () =>
+    router.push(withReturnTo(`/book/${supplier.id}`, `/suppliers/${supplier.slug}`));
+  const eventTypes: string[] = supplier.supportedEventTypes ?? [];
+  const roundBtn =
+    "flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-ink shadow-[var(--shadow-card)] hover:bg-white disabled:opacity-60";
+
   return (
-    <div className="min-h-screen bg-surface pb-28 lg:pb-8">
+    <div className="min-h-screen bg-surface pb-36 lg:pb-0">
       {/* ── Sticky top bar (shows on scroll) ── */}
-      <div className={cn(
-        "fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border shadow-sm transition duration-300",
-        showStickyBar ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
-      )}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-primary-light">
+      <div
+        aria-hidden={!showStickyBar}
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 border-b border-border bg-surface/90 backdrop-blur-md transition-[translate,opacity] duration-300",
+          showStickyBar ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0"
+        )}
+      >
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary-light">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cld(supplier.profilePhoto, CLD_AVATAR)} alt={supplier.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              <img src={cld(supplier.profilePhoto, CLD_AVATAR)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </div>
-            <span className="font-bold text-text-main text-sm truncate">{supplier.name}</span>
+            <span className="font-display truncate text-lg font-bold text-text-main">{supplier.name}</span>
           </div>
-          <Button
-            size="sm"
-            onClick={
-              planMode
-                ? scrollToPicker
-                : () => router.push(withReturnTo(`/book/${supplier.id}`, `/suppliers/${supplier.slug}`))
-            }
-          >
+          <Button size="sm" tabIndex={showStickyBar ? 0 : -1} onClick={planMode ? scrollToPicker : goBook}>
             {planMode ? "בחרו חבילה" : "קבעו פגישה"}
           </Button>
         </div>
       </div>
 
-      {/* ── Cover photo ── */}
-      <div className="relative h-64 sm:h-96 w-full overflow-hidden bg-primary-light">
+      {/* ── Cover: the work leads ── */}
+      <header className="relative h-[58svh] min-h-[22rem] max-h-[38rem] w-full overflow-hidden bg-primary-light">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={cld(supplier.coverPhoto, CLD_COVER)}
           alt={`${supplier.name} - תמונת כיסוי`}
           fetchPriority="high"
           decoding="async"
-          className="w-full h-full object-cover"
+          className="reveal h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-ink/25" />
 
-        {/* Supplier name — bottom-anchored overlay on the cover gradient */}
-        <div className="absolute inset-x-0 bottom-0 pointer-events-none">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-20 sm:pb-24">
-            <h1 className="font-black text-3xl sm:text-4xl text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.6)] leading-tight">
-              {supplier.name}
-            </h1>
-          </div>
-        </div>
-
-        {/* Back button */}
+        {/* Back */}
         <button
           type="button"
           aria-label="חזרה"
@@ -236,26 +230,21 @@ export default function SupplierProfileClient({
             if (window.history.length > 1) router.back();
             else router.push("/search");
           }}
-          className="absolute top-4 end-4 p-2.5 bg-white/90 backdrop-blur-sm rounded-full text-text-main hover:bg-white transition-colors shadow-md"
+          className={cn(roundBtn, "absolute end-4 top-4")}
         >
           <ChevronRight className="h-5 w-5" />
         </button>
 
         {/* Share + Save */}
-        <div className="absolute top-4 start-4 flex gap-2">
+        <div className="absolute start-4 top-4 flex gap-2">
           <button
             type="button"
             aria-label={shareSuccess ? "הקישור הועתק" : "שתפו"}
             onClick={handleShare}
             title={shareSuccess ? "הקישור הועתק!" : "שתפו"}
-            className={cn(
-              "p-2.5 backdrop-blur-sm rounded-full shadow-md transition",
-              shareSuccess
-                ? "bg-green-500 text-white"
-                : "bg-white/90 text-text-muted hover:text-text-main"
-            )}
+            className={cn(roundBtn, shareSuccess && "bg-success text-white hover:bg-success")}
           >
-            <Share2 className="h-5 w-5" />
+            {shareSuccess ? <Check className="h-5 w-5" /> : <Share2 className="h-5 w-5" />}
           </button>
           <button
             type="button"
@@ -264,100 +253,116 @@ export default function SupplierProfileClient({
             onClick={handleToggleSave}
             disabled={savePending}
             title={isSaved ? "הסירו מהשמורים" : "שמרו"}
-            className="p-2.5 bg-white/90 backdrop-blur-sm rounded-full shadow-md transition hover:scale-110 disabled:opacity-60"
+            className={roundBtn}
           >
-            <Heart className={`h-5 w-5 transition ${isSaved ? "fill-red-500 stroke-red-500" : "stroke-gray-600"}`} />
+            <Heart
+              className={cn(
+                "h-5 w-5 transition-colors duration-200",
+                isSaved ? "fill-[#C2413B] stroke-[#C2413B]" : "stroke-ink"
+              )}
+            />
           </button>
         </div>
-      </div>
 
-      {/* ── Profile header ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="relative -mt-16 flex items-end gap-5 pb-4">
-          <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white shadow-xl flex-shrink-0 bg-primary-light">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={cld(supplier.profilePhoto, CLD_AVATAR)} alt={supplier.name} decoding="async" className="w-full h-full object-cover" />
+        {/* Identity over the photo */}
+        <div className="absolute inset-x-0 bottom-0">
+          <div className="mx-auto flex max-w-6xl items-end gap-4 px-5 pb-6 sm:gap-5 sm:px-6 sm:pb-10">
+            <div
+              className="rise h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-white/90 bg-primary-light shadow-[var(--shadow-card-hover)] sm:h-24 sm:w-24"
+              style={{ "--i": 1 } as React.CSSProperties}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cld(supplier.profilePhoto, CLD_AVATAR)} alt="" decoding="async" className="h-full w-full object-cover" />
+            </div>
+            <div className="rise min-w-0 text-white" style={{ "--i": 2 } as React.CSSProperties}>
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-white/85">
+                <span>{categoryLabel}</span>
+                <span aria-hidden className="text-white/50">·</span>
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5" />
+                  {supplier.city}
+                </span>
+              </p>
+              <h1 className="mt-1 text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
+                {supplier.name}
+              </h1>
+            </div>
           </div>
         </div>
+      </header>
 
-        {/* Info row */}
-        <div className="flex flex-wrap items-center gap-3 pb-5 border-b border-border">
-          <Badge variant="primary">{categoryLabel}</Badge>
-          {(supplier.supportedEventTypes ?? []).map((eventTypeId: string) => (
-            <Badge key={eventTypeId} variant="default">
-              {getEventTypeLabel(eventTypeId)}
-            </Badge>
-          ))}
+      {/* ── Facts strip ── */}
+      <div className="border-b border-border bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 text-sm sm:px-6">
           {supplier.isVerified && (
-            <span className="flex items-center gap-1 text-xs font-bold text-green-700 bg-green-50 border border-green-200 px-2.5 py-1 rounded-full">
-              <CheckCircle className="h-3.5 w-3.5" />
-              מאומת
-            </span>
-          )}
-          <div className="flex items-center gap-1 text-text-muted text-sm">
-            <MapPin className="h-3.5 w-3.5" />
-            {supplier.city}
-          </div>
-        </div>
-
-        {/* Trust signals */}
-        <div className="flex flex-wrap gap-3 py-3 border-b border-border">
-          {supplier.isVerified && (
-            <span className="text-xs font-semibold text-green-700 flex items-center gap-1">
-              <CheckCircle className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 font-semibold text-success">
+              <CheckCircle className="h-4 w-4" />
               ספק מאומת
             </span>
           )}
-          <span className="text-xs font-semibold text-primary-strong flex items-center gap-1">
-            <Sparkles className="h-3.5 w-3.5" />
+          <span className="inline-flex items-center gap-1.5 font-semibold text-primary-strong">
+            <Sparkles className="h-4 w-4" />
             מהטופ של ישראל
           </span>
+          {eventTypes.length > 0 && (
+            <span className="text-text-muted">
+              {eventTypes.map((id) => getEventTypeLabel(id)).join(" · ")}
+            </span>
+          )}
         </div>
       </div>
 
       {/* ── Two-column layout ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-14">
+        <div className="flex flex-col gap-12 lg:flex-row lg:gap-14">
           {/* ── Main column ── */}
-          <div className="flex-1 min-w-0 space-y-10">
+          <div className="min-w-0 flex-1 space-y-14">
             {/* Portfolio */}
-            <section>
-              <h2 className="text-xl font-bold text-text-main mb-4">תיק עבודות</h2>
+            <section aria-labelledby="portfolio-title">
+              <h2 id="portfolio-title" className="mb-5 text-2xl font-bold text-text-main sm:text-3xl">
+                תיק עבודות
+              </h2>
               <PhotoGallery photos={supplier.portfolio} supplierName={supplier.name} />
             </section>
 
             {/* About */}
-            <section>
-              <h2 className="text-xl font-bold text-text-main mb-3">אודות</h2>
-              <div className="bg-white rounded-2xl border border-border p-6">
-                <p className="text-text-muted leading-relaxed">
-                  {bioShort ? supplier.bio.slice(0, 200) + "..." : supplier.bio}
-                </p>
-                {supplier.bio.length > 200 && (
-                  <button
-                    onClick={() => setBioExpanded((v) => !v)}
-                    className="mt-2 text-primary-strong font-semibold text-sm hover:text-primary-dark"
-                  >
-                    {bioExpanded ? "הציגו פחות" : "קראו עוד"}
-                  </button>
-                )}
-                <div className="mt-4 pt-4 border-t border-border">
-                  <p className="text-xs font-bold text-text-muted uppercase tracking-wide mb-2">אזורי שירות</p>
-                  <div className="flex flex-wrap gap-2">
-                    {(supplier.areas as string[]).map((area) => (
-                      <span key={area} className="text-xs font-medium bg-surface text-text-muted border border-border px-3 py-1 rounded-full">
-                        {REGION_LABEL[area] ?? area}
-                      </span>
-                    ))}
-                  </div>
+            <section aria-labelledby="about-title">
+              <h2 id="about-title" className="mb-4 text-2xl font-bold text-text-main sm:text-3xl">
+                אודות
+              </h2>
+              <p className="max-w-[65ch] whitespace-pre-line text-lg leading-relaxed text-text-main">
+                {bioShort ? supplier.bio.slice(0, 200) + "..." : supplier.bio}
+              </p>
+              {supplier.bio.length > 200 && (
+                <button
+                  onClick={() => setBioExpanded((v) => !v)}
+                  aria-expanded={bioExpanded}
+                  className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-primary-strong hover:text-primary-dark"
+                >
+                  {bioExpanded ? "הציגו פחות" : "קראו עוד"}
+                </button>
+              )}
+              <div className="mt-6 border-t border-border pt-5">
+                <h3 className="mb-3 text-sm font-semibold text-text-muted">אזורי שירות</h3>
+                <div className="flex flex-wrap gap-2">
+                  {(supplier.areas as string[]).map((area) => (
+                    <span
+                      key={area}
+                      className="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm font-medium text-text-main"
+                    >
+                      {REGION_LABEL[area] ?? area}
+                    </span>
+                  ))}
                 </div>
               </div>
             </section>
 
             {/* Packages */}
-            <section>
-              <h2 className="text-xl font-bold text-text-main mb-4">חבילות ומחירים</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            <section aria-labelledby="packages-title">
+              <h2 id="packages-title" className="mb-6 text-2xl font-bold text-text-main sm:text-3xl">
+                חבילות ומחירים
+              </h2>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
                 {supplier.packages.map((pkg: any) => (
                   <PackageCard
@@ -367,11 +372,7 @@ export default function SupplierProfileClient({
                     hours={pkg.hours}
                     includes={pkg.includes}
                     isPopular={pkg.isPopular}
-                    onSelect={
-                      planMode
-                        ? scrollToPicker
-                        : () => router.push(withReturnTo(`/book/${supplier.id}`, `/suppliers/${supplier.slug}`))
-                    }
+                    onSelect={planMode ? scrollToPicker : goBook}
                   />
                 ))}
               </div>
@@ -380,11 +381,15 @@ export default function SupplierProfileClient({
             {/* Availability — meeting scheduler; hidden in plan mode where the
                 couple is choosing a package, not booking a meeting. */}
             {!planMode && (
-              <section>
-                <h2 className="text-xl font-bold text-text-main mb-4">זמינות</h2>
-                <div className="bg-white rounded-2xl border border-border p-6">
-                  <AvailabilityCalendar supplierId={supplier.id} />
-                  <p className="mt-4 text-xs text-text-muted text-center">
+              <section aria-labelledby="availability-title">
+                <h2 id="availability-title" className="mb-5 text-2xl font-bold text-text-main sm:text-3xl">
+                  זמינות
+                </h2>
+                <div className="rounded-2xl border border-border bg-white p-4 shadow-[var(--shadow-card)] sm:p-6">
+                  <div className="mx-auto max-w-md">
+                    <AvailabilityCalendar supplierId={supplier.id} />
+                  </div>
+                  <p className="mt-5 border-t border-border pt-4 text-center text-sm text-text-muted">
                     הפגישה נמשכת כ־60 דקות · וידאו, טלפון או פנים אל פנים
                   </p>
                 </div>
@@ -393,46 +398,34 @@ export default function SupplierProfileClient({
           </div>
 
           {/* ── Sticky sidebar ── */}
-          <aside id="plan-picker" className="w-full lg:w-80 flex-shrink-0">
-            <div className="bg-white rounded-2xl border border-border p-6 sticky top-24 shadow-md space-y-5">
-              {/* Supplier summary */}
-              <div className="flex items-center gap-3 pb-4 border-b border-border">
-                <div className="relative w-14 h-14 rounded-full overflow-hidden bg-primary-light flex-shrink-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={cld(supplier.profilePhoto, CLD_AVATAR)} alt={supplier.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-text-main">{supplier.name}</h3>
-                </div>
-              </div>
-
+          <aside id="plan-picker" className="w-full shrink-0 scroll-mt-20 lg:w-[22rem]">
+            <div className="space-y-5 rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card-hover)] lg:sticky lg:top-24">
               {/* Price */}
               <div>
-                <p className="text-xs font-bold text-text-muted uppercase tracking-wide mb-1">מחיר</p>
-                <p className="text-2xl font-black text-text-main">
+                <p className="text-sm text-text-muted">מחיר לחבילת בסיס</p>
+                <p className="font-display tnum mt-1 text-4xl font-bold leading-none text-text-main">
                   {formatPrice(supplier.priceFrom)}
-                  {supplier.priceTo && (
-                    <span className="text-base font-medium text-text-muted"> – {formatPrice(supplier.priceTo)}</span>
-                  )}
                 </p>
-                <p className="text-xs text-text-muted mt-0.5">מחיר לחבילת בסיס</p>
+                {supplier.priceTo && (
+                  <p className="tnum mt-1.5 text-sm text-text-muted">עד {formatPrice(supplier.priceTo)}</p>
+                )}
               </div>
 
               {/* Availability indicator */}
               {eventDate && dateAvailability !== null && (
                 <div
-                  className={`flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold ${
-                    dateAvailability ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"
-                  }`}
+                  role="status"
+                  className={cn(
+                    "flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold",
+                    dateAvailability ? "bg-success-light text-success" : "bg-danger-light text-danger"
+                  )}
                 >
-                  <CheckCircle className="h-4 w-4" />
-                  {dateAvailability
-                    ? "פנוי לתאריך שלכם ✓"
-                    : "לא פנוי לתאריך שלכם"}
+                  {dateAvailability ? <CheckCircle className="h-4 w-4 shrink-0" /> : <CalendarX className="h-4 w-4 shrink-0" />}
+                  {dateAvailability ? "פנוי לתאריך שלכם" : "לא פנוי לתאריך שלכם"}
                 </div>
               )}
               {!eventDate && (
-                <p className="text-xs text-text-muted text-center bg-surface rounded-xl px-3 py-2">
+                <p className="rounded-xl bg-surface px-4 py-3 text-sm text-text-muted">
                   בחרו תאריך אירוע בסרגל למעלה כדי לראות זמינות
                 </p>
               )}
@@ -449,37 +442,31 @@ export default function SupplierProfileClient({
                 />
               ) : (
                 <>
-                  {/* CTA */}
-                  <Button
-                    size="lg"
-                    fullWidth
-                    onClick={() =>
-                      router.push(withReturnTo(`/book/${supplier.id}`, `/suppliers/${supplier.slug}`))
-                    }
-                  >
-                    קבעו פגישת היכרות
-                  </Button>
-                  <p className="text-xs text-text-muted text-center leading-relaxed">
-                    הקשר הראשון עם הספק נעשה דרך פגישת היכרות. לאחר אישור הפגישה תקבלו את
-                    פרטי הקשר ומקום המפגש.
-                  </p>
+                  <div className="space-y-2.5">
+                    <Button size="lg" fullWidth onClick={goBook}>
+                      קבעו פגישת היכרות
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      fullWidth
+                      onClick={handleToggleSave}
+                      disabled={savePending}
+                      aria-pressed={isSaved}
+                      leftIcon={
+                        <Heart className={cn("h-4 w-4", isSaved && "fill-[#C2413B] stroke-[#C2413B]")} />
+                      }
+                    >
+                      {isSaved ? "נשמר" : "שמרו"}
+                    </Button>
+                  </div>
 
-                  <button
-                    onClick={handleToggleSave}
-                    disabled={savePending}
-                    className={`w-full flex items-center justify-center gap-2 py-3 rounded-full border-2 font-semibold text-sm transition disabled:opacity-60 ${
-                      isSaved
-                        ? "border-red-300 text-red-500 bg-red-50"
-                        : "border-border text-text-muted hover:border-primary hover:text-primary-strong"
-                    }`}
-                  >
-                    <Heart className={`h-4 w-4 ${isSaved ? "fill-red-500 stroke-red-500" : ""}`} />
-                    {isSaved ? "נשמר ❤" : "שמרו"}
-                  </button>
-
-                  <p className="text-xs text-text-muted text-center">
-                    הפגישה חינמית ואינה מחייבת בחירה
-                  </p>
+                  <div className="space-y-2 border-t border-border pt-4 text-sm leading-relaxed text-text-muted">
+                    <p>
+                      הקשר הראשון עם הספק נעשה דרך פגישת היכרות. לאחר אישור הפגישה תקבלו את
+                      פרטי הקשר ומקום המפגש.
+                    </p>
+                    <p className="font-semibold text-text-main">הפגישה חינמית ואינה מחייבת בחירה</p>
+                  </div>
                 </>
               )}
             </div>
@@ -491,23 +478,17 @@ export default function SupplierProfileClient({
       <SimilarSuppliers currentSupplierId={supplier.id} category={supplier.category} />
 
       {/* ── Mobile sticky CTA ── */}
-      <div className="lg:hidden fixed bottom-16 inset-x-0 z-40 bg-white/95 backdrop-blur-sm border-t border-border px-4 py-3 flex gap-3">
+      <div className="fixed inset-x-0 bottom-16 z-40 border-t border-border bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
         {planMode ? (
           <Button size="lg" fullWidth onClick={scrollToPicker}>
             בחרו חבילה לאירוע
           </Button>
         ) : (
-          <>
-            <Button
-              size="lg"
-              fullWidth
-              onClick={() =>
-                router.push(withReturnTo(`/book/${supplier.id}`, `/suppliers/${supplier.slug}`))
-              }
-            >
-              קבעו פגישה · החל מ־{formatPrice(supplier.priceFrom)}
-            </Button>
-          </>
+          <Button size="lg" fullWidth onClick={goBook}>
+            <span>קבעו פגישה</span>
+            <span aria-hidden className="text-white/60">·</span>
+            <span className="tnum font-medium">החל מ־{formatPrice(supplier.priceFrom)}</span>
+          </Button>
         )}
       </div>
     </div>

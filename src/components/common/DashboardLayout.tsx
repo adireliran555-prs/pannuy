@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Calendar, Heart, User, Settings, ClipboardList } from "lucide-react";
+import { Calendar, Heart, User, ClipboardList } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -25,26 +25,27 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <div className="flex gap-8">
           {/* Sidebar — desktop only */}
           <aside className="hidden sm:block w-56 flex-shrink-0">
-            <div className="bg-white rounded-2xl border border-border p-4 sticky top-24">
-              <div className="mb-4 px-2">
-                <h2 className="font-bold text-text-main text-lg">האזור שלי</h2>
-                <p className="text-text-muted text-sm">נהלו את האירוע שלכם</p>
+            <div className="sticky top-24">
+              <div className="mb-5 border-b border-border-strong/70 pb-4">
+                <h2 className="text-xl font-bold text-text-main">האזור שלי</h2>
+                <p className="mt-0.5 text-sm text-text-muted">נהלו את האירוע שלכם</p>
               </div>
-              <nav className="space-y-1">
+              <nav aria-label="האזור שלי" className="space-y-1">
                 {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
                   const isActive = pathname === href;
                   return (
                     <Link
                       key={href}
                       href={href}
+                      aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition",
+                        "pressable flex min-h-11 items-center gap-3 rounded-full px-4 text-sm",
                         isActive
-                          ? "bg-primary-light text-primary-dark"
-                          : "text-text-muted hover:bg-gray-50 hover:text-text-main"
+                          ? "bg-ink font-bold text-white"
+                          : "font-medium text-text-muted hover:bg-primary-wash hover:text-text-main"
                       )}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-4 w-4" strokeWidth={isActive ? 2.25 : 1.75} />
                       {label}
                     </Link>
                   );
@@ -54,7 +55,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </aside>
 
           {/* Main content */}
-          <main className="flex-1 min-w-0 pb-20 sm:pb-0">
+          <main className="min-w-0 flex-1 pb-24 sm:pb-8">
             {children}
           </main>
         </div>

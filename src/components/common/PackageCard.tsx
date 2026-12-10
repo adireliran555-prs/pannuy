@@ -3,7 +3,6 @@
 import { Check } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
 import Button from "@/components/ui/Button";
-import Badge from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
 interface PackageCardProps {
@@ -28,56 +27,47 @@ export default function PackageCard({
   return (
     <div
       className={cn(
-        "relative bg-white rounded-2xl border-2 p-6 transition duration-200",
+        "relative flex flex-col rounded-2xl border bg-white p-6",
         isPopular
-          ? "border-primary shadow-lg shadow-primary/10"
-          : "border-border hover:border-primary/30",
+          ? "border-primary-strong shadow-[var(--shadow-card-hover)]"
+          : "border-border shadow-[var(--shadow-card)]",
         className
       )}
     >
       {isPopular && (
-        <div className="absolute -top-3 right-1/2 translate-x-1/2">
-          <Badge variant="primary" className="shadow-sm">
-            ✨ הכי פופולרי
-          </Badge>
-        </div>
+        <span className="absolute -top-3 start-5 rounded-full bg-primary-strong px-3 py-1 text-xs font-bold text-white">
+          הכי פופולרי
+        </span>
       )}
 
-      <div className="space-y-4">
-        {/* Header */}
-        <div>
-          <h3 className="font-bold text-text-main text-lg">{name}</h3>
-          <p className="text-text-muted text-sm mt-0.5">{hours} שעות</p>
-        </div>
-
-        {/* Price */}
-        <div>
-          <span className="text-3xl font-black text-primary-strong">
-            {formatPrice(price)}
-          </span>
-        </div>
-
-        {/* Includes */}
-        <ul className="space-y-2">
-          {includes.map((item, idx) => (
-            <li key={idx} className="flex items-center gap-2 text-sm">
-              <Check className="h-4 w-4 text-primary-strong flex-shrink-0" />
-              <span className="text-text-main">{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        {onSelect && (
-          <Button
-            onClick={onSelect}
-            fullWidth
-            variant={isPopular ? "primary" : "secondary"}
-            className="mt-2"
-          >
-            בחרו חבילה
-          </Button>
-        )}
+      <div>
+        <h3 className="text-lg font-bold text-text-main">{name}</h3>
+        <p className="tnum mt-0.5 text-sm text-text-muted">{hours} שעות</p>
       </div>
+
+      <p className="font-display tnum mt-4 text-4xl font-bold leading-none text-text-main">
+        {formatPrice(price)}
+      </p>
+
+      <ul className="mt-5 flex-1 space-y-2.5 border-t border-border pt-5">
+        {includes.map((item, idx) => (
+          <li key={idx} className="flex items-start gap-2.5 text-sm">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary-strong" />
+            <span className="text-text-main">{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      {onSelect && (
+        <Button
+          onClick={onSelect}
+          fullWidth
+          variant={isPopular ? "primary" : "secondary"}
+          className="mt-6"
+        >
+          בחרו חבילה
+        </Button>
+      )}
     </div>
   );
 }

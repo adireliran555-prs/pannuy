@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useState } from "react";
 import useSWR, { mutate } from "swr";
 import SupplierDashboardLayout from "@/components/common/SupplierDashboardLayout";
@@ -87,8 +88,8 @@ const TRANSACTION_TYPE_MAP: Record<
   TransactionType,
   { label: string; className: string }
 > = {
-  EARNED: { label: "עמלת הפניה", className: "text-green-600 font-semibold" },
-  COMMISSION: { label: "עמלת פלטפורמה", className: "text-red-600 font-semibold" },
+  EARNED: { label: "עמלת הפניה", className: "text-success font-semibold" },
+  COMMISSION: { label: "עמלת פלטפורמה", className: "text-danger font-semibold" },
 };
 
 const PAYOUT_STATUS_MAP: Record<
@@ -106,7 +107,7 @@ const REFERRAL_STATUS_MAP: Record<
   { label: string; variant: "warning" | "info" | "success" | "error" | "default" }
 > = {
   PENDING: { label: "ממתין לאירוע", variant: "warning" },
-  CONFIRMED: { label: "מגיע לכם — זמין למשיכה", variant: "success" },
+  CONFIRMED: { label: "מגיע לכם, זמין למשיכה", variant: "success" },
   PAID: { label: "שולם", variant: "info" },
   CANCELLED: { label: "בוטל", variant: "default" },
 };
@@ -159,12 +160,12 @@ export default function SupplierFinancesPage() {
     {
       label: "סה״כ הרווחתם מהפניות",
       value: data ? formatILS(data.totalEarned) : "—",
-      colorClass: "text-green-600",
+      colorClass: "text-success",
     },
     {
       label: "עמלת פלטפורמה לתשלום",
       value: data ? formatILS(data.commissionOwed) : "—",
-      colorClass: "text-red-600",
+      colorClass: "text-danger",
     },
   ];
 
@@ -179,30 +180,32 @@ export default function SupplierFinancesPage() {
     <SupplierDashboardLayout>
       <div className="space-y-8" dir="rtl">
         {/* Header */}
-        <div>
-          <h1 className="text-2xl font-black text-text-main">כספים</h1>
+        <div className="rise">
+          <h1 className="text-2xl sm:text-3xl font-bold text-text-main">כספים</h1>
           <p className="text-text-muted text-sm mt-1">
             עמלות ההפניה שלכם ויתרה למשיכה
           </p>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 bg-gray-100 rounded-2xl p-1">
+        <div role="tablist" aria-label="תצוגת כספים" className="flex gap-1 rounded-full bg-primary-wash p-1">
           {([
             { id: "overview", label: "סקירה" },
             { id: "referrals", label: "מערכת השותפים" },
           ] as const).map(({ id, label }) => (
             <button
               key={id}
+              role="tab"
+              aria-selected={tab === id}
               onClick={() => setTab(id)}
               className={cn(
-                "flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold transition",
-                tab === id ? "bg-white text-text-main shadow-sm" : "text-text-muted hover:text-text-main"
+                "flex h-11 flex-1 items-center justify-center rounded-full px-3 text-sm font-semibold",
+                tab === id ? "bg-white text-text-main shadow-[var(--shadow-card)]" : "text-text-muted hover:text-text-main"
               )}
             >
               {label}
               {id === "referrals" && (referralStats?.dueToYou ?? 0) > 0 && (
-                <span className="ms-2 inline-flex items-center justify-center text-xs bg-green-500 text-white rounded-full w-5 h-5 font-bold">
+                <span className="ms-2 inline-flex items-center justify-center tnum text-xs bg-success text-white rounded-full min-w-5 h-5 px-1 font-bold">
                   {referralStats?.dueToYou}
                 </span>
               )}
@@ -219,18 +222,18 @@ export default function SupplierFinancesPage() {
         ) : (
         <>
         {/* Withdrawable balance card */}
-        <div className="bg-primary-strong text-white rounded-2xl p-6 space-y-4 shadow-md">
+        <div className="space-y-4 rounded-2xl bg-ink p-6 text-white shadow-[var(--shadow-card)]">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-sm font-medium text-white/80">יתרה למשיכה</p>
+              <p className="text-sm font-medium text-white/70">יתרה למשיכה</p>
               {isLoading ? (
-                <Skeleton className="h-9 w-32 bg-white/30" />
+                <Skeleton className="h-10 w-32 bg-white/20" />
               ) : (
-                <p className="text-3xl font-black">
+                <p className="font-display tnum text-4xl font-bold text-primary">
                   {formatILS(withdrawableBalance)}
                 </p>
               )}
-              <p className="text-xs text-white/70 max-w-md">
+              <p className="text-xs text-white/60 max-w-md">
                 עמלות הפניה שאושרו וטרם נמשכו
               </p>
             </div>
@@ -239,7 +242,7 @@ export default function SupplierFinancesPage() {
               size="sm"
               isLoading={payoutSubmitting}
               disabled={isLoading || payoutDisabled}
-              className="bg-white text-primary-strong border-white hover:bg-white/90 shrink-0"
+              className="h-11 shrink-0 border-transparent bg-primary text-ink hover:bg-primary-light hover:border-transparent"
               onClick={submitPayout}
             >
               משכו {formatILS(withdrawableBalance)}
@@ -247,38 +250,36 @@ export default function SupplierFinancesPage() {
           </div>
 
           {payoutSuccess && (
-            <p className="text-sm font-semibold bg-white/15 rounded-xl px-4 py-2">
-              בקשת המשיכה נשלחה ✓
+            <p role="status" className="flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold">
+              <Check className="h-4 w-4 text-primary" />
+              בקשת המשיכה נשלחה
             </p>
           )}
           {payoutError && (
-            <p className="text-sm font-semibold bg-white/15 rounded-xl px-4 py-2">
+            <p role="alert" className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold">
               {payoutError}
             </p>
           )}
         </div>
 
         {/* Stat cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {statCards.map(({ label, value, colorClass }) => (
-            <div
-              key={label}
-              className="bg-white rounded-2xl border border-border p-5 space-y-2"
-            >
-              <p className="text-xs font-medium text-text-muted">{label}</p>
+        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-white">
+          {statCards.map(({ label, value, colorClass }, i) => (
+            <div key={label} className={"space-y-2 p-5 " + (i > 0 ? "border-s border-border" : "")}>
+              <dt className="text-xs font-semibold text-text-muted">{label}</dt>
               {isLoading ? (
                 <Skeleton className="h-8 w-28" />
               ) : (
-                <p className={`text-2xl font-black ${colorClass}`}>{value}</p>
+                <dd className={`font-display tnum text-2xl font-bold ${colorClass}`}>{value}</dd>
               )}
             </div>
           ))}
-        </div>
+        </dl>
 
         {/* How earnings work */}
         <div className="bg-white rounded-2xl border border-border p-6 space-y-2">
-          <h2 className="font-bold text-text-main text-lg">איך מרוויחים</h2>
-          <p className="text-text-main font-semibold">ההצטרפות חינם — בלי דמי מנוי</p>
+          <h2 className="font-bold text-text-main text-xl">איך מרוויחים</h2>
+          <p className="text-text-main font-semibold">ההצטרפות חינם, בלי דמי מנוי</p>
           <p className="text-text-muted text-sm leading-relaxed">
             כשאתם מפנים זוג לספק אחר בפלטפורמה והעסקה נסגרת, אתם מרוויחים עמלת הפניה.
             על עבודות שאתם סוגרים דרך הפלטפורמה אנחנו גובים עמלה. כל היתרה שצברתם זמינה כאן למשיכה.
@@ -288,7 +289,7 @@ export default function SupplierFinancesPage() {
         {/* Transactions table */}
         <div className="bg-white rounded-2xl border border-border overflow-hidden">
           <div className="px-6 py-4 border-b border-border">
-            <h2 className="font-bold text-text-main">היסטוריית עסקאות</h2>
+            <h2 className="text-lg font-bold text-text-main">היסטוריית עסקאות</h2>
           </div>
 
           {isLoading ? (
@@ -301,8 +302,8 @@ export default function SupplierFinancesPage() {
             <EmptyState emoji="💰" title="אין עסקאות עדיין" />
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="bg-gray-50 border-b border-border">
+              <table className="tnum w-full text-sm">
+                <thead className="bg-surface border-b border-border">
                   <tr>
                     <th className="px-6 py-3 text-start font-semibold text-text-muted">
                       תאריך
@@ -325,7 +326,7 @@ export default function SupplierFinancesPage() {
                   {transactions.map((tx) => {
                     const typeMeta = TRANSACTION_TYPE_MAP[tx.type];
                     return (
-                      <tr key={tx.id} className="hover:bg-gray-50 transition-colors">
+                      <tr key={tx.id} className="hover:bg-primary-wash/60 transition-colors">
                         <td className="px-6 py-4 text-text-muted whitespace-nowrap">
                           {formatHebrewDate(tx.meetingDate)}
                         </td>
@@ -349,7 +350,7 @@ export default function SupplierFinancesPage() {
         {/* Payout requests */}
         <div className="bg-white rounded-2xl border border-border overflow-hidden">
           <div className="px-6 py-4 border-b border-border">
-            <h2 className="font-bold text-text-main">בקשות משיכה</h2>
+            <h2 className="text-lg font-bold text-text-main">בקשות משיכה</h2>
           </div>
 
           {payoutsLoading ? (
@@ -370,7 +371,7 @@ export default function SupplierFinancesPage() {
                     className="flex items-center justify-between gap-4 px-6 py-4"
                   >
                     <div className="space-y-0.5">
-                      <p className="font-semibold text-text-main">
+                      <p className="tnum font-semibold text-text-main">
                         {formatILS(p.amountIls)}
                       </p>
                       <p className="text-xs text-text-muted">
@@ -405,36 +406,44 @@ function ReferralsTab({
   const fmt = (a: number) => `₪${a.toLocaleString("he-IL")}`;
   const cards = [
     { label: "סה״כ הפניות", value: stats?.total ?? 0, color: "text-text-main" },
-    { label: "ממתינות לאירוע", value: stats?.awaitingEvent ?? 0, color: "text-amber-600" },
-    { label: "מגיע לכם", value: stats?.dueToYou ?? 0, color: "text-green-600" },
-    { label: "שולמו", value: stats?.paid ?? 0, color: "text-blue-600" },
+    { label: "ממתינות לאירוע", value: stats?.awaitingEvent ?? 0, color: "text-warning" },
+    { label: "מגיע לכם", value: stats?.dueToYou ?? 0, color: "text-success" },
+    { label: "שולמו", value: stats?.paid ?? 0, color: "text-text-main" },
   ];
 
   return (
     <div className="space-y-6">
       {/* How referrals work */}
       <div className="bg-white rounded-2xl border border-border p-6 space-y-2">
-        <h2 className="font-bold text-text-main text-lg">מערכת השותפים שלכם 🔗</h2>
+        <h2 className="font-bold text-text-main text-xl">מערכת השותפים שלכם</h2>
         <p className="text-text-muted text-sm leading-relaxed">
-          כששלחתם ללקוח את הלינק האישי שלכם והוא סגר ספק אחר דרך {BRAND_NAME} — מגיעה לכם עמלה.
+          כששלחתם ללקוח את הלינק האישי שלכם והוא סגר ספק אחר דרך {BRAND_NAME}, מגיעה לכם עמלה.
           העמלה נצברת כשהאירוע מתקיים בפועל, ואז זמינה למשיכה בלשונית &quot;סקירה&quot;.
         </p>
       </div>
 
       {/* Funnel stat cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {cards.map(({ label, value, color }) => (
-          <div key={label} className="bg-white rounded-2xl border border-border p-4">
-            <p className="text-xs text-text-muted">{label}</p>
-            <p className={`text-2xl font-black ${color}`}>{value}</p>
+      <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-white sm:grid-cols-4">
+        {cards.map(({ label, value, color }, i) => (
+          <div
+            key={label}
+            className={cn(
+              "space-y-2 p-4 sm:p-5",
+              i % 2 === 1 && "border-s border-border",
+              i >= 2 && "border-t border-border sm:border-t-0",
+              i === 2 && "sm:border-s"
+            )}
+          >
+            <dt className="text-xs font-semibold text-text-muted">{label}</dt>
+            <dd className={`font-display tnum text-3xl font-bold leading-none ${color}`}>{value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
 
       {/* Detailed referrals table */}
       <div className="bg-white rounded-2xl border border-border overflow-hidden">
         <div className="px-6 py-4 border-b border-border">
-          <h2 className="font-bold text-text-main">פירוט הפניות</h2>
+          <h2 className="text-lg font-bold text-text-main">פירוט הפניות</h2>
         </div>
         {isLoading ? (
           <div className="p-6 space-y-3">
@@ -450,8 +459,8 @@ function ReferralsTab({
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-gray-50 border-b border-border">
+            <table className="tnum w-full text-sm">
+              <thead className="bg-surface border-b border-border">
                 <tr>
                   <th className="px-5 py-3 text-start font-semibold text-text-muted">הספק שסגר</th>
                   <th className="px-5 py-3 text-start font-semibold text-text-muted">קטגוריה</th>
@@ -464,7 +473,7 @@ function ReferralsTab({
                 {referrals.map((r) => {
                   const meta = REFERRAL_STATUS_MAP[r.status];
                   return (
-                    <tr key={r.id} className="hover:bg-gray-50 transition-colors">
+                    <tr key={r.id} className="hover:bg-primary-wash/60 transition-colors">
                       <td className="px-5 py-4 text-text-main font-medium">{r.supplierName}</td>
                       <td className="px-5 py-4 text-text-muted whitespace-nowrap">
                         {CATEGORY_LABELS_SINGULAR[r.supplierCategory] ?? r.supplierCategory}

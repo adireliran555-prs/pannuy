@@ -6,6 +6,10 @@ import { useRouter } from "next/navigation";
 import { Search, Check, X, ExternalLink, LogIn, AlertTriangle, ChevronDown, Save, Trash2 } from "lucide-react";
 import { cn, formatRelativeHebrew } from "@/lib/utils";
 import Modal from "@/components/ui/Modal";
+import { ACTION, AdminEmpty, AdminTable, FIELD, TD, TH, TR, chip } from "../_ui";
+
+const ROW_LINK =
+  "inline-flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-text-muted hover:bg-primary-wash hover:text-primary-strong disabled:cursor-not-allowed disabled:opacity-50";
 
 interface Row {
   id: string;
@@ -121,138 +125,119 @@ export default function SuppliersTable({ initialRows }: { initialRows: Row[] }) 
   };
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap gap-2 items-center">
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted pointer-events-none" />
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative min-w-[220px] flex-1">
+          <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="חיפוש לפי שם, עיר, טלפון…"
-            className="w-full ps-4 pe-9 py-2.5 rounded-xl border-2 border-border focus:border-primary outline-none text-sm bg-white"
+            aria-label="חיפוש ספקים"
+            className={cn(FIELD, "ps-9")}
           />
         </div>
-        {([
-          ["all", "הכל"],
-          ["verified", "מאומתים"],
-          ["unverified", "לא מאומתים"],
-          ["inactive", "לא פעילים"],
-        ] as const).map(([k, l]) => (
-          <button
-            key={k}
-            onClick={() => setFilter(k)}
-            className={cn(
-              "px-3 py-1.5 rounded-full text-xs font-semibold border-2 transition-colors",
-              filter === k
-                ? "border-primary bg-primary-strong text-white"
-                : "border-border bg-white text-text-main hover:border-primary"
-            )}
-          >
-            {l}
-          </button>
-        ))}
-      </div>
-
-      <div className="bg-white rounded-2xl border border-border overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="bg-surface text-text-muted text-xs uppercase tracking-wide">
-              <tr>
-                <th className="px-4 py-3 text-start">שם</th>
-                <th className="px-4 py-3 text-start">קטגוריה</th>
-                <th className="px-4 py-3 text-start">עיר</th>
-                <th className="px-4 py-3 text-start">פגישות</th>
-                <th className="px-4 py-3 text-start">צפיות</th>
-                <th className="px-4 py-3 text-start">סטטוס</th>
-                <th className="px-4 py-3 text-start">תאריך הצטרפות</th>
-                <th className="px-4 py-3"></th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {filtered.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="text-center py-10 text-text-muted">לא נמצאו ספקים</td>
-                </tr>
-              ) : (
-                filtered.map((r) => (
-                  <FragmentRow key={r.id}>
-                  <tr className="hover:bg-surface/50">
-                    <td className="px-4 py-3 font-semibold text-text-main">
-                      <div>{r.name}</div>
-                      <div className="text-xs text-text-muted" dir="ltr">{r.phone}</div>
-                    </td>
-                    <td className="px-4 py-3 text-text-muted">{r.categoryLabel}</td>
-                    <td className="px-4 py-3 text-text-muted">{r.city}</td>
-                    <td className="px-4 py-3 text-text-muted">{r.meetings}</td>
-                    <td className="px-4 py-3 text-text-muted">{r.views}</td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1">
-                        <Pill on={r.isVerified} onClick={() => toggle(r.id, "isVerified", !r.isVerified)} disabled={busyId === r.id} onLabel="מאומת" offLabel="לא מאומת" />
-                        <Pill on={r.isActive} onClick={() => toggle(r.id, "isActive", !r.isActive)} disabled={busyId === r.id} onLabel="פעיל" offLabel="כבוי" greenWhenOn />
-                        {r.pendingPhotos > 0 && (
-                          <span className="inline-flex items-center rounded-full bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 text-[11px] font-bold">
-                            {r.pendingPhotos} תמונות בבדיקה
-                          </span>
-                        )}
-                        {r.warningCount > 0 && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border bg-red-50 text-red-700 border-red-200">
-                            <AlertTriangle className="h-3 w-3" />
-                            {r.warningCount} אזהרות
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-xs text-text-muted whitespace-nowrap">
-                      {formatRelativeHebrew(r.createdAt)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2 whitespace-nowrap">
-                        <Link
-                          href={`/suppliers/${r.slug}`}
-                          target="_blank"
-                          className="inline-flex items-center gap-1 text-xs text-primary-strong font-semibold hover:text-primary-dark"
-                        >
-                          <ExternalLink className="h-3 w-3" />
-                          פרופיל
-                        </Link>
-                        <button
-                          onClick={() => impersonate(r.id)}
-                          disabled={busyId === r.id}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary-strong disabled:opacity-50"
-                        >
-                          <LogIn className="h-3 w-3" />
-                          צפו כספק
-                        </button>
-                        <button
-                          onClick={() => setExpandedId((id) => (id === r.id ? null : r.id))}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary-strong"
-                        >
-                          <ChevronDown className={cn("h-3 w-3 transition-transform", expandedId === r.id && "rotate-180")} />
-                          ניהול
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  {expandedId === r.id && (
-                    <tr className="bg-surface/40">
-                      <td colSpan={8} className="px-4 py-4">
-                        <SupplierDetail
-                          row={r}
-                          busy={busyId === r.id}
-                          onWarn={() => issueWarning(r.id)}
-                          onSaveHighlights={(lines) => saveHighlights(r.id, lines)}
-                          onDelete={() => { setDeleteError(null); setDeleteTarget({ id: r.id, name: r.name }); }}
-                        />
-                      </td>
-                    </tr>
-                  )}
-                  </FragmentRow>
-                ))
-              )}
-            </tbody>
-          </table>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="סינון">
+          {([
+            ["all", "הכל"],
+            ["verified", "מאומתים"],
+            ["unverified", "לא מאומתים"],
+            ["inactive", "לא פעילים"],
+          ] as const).map(([k, l]) => (
+            <button key={k} onClick={() => setFilter(k)} aria-pressed={filter === k} className={chip(filter === k)}>
+              {l}
+            </button>
+          ))}
         </div>
       </div>
+
+      {filtered.length === 0 ? (
+        <AdminEmpty>לא נמצאו ספקים</AdminEmpty>
+      ) : (
+        <AdminTable minWidth="min-w-[980px]">
+          <thead>
+            <tr>
+              <th className={TH}>שם</th>
+              <th className={TH}>קטגוריה</th>
+              <th className={TH}>עיר</th>
+              <th className={TH}>פגישות</th>
+              <th className={TH}>צפיות</th>
+              <th className={TH}>סטטוס</th>
+              <th className={TH}>תאריך הצטרפות</th>
+              <th className={TH}><span className="sr-only">פעולות</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((r) => (
+              <FragmentRow key={r.id}>
+                <tr className={TR}>
+                  <td className={TD}>
+                    <div className="font-semibold text-text-main">{r.name}</div>
+                    <div className="text-xs text-text-muted"><span dir="ltr">{r.phone}</span></div>
+                  </td>
+                  <td className={`${TD} text-text-muted`}>{r.categoryLabel}</td>
+                  <td className={`${TD} text-text-muted`}>{r.city}</td>
+                  <td className={`${TD} text-text-main`}>{r.meetings}</td>
+                  <td className={`${TD} text-text-main`}>{r.views}</td>
+                  <td className={TD}>
+                    <div className="flex flex-wrap gap-1.5">
+                      <Pill on={r.isVerified} onClick={() => toggle(r.id, "isVerified", !r.isVerified)} disabled={busyId === r.id} onLabel="מאומת" offLabel="לא מאומת" />
+                      <Pill on={r.isActive} onClick={() => toggle(r.id, "isActive", !r.isActive)} disabled={busyId === r.id} onLabel="פעיל" offLabel="כבוי" greenWhenOn />
+                      {r.pendingPhotos > 0 && (
+                        <span className="inline-flex min-h-7 items-center rounded-full border border-warning/25 bg-warning-light px-2.5 text-xs font-semibold text-warning">
+                          {r.pendingPhotos} תמונות בבדיקה
+                        </span>
+                      )}
+                      {r.warningCount > 0 && (
+                        <span className="inline-flex min-h-7 items-center gap-1 rounded-full border border-danger/25 bg-danger-light px-2.5 text-xs font-semibold text-danger">
+                          <AlertTriangle className="h-3 w-3" />
+                          {r.warningCount} אזהרות
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                  <td className={`${TD} whitespace-nowrap text-xs text-text-muted`}>
+                    {formatRelativeHebrew(r.createdAt)}
+                  </td>
+                  <td className={TD}>
+                    <div className="flex items-center justify-end gap-1 whitespace-nowrap">
+                      <Link href={`/suppliers/${r.slug}`} target="_blank" className={ROW_LINK}>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        פרופיל
+                      </Link>
+                      <button onClick={() => impersonate(r.id)} disabled={busyId === r.id} className={ROW_LINK}>
+                        <LogIn className="h-3.5 w-3.5" />
+                        צפו כספק
+                      </button>
+                      <button
+                        onClick={() => setExpandedId((id) => (id === r.id ? null : r.id))}
+                        aria-expanded={expandedId === r.id}
+                        className={cn(ROW_LINK, expandedId === r.id && "bg-primary-wash text-primary-strong")}
+                      >
+                        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-200", expandedId === r.id && "rotate-180")} />
+                        ניהול
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                {expandedId === r.id && (
+                  <tr className="bg-surface">
+                    <td colSpan={8} className="border-b border-border px-4 py-5">
+                      <SupplierDetail
+                        row={r}
+                        busy={busyId === r.id}
+                        onWarn={() => issueWarning(r.id)}
+                        onSaveHighlights={(lines) => saveHighlights(r.id, lines)}
+                        onDelete={() => { setDeleteError(null); setDeleteTarget({ id: r.id, name: r.name }); }}
+                      />
+                    </td>
+                  </tr>
+                )}
+              </FragmentRow>
+            ))}
+          </tbody>
+        </AdminTable>
+      )}
 
       <Modal
         open={deleteTarget !== null}
@@ -266,7 +251,7 @@ export default function SuppliersTable({ initialRows }: { initialRows: Row[] }) 
               למחוק לצמיתות את הספק &quot;{deleteTarget.name}&quot;? יימחקו גם פגישות, ביקורות ונתונים קשורים. לא ניתן לשחזר.
             </p>
             {deleteError && (
-              <p role="alert" className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+              <p role="alert" className="rounded-xl bg-danger-light border border-danger/25 px-3 py-2 text-sm text-danger">
                 {deleteError}
               </p>
             )}
@@ -275,7 +260,7 @@ export default function SuppliersTable({ initialRows }: { initialRows: Row[] }) 
                 type="button"
                 disabled={busyId === deleteTarget.id}
                 onClick={() => setDeleteTarget(null)}
-                className="flex-1 rounded-xl border-2 border-border bg-white px-4 py-2.5 text-sm font-bold text-text-main hover:border-primary disabled:opacity-50"
+                className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-border-strong bg-white px-4 text-sm font-semibold text-text-main hover:bg-primary-wash disabled:opacity-50"
               >
                 ביטול
               </button>
@@ -283,7 +268,7 @@ export default function SuppliersTable({ initialRows }: { initialRows: Row[] }) 
                 type="button"
                 disabled={busyId === deleteTarget.id}
                 onClick={() => removeSupplier(deleteTarget.id)}
-                className="flex-1 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-50"
+                className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-danger px-4 text-sm font-semibold text-white hover:bg-[#99201A] disabled:opacity-50"
               >
                 {busyId === deleteTarget.id ? "מוחק…" : "מחיקה לצמיתות"}
               </button>
@@ -314,13 +299,14 @@ function Pill({
     <button
       onClick={onClick}
       disabled={disabled}
+      aria-pressed={on}
       className={cn(
-        "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition",
+        "inline-flex min-h-7 items-center gap-1 rounded-full border px-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50",
         on
           ? greenWhenOn
-            ? "bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
-            : "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"
-          : "bg-gray-50 text-gray-500 border-gray-200 hover:bg-gray-100"
+            ? "border-success/25 bg-success-light text-success hover:border-success/50"
+            : "border-[#3B546E]/20 bg-[#EEF2F6] text-[#3B546E] hover:border-[#3B546E]/45"
+          : "border-border bg-white text-text-muted hover:border-border-strong hover:text-text-main"
       )}
     >
       {on ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
@@ -350,7 +336,7 @@ function SupplierDetail({
   const dirty = text !== row.highlights.join("\n");
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-3">
       {/* Warnings */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
@@ -363,9 +349,9 @@ function SupplierDetail({
         <button
           onClick={onWarn}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold border-2 border-red-200 bg-red-50 text-red-700 hover:bg-red-100 disabled:opacity-50"
+          className={ACTION.danger}
         >
-          <AlertTriangle className="h-4 w-4" />
+          <AlertTriangle className="h-3.5 w-3.5" />
           הוצאת אזהרה
         </button>
       </div>
@@ -379,15 +365,15 @@ function SupplierDetail({
           onChange={(e) => setText(e.target.value)}
           rows={4}
           dir="rtl"
-          className="w-full p-3 rounded-xl border-2 border-border focus:border-primary outline-none text-sm bg-white resize-y"
+          className={cn(FIELD, "h-auto resize-y py-2.5")}
           placeholder={"לדוגמה:\nשירות מהיר ואדיב\nניסיון של מעל 10 שנים"}
         />
         <button
           onClick={() => onSaveHighlights(text.split("\n"))}
           disabled={busy || !dirty}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold border-2 border-primary bg-primary-strong text-white hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
+          className={ACTION.primary}
         >
-          <Save className="h-4 w-4" />
+          <Save className="h-3.5 w-3.5" />
           שמירה
         </button>
       </div>
@@ -401,9 +387,9 @@ function SupplierDetail({
         <button
           onClick={onDelete}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold border-2 border-red-300 bg-white text-red-700 hover:bg-red-50 disabled:opacity-50"
+          className={ACTION.danger}
         >
-          <Trash2 className="h-4 w-4" />
+          <Trash2 className="h-3.5 w-3.5" />
           מחיקת ספק
         </button>
       </div>

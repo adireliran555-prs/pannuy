@@ -19,24 +19,25 @@ export default function SimilarSuppliers({ currentSupplierId, category }: Simila
   if (!isLoading && similar.length === 0) return null;
 
   return (
-    <section className="py-12 px-4 sm:px-6 bg-surface border-t border-border">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <p className="text-xs font-bold text-primary-strong uppercase tracking-widest mb-1">אולי יעניין אתכם גם</p>
-            <h2 className="text-xl font-black text-text-main">ספקים דומים</h2>
-          </div>
+    <section className="border-t border-border bg-white px-5 py-14 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 flex items-end justify-between gap-6">
+          <h2 className="text-2xl font-bold text-text-main sm:text-3xl">ספקים דומים</h2>
           <Link
             href="/search"
-            className="text-sm font-semibold text-primary-strong hover:text-primary-dark flex items-center gap-1 transition-colors"
+            className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold text-primary-strong hover:text-primary-dark"
           >
             ראו הכל
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 transition-[translate] duration-200 group-hover:-translate-x-1" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0">
           {isLoading
-            ? [1, 2, 3].map((i) => <SupplierCardSkeleton key={i} />)
+            ? [1, 2, 3].map((i) => (
+                <div key={i} className="w-[72vw] max-w-[18rem] shrink-0 sm:w-auto sm:max-w-none">
+                  <SupplierCardSkeleton />
+                </div>
+              ))
             : similar.map((s) => (
                 <SupplierCard
                   key={s.id}
@@ -51,6 +52,7 @@ export default function SimilarSuppliers({ currentSupplierId, category }: Simila
                   priceFrom={s.priceFrom}
                   priceTo={s.priceTo}
                   category={s.category}
+                  className="w-[72vw] max-w-[18rem] shrink-0 snap-start sm:w-auto sm:max-w-none"
                 />
               ))}
         </div>

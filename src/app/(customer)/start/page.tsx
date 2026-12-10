@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Phone, User } from "lucide-react";
+import { Loader2, Phone, User } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import OtpInput from "@/components/ui/OtpInput";
@@ -203,31 +203,36 @@ function StartPageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center px-4 py-12">
+    <div className="flex min-h-[100svh] items-center justify-center bg-surface px-4 py-10 sm:py-12">
       <div className="w-full max-w-md">
         {/* Logo */}
-        <div className="text-center mb-8">
+        <div className="rise mb-7 text-center">
           <TopEventsLogo href="/" size="lg" />
-          <p className="text-text-muted mt-1 text-sm">
+          <p className="mt-2 text-sm text-text-muted">
             מצאו את הספקים המושלמים לאירוע שלכם
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-white rounded-3xl shadow-xl p-8 space-y-6">
+        <div
+          className="rise space-y-6 rounded-3xl border border-border bg-white p-6 shadow-[var(--shadow-card-hover)] sm:p-8"
+          style={{ "--i": 1 } as React.CSSProperties}
+        >
           {/* Step progress */}
-          <StepProgress
-            steps={STEPS}
-            currentStep={stage === "form" ? 1 : 2}
-          />
+          <div className="pb-3">
+            <StepProgress
+              steps={STEPS}
+              currentStep={stage === "form" ? 1 : 2}
+            />
+          </div>
 
           {stage === "form" ? (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">
-                  {mode === "signup" ? "היי! נשמח להכיר 👋" : "ברוכים השבים 👋"}
+                <h1 className="text-3xl font-bold text-text-main">
+                  {mode === "signup" ? "היי! נשמח להכיר" : "ברוכים השבים"}
                 </h1>
-                <p className="text-text-muted text-sm mt-1">
+                <p className="mt-1.5 text-text-muted">
                   {mode === "signup"
                     ? "מלאו פרטים בסיסיים כדי להמשיך"
                     : "הזינו את מספר הטלפון שאיתו נרשמתם"}
@@ -244,7 +249,7 @@ function StartPageContent() {
                       error={nameError || errors.name?.message}
                       {...register("name")}
                     />
-                    <User className="absolute start-3 top-9 h-4 w-4 text-text-muted pointer-events-none" />
+                    <User className="pointer-events-none absolute start-3.5 top-[2.9rem] h-4 w-4 -translate-y-1/2 text-text-muted" />
                   </div>
                 )}
 
@@ -260,7 +265,7 @@ function StartPageContent() {
                     helperText="יישלח אליכם קוד אימות"
                     {...register("phone")}
                   />
-                  <Phone className="absolute start-3 top-9 h-4 w-4 text-text-muted pointer-events-none" />
+                  <Phone className="pointer-events-none absolute start-3.5 top-[2.9rem] h-4 w-4 -translate-y-1/2 text-text-muted" />
                 </div>
 
                 <Button
@@ -273,7 +278,7 @@ function StartPageContent() {
                   המשיכו
                 </Button>
                 {otpError && (
-                  <p role="alert" className="text-sm text-red-600 text-center font-medium">
+                  <p role="alert" className="text-center text-sm font-medium text-danger">
                     {otpError}
                   </p>
                 )}
@@ -281,7 +286,7 @@ function StartPageContent() {
 
               <p className="text-center text-sm text-text-muted">
                 בלחיצה על &apos;המשיכו&apos; מסכימים ל
-                <Link href="/terms" className="text-primary-strong font-semibold">
+                <Link href="/terms" className="font-semibold text-primary-strong underline">
                   תנאי השימוש
                 </Link>
               </p>
@@ -289,12 +294,12 @@ function StartPageContent() {
           ) : (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">
-                  אימות מספר טלפון 📱
+                <h1 className="text-3xl font-bold text-text-main">
+                  אימות מספר טלפון
                 </h1>
-                <p className="text-text-muted text-sm mt-1">
+                <p className="mt-1.5 text-text-muted">
                   שלחנו קוד אימות למספר{" "}
-                  <span dir="ltr" className="font-semibold text-text-main">
+                  <span dir="ltr" className="tnum font-semibold text-text-main">
                     {formData?.phone}
                   </span>
                 </p>
@@ -302,9 +307,9 @@ function StartPageContent() {
 
               <div className="flex flex-col items-center gap-4 py-4">
                 {devOtp && (
-                  <div className="w-full text-center bg-amber-50 border border-amber-200 rounded-xl px-4 py-2 text-sm text-amber-800">
+                  <div className="w-full rounded-xl border border-warning/20 bg-warning-light px-4 py-2 text-center text-sm text-warning">
                     הקוד שלכם:{" "}
-                    <span dir="ltr" className="font-black tracking-widest">{devOtp}</span>
+                    <span dir="ltr" className="tnum font-bold tracking-[0.2em]">{devOtp}</span>
                   </div>
                 )}
                 <OtpInput
@@ -316,7 +321,8 @@ function StartPageContent() {
                   autoFocus
                 />
                 {isLoading && (
-                  <p className="text-sm text-text-muted animate-pulse">
+                  <p role="status" className="inline-flex items-center gap-2 text-sm text-text-muted">
+                    <Loader2 className="h-4 w-4 animate-spin" />
                     מאמת…
                   </p>
                 )}
@@ -357,14 +363,14 @@ function StartPageContent() {
 
         {/* Footer note */}
         {stage === "form" && (
-          <p className="text-center text-sm text-text-muted mt-6">
+          <p className="mt-4 text-center text-sm text-text-muted">
             {mode === "signup" ? (
               <>
                 יש לכם כבר חשבון?{" "}
                 <button
                   type="button"
                   onClick={() => { setMode("login"); setOtpError(""); setNameError(""); }}
-                  className="text-primary-strong font-bold underline"
+                  className="rounded py-2 font-bold text-primary-strong underline hover:text-primary-dark"
                 >
                   לחצו כאן
                 </button>{" "}
@@ -376,7 +382,7 @@ function StartPageContent() {
                 <button
                   type="button"
                   onClick={() => { setMode("signup"); setOtpError(""); }}
-                  className="text-primary-strong font-bold underline"
+                  className="rounded py-2 font-bold text-primary-strong underline hover:text-primary-dark"
                 >
                   הירשמו כאן
                 </button>

@@ -154,10 +154,7 @@ export default function PlanNewPage() {
   const current = STEPS[step];
 
   return (
-    <div
-      dir="rtl"
-      className="min-h-screen bg-gradient-to-br from-rose-50 to-amber-50"
-    >
+    <div dir="rtl" className="min-h-screen bg-surface">
       <StepShell
         stepIndex={step}
         stepCount={STEP_COUNT}
@@ -171,7 +168,7 @@ export default function PlanNewPage() {
         onSkip={canSkip ? handleNext : undefined}
       >
         {submitError && (
-          <div className="rounded-xl bg-red-50 p-3 text-sm font-medium text-red-600">
+          <div role="alert" className="mb-4 rounded-xl border border-danger/20 bg-danger-light p-3 text-sm font-medium text-danger">
             {submitError}
           </div>
         )}
@@ -202,7 +199,7 @@ export default function PlanNewPage() {
               modalTitle="מתי האירוע?"
               clearable
             />
-            <label className="flex cursor-pointer select-none items-center gap-2">
+            <label className="flex min-h-11 cursor-pointer select-none items-center gap-3">
               <input
                 type="checkbox"
                 checked={dateFlexible}
@@ -210,7 +207,7 @@ export default function PlanNewPage() {
                   setDateFlexible(e.target.checked);
                   setStepError("");
                 }}
-                className="h-5 w-5 rounded border-border accent-primary"
+                className="h-5 w-5 rounded border-border-strong accent-[var(--color-primary-strong)]"
               />
               <span className="text-sm font-medium text-text-main">
                 התאריך עדיין גמיש
@@ -294,7 +291,7 @@ export default function PlanNewPage() {
                 />
               </div>
               {budgetMode === "PER_GUEST" && budget !== null && guests !== null && (
-                <p className="mt-1.5 text-sm text-text-muted">
+                <p className="tnum mt-2 text-sm text-text-muted">
                   ≈{" "}
                   <span dir="ltr" className="font-semibold">
                     {formatIls(budget * guests)}
@@ -315,7 +312,7 @@ export default function PlanNewPage() {
         {step === 6 && <KosherToggle value={kosher} onChange={setKosher} />}
 
         {stepError && (
-          <p className="mt-3 text-sm font-medium text-red-500">{stepError}</p>
+          <p role="alert" className="mt-3 text-sm font-medium text-danger">{stepError}</p>
         )}
       </StepShell>
     </div>

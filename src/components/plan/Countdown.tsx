@@ -26,13 +26,13 @@ export default function Countdown({ date, dateFlexible }: CountdownProps) {
   } else {
     const days = daysUntil(date);
     if (days < 0) return null; // past event — render nothing
-    if (days === 0) text = "האירוע היום! 🎉";
+    if (days === 0) text = "האירוע היום!";
     else if (days === 1) text = "עוד יום לאירוע";
     else text = `עוד ${days} ימים לאירוע`;
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-light px-3 py-1 text-sm font-semibold text-primary-dark">
+    <span className="tnum inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-wash px-3 py-1 text-sm font-semibold text-primary-dark">
       <Calendar className="h-3.5 w-3.5" />
       {text}
     </span>

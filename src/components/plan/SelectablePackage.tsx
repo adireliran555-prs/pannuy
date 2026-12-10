@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import type { PickerPackageDTO } from "@/types/event";
 import { formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
@@ -31,21 +31,26 @@ export default function SelectablePackage({
       onClick={onSelect}
       aria-pressed={selected}
       className={cn(
-        "w-full rounded-xl border-2 p-3 text-start transition-colors duration-200",
+        "w-full rounded-xl border p-3.5 text-start transition-[border-color,background-color,box-shadow] duration-200",
         selected
-          ? "border-primary bg-primary-light"
-          : "border-border hover:border-primary/40"
+          ? "border-primary-strong bg-primary-wash ring-1 ring-primary-strong"
+          : "border-border-strong/70 bg-white hover:border-primary-strong/60"
       )}
     >
       <div className="flex items-start gap-3">
         {/* Radio dot (right side in RTL) */}
         <span
           className={cn(
-            "mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2",
-            selected ? "border-primary bg-primary-strong" : "border-border bg-white"
+            "mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border transition-colors duration-200",
+            selected ? "border-primary-strong bg-primary-strong" : "border-border-strong bg-white"
           )}
         >
-          {selected && <span className="h-2 w-2 rounded-full bg-white" />}
+          <span
+            className={cn(
+              "h-2 w-2 rounded-full bg-white transition-[scale,opacity] duration-200",
+              selected ? "scale-100 opacity-100" : "scale-50 opacity-0"
+            )}
+          />
         </span>
 
         <div className="min-w-0 flex-1 space-y-1.5">
@@ -54,7 +59,8 @@ export default function SelectablePackage({
             <span className="font-semibold text-text-main">{pkg.nameHe}</span>
             {pkg.isPopular && (
               <Badge variant="primary" size="sm">
-                ✨ פופולרי
+                <Sparkles className="h-3 w-3" />
+                פופולרי
               </Badge>
             )}
           </div>
@@ -63,12 +69,12 @@ export default function SelectablePackage({
           <div className="flex items-baseline gap-2">
             <span
               dir="ltr"
-              className={cn("font-black", overBudget ? "text-warning" : "text-primary-strong")}
+              className={cn("tnum text-lg font-bold", overBudget ? "text-warning" : "text-primary-strong")}
             >
               {formatPrice(pkg.price)}
             </span>
             {pkg.hours != null && (
-              <span className="text-xs text-text-muted">
+              <span className="tnum text-xs text-text-muted">
                 {pkg.hours} שעות
               </span>
             )}

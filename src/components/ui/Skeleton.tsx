@@ -6,30 +6,24 @@ interface SkeletonProps {
 
 export function Skeleton({ className }: SkeletonProps) {
   return (
-    <div
-      className={cn(
-        "skeleton-shimmer rounded-lg",
-        className
-      )}
-    />
+    <div aria-hidden className={cn("skeleton-shimmer rounded-lg", className)} />
   );
 }
 
 export function SupplierCardSkeleton() {
+  // Mirrors SupplierCard: a tall photo, then one row of facts.
   return (
-    <div className="bg-white rounded-2xl overflow-hidden border border-border">
-      <Skeleton className="aspect-[3/2] w-full rounded-none" />
-      <div className="p-4 space-y-3">
-        <div className="flex items-center gap-2">
-          <Skeleton className="h-4 w-32" />
+    <div aria-hidden>
+      <Skeleton className="aspect-[4/5] w-full rounded-2xl" />
+      <div className="flex items-start justify-between gap-3 px-1 pt-3">
+        <div className="space-y-2">
+          <Skeleton className="h-3.5 w-24" />
+          <Skeleton className="h-3.5 w-28" />
+        </div>
+        <div className="space-y-2">
+          <Skeleton className="h-3 w-10" />
           <Skeleton className="h-4 w-16" />
         </div>
-        <Skeleton className="h-4 w-24" />
-        <div className="flex items-center gap-2">
-          <Skeleton className="h-4 w-20" />
-          <Skeleton className="h-4 w-12" />
-        </div>
-        <Skeleton className="h-4 w-28" />
       </div>
     </div>
   );
@@ -38,7 +32,7 @@ export function SupplierCardSkeleton() {
 export function ProfilePageSkeleton() {
   return (
     <div className="space-y-6">
-      <Skeleton className="h-64 w-full rounded-2xl" />
+      <Skeleton className="h-64 w-full rounded-3xl" />
       <div className="flex gap-4 px-4">
         <Skeleton className="h-24 w-24 rounded-full" />
         <div className="space-y-2 flex-1">

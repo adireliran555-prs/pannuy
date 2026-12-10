@@ -14,7 +14,7 @@ export default function ProgressRing({
   label,
   sublabel,
 }: ProgressRingProps) {
-  const stroke = 10;
+  const stroke = 8;
   const r = (size - stroke) / 2;
   const circumference = 2 * Math.PI * r;
   const clamped = Math.max(0, Math.min(100, Math.round(pct)));
@@ -22,10 +22,12 @@ export default function ProgressRing({
 
   return (
     <div
+      role="img"
+      aria-label={`${label ?? `${clamped}%`}${sublabel ? ` ${sublabel}` : ""}`}
       className="relative inline-flex items-center justify-center"
       style={{ width: size, height: size }}
     >
-      <svg width={size} height={size} className="-rotate-90">
+      <svg width={size} height={size} className="-rotate-90" aria-hidden>
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -38,7 +40,7 @@ export default function ProgressRing({
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke="var(--color-primary)"
+          stroke="var(--color-primary-strong)"
           strokeWidth={stroke}
           fill="none"
           strokeLinecap="round"
@@ -48,11 +50,11 @@ export default function ProgressRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-black text-text-main leading-none">
+        <span className="font-display tnum text-4xl font-bold leading-none text-text-main">
           {label ?? `${clamped}%`}
         </span>
         {sublabel && (
-          <span className="mt-1 text-xs text-text-muted">{sublabel}</span>
+          <span className="mt-1.5 max-w-[5.5rem] text-center text-xs leading-tight text-text-muted">{sublabel}</span>
         )}
       </div>
     </div>

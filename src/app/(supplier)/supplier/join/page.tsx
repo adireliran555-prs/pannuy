@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Phone, User, Plus, X, Check, ChevronRight, Upload } from "lucide-react";
+import { Phone, User, Plus, X, Check, ChevronRight, Upload, ImagePlus } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import OtpInput from "@/components/ui/OtpInput";
@@ -426,10 +426,11 @@ export default function SupplierJoinPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-rose-50 py-8 px-4">
-      <div className="max-w-lg mx-auto">
+    <div className="relative min-h-screen overflow-hidden py-8 px-4">
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_60%_at_85%_0%,#F3E4D0_0%,transparent_60%)]" />
+      <div className="relative max-w-lg mx-auto">
         {/* Logo */}
-        <div className="text-center mb-8">
+        <div className="rise text-center mb-8">
           <TopEventsLogo href="/" size="lg" />
           <p className="text-text-muted text-sm mt-1">
             הצטרפו לקהילת הספקים
@@ -437,18 +438,18 @@ export default function SupplierJoinPage() {
         </div>
 
         {/* Step progress */}
-        <div className="bg-white rounded-3xl shadow-xl p-8 mb-6">
+        <div className="rise bg-white rounded-3xl border border-border shadow-[var(--shadow-card)] px-5 py-6 sm:px-8 mb-4" style={{ "--i": 1 } as React.CSSProperties}>
           <StepProgress steps={STEPS} currentStep={step} />
         </div>
 
         {/* Content */}
-        <div className="bg-white rounded-3xl shadow-xl p-8 space-y-6">
+        <div className="rise bg-white rounded-3xl border border-border shadow-[var(--shadow-card-hover)] p-6 sm:p-8 space-y-6" style={{ "--i": 2 } as React.CSSProperties}>
           {/* ── Step 1: Contact ── */}
           {step === 1 && stage === "form" && (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">
-                  פרטי קשר 👋
+                <h1 className="text-2xl font-bold text-text-main">
+                  פרטי קשר
                 </h1>
                 <p className="text-text-muted text-sm mt-1">
                   נתחיל עם הפרטים הבסיסיים
@@ -483,11 +484,10 @@ export default function SupplierJoinPage() {
                   בלחיצה על ״המשיכו״ יוצג{" "}
                   <Link href={SUPPLIER_AGREEMENT_URL} target="_blank" className="text-primary-strong underline">
                     הסכם ההתקשרות עם ספקים
-                  </Link>{" "}
-                  — כולל טבלת העמלות והפיצויים המוסכמים — לאישור לפני סיום ההרשמה.
+                  </Link>, כולל טבלת העמלות והפיצויים המוסכמים, לאישור לפני סיום ההרשמה.
                 </p>
                 {otpError && stage === "form" && (
-                  <p role="alert" className="text-red-500 text-xs font-medium">{otpError}</p>
+                  <p role="alert" className="text-danger text-xs font-medium">{otpError}</p>
                 )}
                 <Button type="submit" fullWidth size="lg" isLoading={isLoading}>
                   המשיכו
@@ -499,8 +499,8 @@ export default function SupplierJoinPage() {
           {step === 1 && stage === "otp" && (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">
-                  אימות מספר טלפון 📱
+                <h1 className="text-2xl font-bold text-text-main">
+                  אימות מספר טלפון
                 </h1>
                 <p className="text-text-muted text-sm mt-1">
                   שלחנו קוד למספר{" "}
@@ -532,8 +532,8 @@ export default function SupplierJoinPage() {
           {step === 2 && (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">
-                  הפרופיל שלי 📸
+                <h1 className="text-2xl font-bold text-text-main">
+                  הפרופיל שלי
                 </h1>
                 <p className="text-text-muted text-sm mt-1">
                   ספרו ללקוחות מי אתם
@@ -573,7 +573,7 @@ export default function SupplierJoinPage() {
                   <select
                     value={selectedCity}
                     onChange={(e) => setSelectedCity(e.target.value)}
-                    className="w-full h-12 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full h-12 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                   >
                     <option value="">בחרו עיר…</option>
                     {ISRAELI_CITIES.map((c) => (
@@ -620,7 +620,7 @@ export default function SupplierJoinPage() {
                     <label className="text-sm font-semibold text-text-main">
                       קצת עליי
                     </label>
-                    <span className={cn("text-xs font-medium", bio.length > 450 ? "text-red-500" : "text-text-muted")}>
+                    <span className={cn("text-xs font-medium", bio.length > 450 ? "text-danger" : "text-text-muted")}>
                       {bio.length}/500
                     </span>
                   </div>
@@ -632,33 +632,33 @@ export default function SupplierJoinPage() {
                     className={cn(
                       "w-full rounded-xl border px-4 py-3 text-base text-text-main placeholder:text-text-muted focus:outline-none focus:ring-2 resize-none",
                       step2Attempted && bio.length < 20
-                        ? "border-red-400 focus:border-red-400 focus:ring-red-200"
+                        ? "border-danger/30 focus:border-danger/30 focus:ring-danger/15"
                         : "border-border focus:border-primary focus:ring-primary/20"
                     )}
                   />
                   {step2Attempted && bio.length < 20 && (
-                    <p className="text-red-500 text-xs mt-1 font-medium">
+                    <p className="text-danger text-xs mt-1 font-medium">
                       {bio.length === 0
                         ? "חובה להוסיף תיאור עצמי"
-                        : `התיאור קצר מדי — צריך לפחות 20 תווים (חסרים ${20 - bio.length})`}
+                        : `התיאור קצר מדי, צריך לפחות 20 תווים (חסרים ${20 - bio.length})`}
                     </p>
                   )}
                 </div>
               </div>
 
               {step2Attempted && !selectedCity && (
-                <p className="text-red-500 text-xs -mt-3 font-medium">חובה לבחור עיר</p>
+                <p className="text-danger text-xs -mt-3 font-medium">חובה לבחור עיר</p>
               )}
               {step2Attempted && selectedAreas.length === 0 && (
-                <p className="text-red-500 text-xs -mt-3 font-medium">חובה לבחור לפחות אזור שירות אחד</p>
+                <p className="text-danger text-xs -mt-3 font-medium">חובה לבחור לפחות אזור שירות אחד</p>
               )}
 
               {step2Attempted && selectedEventTypes.length === 0 && (
-                <p className="text-red-500 text-xs -mt-3 font-medium">חובה לבחור לפחות סוג אירוע אחד</p>
+                <p className="text-danger text-xs -mt-3 font-medium">חובה לבחור לפחות סוג אירוע אחד</p>
               )}
 
               {step2Attempted && !selectedCategory && (
-                <p className="text-red-500 text-xs -mt-3 font-medium">חובה לבחור תחום עיסוק</p>
+                <p className="text-danger text-xs -mt-3 font-medium">חובה לבחור תחום עיסוק</p>
               )}
               <Button
                 fullWidth
@@ -685,8 +685,8 @@ export default function SupplierJoinPage() {
           {step === 3 && (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">
-                  תמונות 🖼
+                <h1 className="text-2xl font-bold text-text-main">
+                  תמונות
                 </h1>
                 <p className="text-text-muted text-sm mt-1">
                   הוסיפו תמונות מתיק העבודות שלכם
@@ -720,7 +720,7 @@ export default function SupplierJoinPage() {
               {/* Import from existing website / landing page */}
               <div className="p-4 bg-primary-light/40 border border-primary/30 rounded-xl space-y-2">
                 <p className="text-sm font-semibold text-text-main">
-                  יש לכם אתר או דף נחיתה? ייבאו ממנו תמונות ✨
+                  יש לכם אתר או דף נחיתה? ייבאו ממנו תמונות
                 </p>
                 <p className="text-xs text-text-muted">
                   הדביקו קישור ונמשוך אוטומטית את התמונות והפרטים מהאתר שלכם.
@@ -735,7 +735,7 @@ export default function SupplierJoinPage() {
                     }
                     placeholder="https://your-site.com"
                     dir="ltr"
-                    className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                   />
                   <Button
                     onClick={handleImportLanding}
@@ -760,7 +760,7 @@ export default function SupplierJoinPage() {
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addPhoto())}
                   placeholder="https://… (הוספת תמונה בודדת)"
                   dir="ltr"
-                  className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                 />
                 <Button
                   onClick={addPhoto}
@@ -778,7 +778,7 @@ export default function SupplierJoinPage() {
                   {photos.map((photo, idx) => (
                     <div
                       key={idx}
-                      className="relative aspect-square rounded-xl overflow-hidden bg-gray-100 group"
+                      className="relative aspect-square rounded-xl overflow-hidden bg-primary-wash group"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -789,7 +789,7 @@ export default function SupplierJoinPage() {
                       />
                       <button
                         onClick={() => removePhoto(idx)}
-                        className="absolute top-1 start-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute top-1 start-1 w-6 h-6 bg-danger text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -799,15 +799,15 @@ export default function SupplierJoinPage() {
               )}
 
               {photos.length === 0 && (
-                <div className="border-2 border-dashed border-border rounded-2xl p-10 text-center text-text-muted">
-                  <p className="text-4xl mb-2">📷</p>
+                <div className="rounded-2xl border border-dashed border-border-strong bg-surface p-10 text-center text-text-muted">
+                  <ImagePlus className="mx-auto mb-3 h-8 w-8 text-primary-strong" strokeWidth={1.5} aria-hidden />
                   <p className="font-medium">הוסיפו תמונות מתיק העבודות</p>
                   <p className="text-sm mt-1">עד 20 תמונות</p>
                 </div>
               )}
 
               <div className="flex gap-3">
-                <Button variant="secondary" onClick={() => setStep(2)} className="flex-shrink-0">
+                <Button variant="secondary" onClick={() => setStep(2)} className="shrink-0">
                   <ChevronRight className="h-4 w-4" />
                 </Button>
                 <Button fullWidth size="lg" onClick={() => setStep(4)}>
@@ -828,8 +828,8 @@ export default function SupplierJoinPage() {
           {step === 4 && (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">
-                  חבילות ומחירים 💰
+                <h1 className="text-2xl font-bold text-text-main">
+                  חבילות ומחירים
                 </h1>
                 <p className="text-text-muted text-sm mt-1">
                   הגדירו עד 3 חבילות
@@ -840,10 +840,10 @@ export default function SupplierJoinPage() {
                 {packages.map((pkg, pkgIdx) => (
                   <div
                     key={pkg.id}
-                    className="border-2 border-border rounded-2xl p-5 space-y-4 relative"
+                    className="relative space-y-4 rounded-2xl border border-border p-5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-bold text-text-muted uppercase tracking-wide">
+                      <span className="text-sm font-bold text-text-muted">
                         חבילה {pkgIdx + 1}
                       </span>
                       <label className="flex items-center gap-2 text-sm font-medium text-text-muted cursor-pointer">
@@ -876,7 +876,7 @@ export default function SupplierJoinPage() {
                           value={pkg.price}
                           onChange={(e) => updatePackage(pkg.id, "price", e.target.value)}
                           dir="ltr"
-                          className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                          className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                         />
                       </div>
                       <div>
@@ -889,7 +889,7 @@ export default function SupplierJoinPage() {
                           value={pkg.hours}
                           onChange={(e) => updatePackage(pkg.id, "hours", e.target.value)}
                           dir="ltr"
-                          className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                          className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                         />
                       </div>
                     </div>
@@ -923,7 +923,7 @@ export default function SupplierJoinPage() {
                           onKeyDown={(e) =>
                             e.key === "Enter" && (e.preventDefault(), addInclude(pkg.id))
                           }
-                          className="flex-1 h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                          className="flex-1 h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                         />
                         <button
                           type="button"
@@ -941,7 +941,7 @@ export default function SupplierJoinPage() {
                   <button
                     type="button"
                     onClick={addPackage}
-                    className="w-full flex items-center justify-center gap-2 py-4 border-2 border-dashed border-border rounded-2xl text-text-muted hover:border-primary hover:text-primary-strong transition-colors font-medium text-sm"
+                    className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-border-strong text-sm font-semibold text-text-muted hover:border-primary-strong hover:bg-primary-wash hover:text-primary-strong"
                   >
                     <Plus className="h-4 w-4" />
                     הוסיפו חבילה
@@ -950,7 +950,7 @@ export default function SupplierJoinPage() {
               </div>
 
               <div className="flex gap-3">
-                <Button variant="secondary" onClick={() => setStep(3)} className="flex-shrink-0">
+                <Button variant="secondary" onClick={() => setStep(3)} className="shrink-0">
                   <ChevronRight className="h-4 w-4" />
                 </Button>
                 <Button
@@ -959,11 +959,11 @@ export default function SupplierJoinPage() {
                   isLoading={isLoading}
                   onClick={handleFinalSubmit}
                 >
-                  {coreSaved ? "נסו שוב" : "שלחו לאישור 🎉"}
+                  {coreSaved ? "נסו שוב" : "שלחו לאישור"}
                 </Button>
               </div>
               {submitError && (
-                <div role="alert" className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 space-y-2">
+                <div role="alert" className="rounded-xl bg-danger-light border border-danger/30 px-4 py-3 text-sm text-danger space-y-2">
                   <p>{submitError}</p>
                   {coreSaved && (
                     <button

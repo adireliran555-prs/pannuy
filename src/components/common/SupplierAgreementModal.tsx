@@ -79,10 +79,10 @@ export default function SupplierAgreementModal({ open, onClose, onAccept, isLoad
 
           <section className="space-y-2">
             <h3 className="flex items-center gap-2 font-bold text-text-main">
-              <AlertTriangle className="h-4 w-4 text-amber-600" />
+              <AlertTriangle className="h-4 w-4 text-warning" />
               קנסות ופיצויים מוסכמים
             </h3>
-            <ul className="space-y-1.5 text-sm text-text-main list-disc ps-5">
+            <ul className="tnum space-y-1.5 text-sm leading-relaxed text-text-main list-disc ps-5 marker:text-warning">
               <li>
                 עקיפת הפלטפורמה (סגירת עסקה עם לקוח שהגיע דרכנו ללא דיווח): פיצוי
                 מוסכם קבוע של{" "}
@@ -107,13 +107,13 @@ export default function SupplierAgreementModal({ open, onClose, onAccept, isLoad
             <button
               type="button"
               onClick={() => setShowFull((v) => !v)}
-              className="flex items-center gap-2 text-sm font-semibold text-primary-strong underline"
+              className="flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-strong underline"
             >
               <FileText className="h-4 w-4" />
               {showFull ? "הסתירו את ההסכם המלא" : "הציגו את ההסכם המלא"}
             </button>
             {showFull && (
-              <div className="rounded-xl border border-border bg-gray-50 p-4 text-sm text-text-main space-y-5 [&_h2]:text-base">
+              <div className="rounded-xl border border-border bg-surface p-4 text-sm text-text-main space-y-5 [&_h2]:text-base">
                 <SupplierAgreementBody />
               </div>
             )}
@@ -121,10 +121,10 @@ export default function SupplierAgreementModal({ open, onClose, onAccept, isLoad
 
           <section className="space-y-3 border-t border-border pt-4">
             {CHECKS.map((c) => (
-              <label key={c.key} className="flex items-start gap-2 text-sm text-text-main cursor-pointer">
+              <label key={c.key} className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-border p-3 text-sm leading-relaxed text-text-main hover:bg-primary-wash/60 has-[:checked]:border-primary-strong/50 has-[:checked]:bg-primary-wash">
                 <input
                   type="checkbox"
-                  className="mt-0.5 rounded accent-primary"
+                  className="mt-0.5 h-5 w-5 shrink-0 rounded accent-primary-strong"
                   checked={checked[c.key]}
                   onChange={(e) => setChecked((prev) => ({ ...prev, [c.key]: e.target.checked }))}
                 />
@@ -132,7 +132,7 @@ export default function SupplierAgreementModal({ open, onClose, onAccept, isLoad
               </label>
             ))}
             {attempted && !allChecked && (
-              <p className="text-red-500 text-xs font-medium">יש לאשר את שלוש התיבות כדי להמשיך</p>
+              <p role="alert" className="text-danger text-sm font-medium">יש לאשר את שלוש התיבות כדי להמשיך</p>
             )}
           </section>
         </div>

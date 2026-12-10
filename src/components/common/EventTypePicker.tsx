@@ -1,8 +1,15 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Briefcase, Cake, Check, Gem, PartyPopper, Star, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EVENT_TYPES } from "@/lib/event-types";
+
+const EVENT_ICONS: Record<string, LucideIcon> = {
+  wedding: Gem,
+  bar_mitzvah: Star,
+  birthday: Cake,
+  corporate: Briefcase,
+};
 
 interface EventTypePickerProps {
   value: string[];
@@ -34,30 +41,33 @@ export default function EventTypePicker({
 
   return (
     <div className={className}>
-      <label className="text-sm font-semibold text-text-main block mb-2">
+      <label className="mb-2 block text-sm font-semibold text-text-main">
         {label}
       </label>
       {hint && (
         <p className="text-xs text-text-muted mb-2">{hint}</p>
       )}
       <div className="grid grid-cols-2 gap-2 sm:gap-3">
-        {EVENT_TYPES.map(({ id, label: eventLabel, emoji }) => {
+        {EVENT_TYPES.map(({ id, label: eventLabel }) => {
           const selected = value.includes(id);
+          const Icon = EVENT_ICONS[id] ?? PartyPopper;
           return (
             <button
               key={id}
               type="button"
+              aria-pressed={selected}
               onClick={() => toggle(id)}
               className={cn(
-                "flex items-center gap-2 p-3 rounded-xl border-2 text-start text-sm font-semibold transition",
+                "flex min-h-12 items-center gap-2.5 rounded-xl border px-3.5 py-3 text-start text-sm font-semibold",
                 selected
-                  ? "border-primary bg-primary-strong text-white"
-                  : "border-border text-text-main hover:border-primary/40 bg-white"
+                  ? "border-primary-strong bg-primary-strong text-white"
+                  : "border-border-strong/70 bg-white text-text-main hover:border-primary-strong/60 hover:bg-primary-wash"
               )}
             >
-              <span className="text-lg shrink-0" aria-hidden>
-                {emoji}
-              </span>
+              <Icon
+                className={cn("h-[18px] w-[18px] shrink-0", selected ? "text-white" : "text-primary-strong")}
+                aria-hidden
+              />
               <span className="flex-1">{eventLabel}</span>
               {multiple && selected && (
                 <Check className="h-3.5 w-3.5 shrink-0" aria-hidden />

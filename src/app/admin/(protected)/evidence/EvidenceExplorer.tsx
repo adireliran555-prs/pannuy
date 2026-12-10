@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Download, ShieldCheck, Search, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
+import { Download, ShieldCheck, Search, ChevronDown } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { AdminEmpty, FIELD } from "../_ui";
 import type { EvidenceRow } from "@/lib/evidence-query";
 
 const TYPE_LABEL: Record<string, string> = {
@@ -145,32 +146,39 @@ export default function EvidenceExplorer() {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-2xl border border-border p-4 space-y-3">
+      <div className="space-y-3 rounded-2xl border border-border bg-white p-4">
         {pairLocked && (
-          <div className="flex flex-wrap items-center gap-2 text-xs bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-            <span className="font-semibold text-amber-800">מסונן לזוג לקוח↔ספק ספציפי</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-warning/25 bg-warning-light px-3 py-2 text-xs text-text-main">
+            <span className="font-semibold text-warning">מסונן לזוג לקוח↔ספק ספציפי</span>
             {rows[0]?.customerName && <span>לקוח: {rows[0].customerName}</span>}
             {rows[0]?.supplierName && <span>ספק: {rows[0].supplierName}</span>}
-            <button type="button" onClick={clearPair} className="text-primary-strong underline ms-auto">
+            <button
+              type="button"
+              onClick={clearPair}
+              className="ms-auto min-h-8 rounded-full px-2 font-semibold text-primary-strong underline hover:text-primary-dark"
+            >
               נקו סינון זוג
             </button>
           </div>
         )}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
           <input
-            className="rounded-xl border border-border px-3 py-2 text-sm"
+            className={FIELD}
             placeholder="לקוח: שם או טלפון"
+            aria-label="לקוח: שם או טלפון"
             value={filters.customer}
             onChange={(e) => setFilters({ ...filters, customer: e.target.value })}
           />
           <input
-            className="rounded-xl border border-border px-3 py-2 text-sm"
+            className={FIELD}
             placeholder="ספק: שם / slug / טלפון"
+            aria-label="ספק: שם, slug או טלפון"
             value={filters.supplier}
             onChange={(e) => setFilters({ ...filters, supplier: e.target.value })}
           />
           <select
-            className="rounded-xl border border-border px-3 py-2 text-sm bg-white"
+            className={FIELD}
+            aria-label="סוג אירוע"
             value={filters.type}
             onChange={(e) => setFilters({ ...filters, type: e.target.value })}
           >
@@ -184,7 +192,7 @@ export default function EvidenceExplorer() {
           <input
             type="date"
             dir="ltr"
-            className="rounded-xl border border-border px-3 py-2 text-sm"
+            className={cn(FIELD, "tnum")}
             value={filters.from}
             onChange={(e) => setFilters({ ...filters, from: e.target.value })}
             aria-label="מתאריך"
@@ -192,20 +200,20 @@ export default function EvidenceExplorer() {
           <input
             type="date"
             dir="ltr"
-            className="rounded-xl border border-border px-3 py-2 text-sm"
+            className={cn(FIELD, "tnum")}
             value={filters.to}
             onChange={(e) => setFilters({ ...filters, to: e.target.value })}
             aria-label="עד תאריך"
           />
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" onClick={applyFilters} isLoading={loading}>
             <Search className="h-4 w-4" />
             חיפוש
           </Button>
           <a
             href={`/api/admin/evidence/export?${toQuery(filters)}`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-1.5 text-sm font-semibold hover:bg-surface"
+            className="pressable inline-flex min-h-10 items-center gap-2 rounded-full border border-border-strong bg-white px-4 text-sm font-semibold text-primary-strong hover:border-primary-strong/60 hover:bg-primary-wash"
           >
             <Download className="h-4 w-4" />
             ייצוא CSV
@@ -216,44 +224,65 @@ export default function EvidenceExplorer() {
           </Button>
           {verify && (
             <span
+              role="status"
               className={cn(
-                "inline-flex items-center rounded-xl px-3 py-1.5 text-xs font-bold",
-                verify.ok ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"
+                "tnum inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-semibold",
+                verify.ok
+                  ? "border-success/20 bg-success-light text-success"
+                  : "border-danger/25 bg-danger-light text-danger"
               )}
             >
               {verify.ok
-                ? `השרשרת תקינה — ${verify.checked.toLocaleString("he-IL")} רשומות אומתו`
+                ? `השרשרת תקינה: ${verify.checked.toLocaleString("he-IL")} רשומות אומתו`
                 : `שרשרת שבורה ברשומה מס׳ ${verify.brokenAtSeq} (אומתו ${verify.checked})`}
             </span>
           )}
         </div>
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && (
+          <p role="alert" className="text-sm font-medium text-danger">
+            {error}
+          </p>
+        )}
       </div>
 
-      {rows.length === 0 && !loading ? (
-        <div className="bg-white rounded-2xl border border-border p-10 text-center text-text-muted">
-          אין אירועים לסינון הזה.
+      {rows.length === 0 && loading ? (
+        <div className="overflow-hidden rounded-2xl border border-border bg-white" aria-busy="true">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="flex items-center gap-3 border-b border-border/70 px-4 py-3.5 last:border-b-0">
+              <div className="skeleton-shimmer h-4 w-28 rounded-full" />
+              <div className="skeleton-shimmer h-5 w-32 rounded-full" />
+              <div className="skeleton-shimmer h-4 w-40 rounded-full" />
+            </div>
+          ))}
         </div>
+      ) : rows.length === 0 ? (
+        <AdminEmpty>אין אירועים לסינון הזה.</AdminEmpty>
       ) : (
-        <div className="bg-white rounded-2xl border border-border divide-y divide-border">
+        <div className="overflow-hidden rounded-2xl border border-border bg-white">
           {rows.map((r) => {
             const open = expanded.has(r.id);
             const exposure = EXPOSURE_TYPES.has(r.type);
             return (
-              <div key={r.id} className="px-4 py-3">
-                <button type="button" onClick={() => toggle(r.id)} className="w-full text-start">
+              <div key={r.id} className="border-b border-border/70 last:border-b-0">
+                <button
+                  type="button"
+                  data-no-press
+                  onClick={() => toggle(r.id)}
+                  aria-expanded={open}
+                  className="w-full px-4 py-3 text-start hover:bg-primary-wash/60 focus-visible:outline-offset-[-2px]"
+                >
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="text-xs text-text-muted whitespace-nowrap" dir="ltr">
+                    <span className="tnum whitespace-nowrap text-xs text-text-muted" dir="ltr">
                       {formatDateTime(r.createdAt)}
                     </span>
                     <span
                       className={cn(
-                        "text-xs font-bold rounded-full px-2 py-0.5",
+                        "rounded-full border px-2.5 py-0.5 text-xs font-semibold",
                         exposure
-                          ? "bg-amber-100 text-amber-800"
+                          ? "border-warning/25 bg-warning-light text-warning"
                           : r.type === "ADMIN_ACTION"
-                            ? "bg-purple-100 text-purple-800"
-                            : "bg-surface text-text-main"
+                            ? "border-primary/30 bg-primary-wash text-primary-dark"
+                            : "border-border bg-surface text-text-main"
                       )}
                     >
                       {TYPE_LABEL[r.type] ?? r.type}
@@ -261,9 +290,9 @@ export default function EvidenceExplorer() {
                     <span className="text-xs text-text-muted">{ACTOR_LABEL[r.actorType] ?? r.actorType}</span>
                     {r.customerName && (
                       <span className="text-sm">
-                        לקוח: <strong>{r.customerName}</strong>
+                        לקוח: <strong className="font-semibold">{r.customerName}</strong>
                         {r.customerPhone && (
-                          <span className="text-text-muted" dir="ltr">
+                          <span className="tnum text-text-muted" dir="ltr">
                             {" "}
                             {r.customerPhone}
                           </span>
@@ -272,40 +301,50 @@ export default function EvidenceExplorer() {
                     )}
                     {r.supplierName && (
                       <span className="text-sm">
-                        ספק: <strong>{r.supplierName}</strong>
+                        ספק: <strong className="font-semibold">{r.supplierName}</strong>
                       </span>
                     )}
-                    <span className="ms-auto text-text-muted">
-                      {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "ms-auto h-4 w-4 text-text-muted transition-transform duration-200",
+                        open && "rotate-180"
+                      )}
+                    />
                   </div>
                 </button>
                 {open && (
-                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <div className="space-y-1">
+                  <div className="grid grid-cols-1 gap-3 bg-surface px-4 py-4 text-xs sm:grid-cols-2">
+                    <dl className="tnum space-y-1.5">
                       <div>
-                        <span className="text-text-muted">מס׳ רשומה:</span> <span dir="ltr">{r.seq}</span>
+                        <dt className="inline text-text-muted">מס׳ רשומה:</dt>{" "}
+                        <dd className="inline" dir="ltr">{r.seq}</dd>
                       </div>
                       <div>
-                        <span className="text-text-muted">IP:</span> <span dir="ltr">{r.ip ?? "—"}</span>
+                        <dt className="inline text-text-muted">IP:</dt>{" "}
+                        <dd className="inline" dir="ltr">{r.ip ?? "—"}</dd>
                       </div>
                       <div className="break-all">
-                        <span className="text-text-muted">דפדפן:</span> <span dir="ltr">{r.userAgent ?? "—"}</span>
+                        <dt className="inline text-text-muted">דפדפן:</dt>{" "}
+                        <dd className="inline" dir="ltr">{r.userAgent ?? "—"}</dd>
                       </div>
                       <div>
-                        <span className="text-text-muted">מזהה סשן:</span> <span dir="ltr">{r.sessionId ?? "—"}</span>
+                        <dt className="inline text-text-muted">מזהה סשן:</dt>{" "}
+                        <dd className="inline" dir="ltr">{r.sessionId ?? "—"}</dd>
                       </div>
                       <div>
-                        <span className="text-text-muted">יעד:</span> {r.targetType ?? "—"}{" "}
-                        <span dir="ltr">{r.targetId ?? ""}</span>
+                        <dt className="inline text-text-muted">יעד:</dt>{" "}
+                        <dd className="inline">
+                          {r.targetType ?? "—"} <span dir="ltr">{r.targetId ?? ""}</span>
+                        </dd>
                       </div>
                       <div className="break-all">
-                        <span className="text-text-muted">hash:</span> <span dir="ltr">{r.hash}</span>
+                        <dt className="inline text-text-muted">hash:</dt>{" "}
+                        <dd className="inline" dir="ltr">{r.hash}</dd>
                       </div>
-                    </div>
+                    </dl>
                     <pre
                       dir="ltr"
-                      className="bg-surface rounded-xl p-3 overflow-x-auto text-[11px] leading-relaxed max-h-64"
+                      className="max-h-64 overflow-auto rounded-xl border border-border bg-white p-3 font-mono text-[11px] leading-relaxed"
                     >
                       {JSON.stringify(r.payload ?? {}, null, 2)}
                     </pre>
@@ -317,7 +356,6 @@ export default function EvidenceExplorer() {
           {nextCursor && (
             <div className="p-4 text-center">
               <Button size="sm" variant="secondary" onClick={() => load(filters, nextCursor)} isLoading={loading}>
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 טענו עוד
               </Button>
             </div>

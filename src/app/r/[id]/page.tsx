@@ -26,13 +26,16 @@ export default async function ReferralFollowUpPage({
   const isOwner = !!session && session.type === "customer" && session.id === referral?.customerId;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-12">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <TopEventsLogo href="/" size="lg" />
+        <div className="rise mb-8 text-center">
+          <TopEventsLogo href="/" size="md" />
         </div>
 
-        <div className="bg-white rounded-3xl shadow-xl p-8 space-y-6">
+        <div
+          className="rise space-y-6 rounded-3xl border border-border bg-white p-6 shadow-[var(--shadow-card-hover)] sm:p-8"
+          style={{ "--i": 1 } as React.CSSProperties}
+        >
           {!referral ? (
             <p className="text-center text-text-muted">
               הקישור אינו תקף יותר.
@@ -40,7 +43,7 @@ export default async function ReferralFollowUpPage({
           ) : (
             <>
               <div className="text-center space-y-2">
-                <h1 className="text-2xl font-black text-text-main">
+                <h1 className="text-3xl font-bold text-text-main">
                   הצלחתם ליצור קשר?
                 </h1>
                 <p className="text-text-muted">
@@ -52,7 +55,9 @@ export default async function ReferralFollowUpPage({
               {isOwner && !referral.customerOutcome ? (
                 <OutcomePrompt referralId={referral.id} supplierName={referral.supplier?.name ?? "הספק"} />
               ) : isOwner ? (
-                <p className="text-center text-green-700 font-semibold">תודה, העדכון שלכם נשמר 🙏</p>
+                <p role="status" className="rounded-2xl border border-success/20 bg-success-light px-4 py-3 text-center font-semibold text-success">
+                  תודה, העדכון שלכם נשמר
+                </p>
               ) : (
                 <RespondButtons referralId={referral.id} initialStatus={referral.status} />
               )}

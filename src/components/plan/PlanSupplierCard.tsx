@@ -96,8 +96,8 @@ export default function ProfilePlanPicker({
           <Sparkles className="h-5 w-5 flex-shrink-0 text-primary-strong" />
           <h2
             className={cn(
-              "font-black text-text-main",
-              sidebar ? "text-lg" : "text-xl"
+              "font-bold text-text-main",
+              sidebar ? "text-xl" : "text-2xl"
             )}
           >
             בחרו חבילה לאירוע שלכם
@@ -107,13 +107,13 @@ export default function ProfilePlanPicker({
           </Badge>
         </div>
         <p className="text-sm text-text-muted">
-          הוסיפו את {supplierName} לתוכנית האירוע שלכם — בחרו חבילה ונחזיר
+          הוסיפו את {supplierName} לתוכנית האירוע שלכם: בחרו חבילה ונחזיר
           אתכם לתוכנית.
         </p>
       </div>
 
       {packages.length === 0 ? (
-        <p className="rounded-xl bg-white/70 p-3 text-sm text-text-muted">
+        <p className="rounded-xl border border-border bg-white p-3 text-sm text-text-muted">
           לספק זה עדיין אין חבילות לבחירה. אפשר לחזור לתוכנית ולבחור ספק אחר.
         </p>
       ) : (
@@ -136,7 +136,7 @@ export default function ProfilePlanPicker({
           </div>
 
           {error && (
-            <p className="rounded-xl bg-red-50 p-3 text-sm font-medium text-red-600">
+            <p role="alert" className="rounded-xl border border-danger/20 bg-danger-light p-3 text-sm font-medium text-danger">
               {error}
             </p>
           )}
@@ -161,7 +161,7 @@ export default function ProfilePlanPicker({
               {alreadySelected ? "נבחר לאירוע" : "בחרו לאירוע"}
             </Button>
             {selectedPkg && allocated != null && (
-              <span className="text-xs text-text-muted">
+              <span className="tnum text-sm text-text-muted">
                 תקציב מומלץ לקטגוריה:{" "}
                 <span dir="ltr">{formatIls(allocated)}</span>
               </span>
@@ -175,7 +175,7 @@ export default function ProfilePlanPicker({
   if (sidebar) return <div className="space-y-4">{body}</div>;
 
   return (
-    <div className="border-b border-primary/20 bg-primary-light/60">
+    <div className="border-b border-primary/30 bg-primary-wash">
       <div className="mx-auto max-w-7xl space-y-4 px-4 py-6 sm:px-6">{body}</div>
     </div>
   );

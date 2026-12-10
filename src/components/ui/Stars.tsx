@@ -45,7 +45,7 @@ export default function Stars({
             <Star
               className={cn(
                 sizes[size],
-                "transition-colors duration-100",
+                "transition-colors duration-150",
                 filled ? "star-filled" : "star-empty"
               )}
             />
@@ -66,18 +66,18 @@ export default function Stars({
               onClick={() => onChange?.(star)}
               aria-label={`${star} כוכבים`}
               aria-pressed={filled}
-              className="transition-transform duration-100 hover:scale-110 cursor-pointer"
+              className="-m-1.5 flex min-h-11 min-w-9 cursor-pointer items-center justify-center rounded-full p-1.5 hover:bg-primary-wash"
             >
               {icon}
             </button>
           );
         })}
       </div>
-      <span className={cn("font-semibold text-text-main", textSizes[size])}>
+      <span className={cn("tnum font-semibold text-text-main", textSizes[size])}>
         {rating.toFixed(1)}
       </span>
       {count !== undefined && (
-        <span className={cn("text-text-muted", textSizes[size])}>
+        <span className={cn("tnum text-text-muted", textSizes[size])}>
           ({count.toLocaleString("he-IL")})
         </span>
       )}

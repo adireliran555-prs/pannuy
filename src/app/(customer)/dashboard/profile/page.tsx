@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, LogOut } from "lucide-react";
 import DashboardLayout from "@/components/common/DashboardLayout";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
@@ -13,7 +13,7 @@ import MultiSelectDropdown from "@/components/ui/MultiSelectDropdown";
 import { REGIONS } from "@/lib/regions";
 import { getEventContext } from "@/lib/event-context";
 
-const REGION_OPTIONS = REGIONS.map((r) => ({ value: r.id, label: `${r.emoji} ${r.label}` }));
+const REGION_OPTIONS = REGIONS.map((r) => ({ value: r.id, label: r.label }));
 
 const schema = z.object({
   name: z.string().min(2, "שם חייב להכיל לפחות 2 תווים"),
@@ -108,34 +108,34 @@ export default function ProfilePage() {
     <DashboardLayout>
       <div className="space-y-6 max-w-lg">
         {/* Header */}
-        <div>
-          <h1 className="text-2xl font-black text-text-main">
+        <div className="rise">
+          <h1 className="text-2xl font-bold text-text-main sm:text-3xl">
             הפרופיל שלי
           </h1>
-          <p className="text-text-muted text-sm mt-1">
+          <p className="mt-1 text-text-muted">
             עדכנו את הפרטים שלכם
           </p>
         </div>
 
         {/* Success toast */}
         {saveSuccess && (
-          <div className="flex items-center gap-3 bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-green-700 text-sm font-semibold">
+          <div role="status" className="rise flex items-center gap-3 rounded-xl border border-success/20 bg-success-light px-4 py-3 text-sm font-semibold text-success">
             <CheckCircle className="h-5 w-5" />
-            הפרופיל עודכן בהצלחה!
+            הפרופיל עודכן בהצלחה
           </div>
         )}
 
         {/* Profile card */}
-        <div className="bg-white rounded-2xl border border-border p-6">
+        <div className="rise rounded-2xl border border-border bg-white p-5 shadow-[var(--shadow-card)] sm:p-6" style={{ "--i": 1 } as React.CSSProperties}>
           {/* Avatar */}
           <div className="flex items-center gap-4 pb-6 mb-6 border-b border-border">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-rose-200 to-primary flex items-center justify-center text-2xl font-black text-white flex-shrink-0">
+            <div className="font-display flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-ink text-2xl font-bold text-primary">
               {initials}
             </div>
             <div>
-              <p className="font-bold text-text-main">{profile?.name ?? "…"}</p>
+              <p className="font-display text-xl font-bold leading-tight text-text-main">{profile?.name ?? "…"}</p>
               <p className="text-text-muted text-sm">
-                {eventType === undefined || eventType === "wedding" ? "זוג בדרך 💍" : "האירוע שלכם"}
+                {eventType === undefined || eventType === "wedding" ? "זוג בדרך" : "האירוע שלכם"}
               </p>
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function ProfilePage() {
           {isFetching ? (
             <div className="space-y-4">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-12 bg-gray-100 rounded-xl animate-pulse" />
+                <div key={i} className="skeleton-shimmer h-12 rounded-xl" />
               ))}
             </div>
           ) : (
@@ -161,8 +161,8 @@ export default function ProfilePage() {
                 <label className="text-sm font-semibold text-text-main">
                   מספר טלפון
                 </label>
-                <div className="flex items-center gap-3 h-12 px-4 bg-surface rounded-xl border border-border text-text-muted text-base" dir="ltr">
-                  {profile?.phone ?? "—"}
+                <div className="tnum flex h-12 items-center gap-3 rounded-xl border border-border bg-surface px-4 text-base text-text-muted" dir="ltr">
+                  {profile?.phone ?? ""}
                   <span className="text-xs font-medium text-text-muted me-auto" dir="rtl">
                     (לא ניתן לשינוי)
                   </span>
@@ -192,7 +192,7 @@ export default function ProfilePage() {
               />
 
               {saveError && (
-                <p role="alert" className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+                <p role="alert" className="rounded-xl border border-danger/20 bg-danger-light px-4 py-3 text-sm font-medium text-danger">
                   {saveError}
                 </p>
               )}
@@ -211,18 +211,19 @@ export default function ProfilePage() {
         </div>
 
         {/* Account actions */}
-        <div className="bg-white rounded-2xl border border-border p-6 space-y-3">
-          <h3 className="font-bold text-text-main text-sm uppercase tracking-wide">
+        <div className="rise rounded-2xl border border-border bg-white p-5 sm:p-6" style={{ "--i": 2 } as React.CSSProperties}>
+          <h2 className="text-lg font-bold text-text-main">
             הגדרות חשבון
-          </h3>
+          </h2>
           <button
             type="button"
-            className="w-full text-start text-sm text-red-500 hover:text-red-600 transition-colors py-2"
+            className="-ms-3 mt-2 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-danger hover:bg-danger-light"
             onClick={async () => {
               await fetch("/api/auth/logout", { method: "POST" });
               window.location.href = "/start";
             }}
           >
+            <LogOut className="h-4 w-4" />
             התנתקו
           </button>
         </div>

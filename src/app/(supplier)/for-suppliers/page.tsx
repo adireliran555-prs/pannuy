@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Camera, Calendar, TrendingUp, CheckCircle, ChevronLeft, Users, Gift, ShieldCheck } from "lucide-react";
-import TopEventsLogo from "@/components/common/TopEventsLogo";
+import { ArrowLeft, Check, ChevronDown } from "lucide-react";
+import SiteFooter from "@/components/common/SiteFooter";
 import { BRAND_NAME } from "@/lib/branding";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: `האם ההצטרפות ל־${BRAND_NAME} כרוכה בתשלום?`,
-    a: `לא! ההצטרפות ל־${BRAND_NAME} חינמית לחלוטין. אין תשלום חודשי ואין עמלת רישום. אנחנו גובים עמלה רק על עבודות שאתם סוגרים בפועל דרך הפלטפורמה — אם לא סגרתם, לא שילמתם.`,
+    a: `לא! ההצטרפות ל־${BRAND_NAME} חינמית לחלוטין. אין תשלום חודשי ואין עמלת רישום. אנחנו גובים עמלה רק על עבודות שאתם סוגרים בפועל דרך הפלטפורמה. אם לא סגרתם, לא שילמתם.`,
   },
   {
     q: "אפשר להרוויח על הפניה של ספקים נוספים?",
@@ -33,213 +33,188 @@ const FAQS = [
   },
 ];
 
+const FACTS = [
+  { label: "הצטרפות חינם", sub: "בלי תשלום חודשי ובלי עמלת רישום" },
+  { label: "עמלה רק על הצלחה", sub: "אתם משלמים רק על עבודות שנסגרו דרך הפלטפורמה" },
+  { label: "מרוויחים על הפניות", sub: "קבלו עמלה על ספקים שאתם מפנים אלינו" },
+];
+
+const BENEFITS = [
+  {
+    title: "לוח שנה חכם",
+    desc: "סנכרון Google Calendar, ניהול זמינות בזמן אמת. לקוחות רואים רק תאריכים שבהם אתם פנויים.",
+  },
+  {
+    title: "לידים איכותיים",
+    desc: "לקוחות מוכנים לרכישה, ללא בזבוז זמן. כל פנייה מגיעה עם פרטי האירוע והתאריך.",
+  },
+  {
+    title: "ניהול עסקי",
+    desc: "כלים לניהול פגישות ואנליטיקה. ראו כמה לקוחות צפו בפרופיל ומאיפה מגיעות הפניות.",
+  },
+];
+
+const STEPS = [
+  {
+    title: "צרו פרופיל",
+    desc: "מלאו פרטים בסיסיים, הוסיפו תמונות מתיק העבודות שלכם, והגדירו חבילות ומחירים.",
+    time: "15 דקות",
+  },
+  {
+    title: "חברו לוח שנה",
+    desc: `סנכרנו את Google Calendar שלכם. כשאתם תפוסים, ${BRAND_NAME} תסמן תאריכים חסומים אוטומטית.`,
+    time: "2 דקות",
+  },
+  {
+    title: "קבלו פניות",
+    desc: "לקוחות פונים אליכם ישירות. אשרו פגישות ונהלו הכול מהפאנל שלכם.",
+    time: "מתמשך",
+  },
+];
+
+const TRUST = [
+  {
+    title: "ספקים מאומתים בלבד",
+    text: "כל ספק עובר אימות לפני שהוא עולה לפלטפורמה. הלקוחות יודעים שהם פונים למקצוענים אמיתיים.",
+  },
+  {
+    title: "זמינות אמיתית",
+    text: "הלקוחות רואים מראש מתי אתם פנויים, כך שמגיעות אליכם רק פניות שמתאימות לתאריך שלכם.",
+  },
+];
+
+const joinButton =
+  "pressable inline-flex h-14 items-center justify-center gap-2 rounded-full bg-primary-strong px-9 text-lg font-bold text-white shadow-[0_1px_0_rgb(255_255_255/0.18)_inset,0_10px_24px_-8px_rgb(122_86_54/0.6)] hover:bg-primary-dark";
+
 export default function ForSuppliersPage() {
   return (
     <div className="min-h-screen">
       {/* ── Hero ── */}
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1600"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+      <section className="relative overflow-hidden">
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_0%,#F3E4D0_0%,transparent_60%)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/60 via-transparent to-gray-900/30" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-2 lg:gap-16 lg:pb-24 lg:pt-20">
+          <div>
+            <h1 className="rise text-[2.5rem] font-bold leading-[1.08] text-text-main sm:text-5xl lg:text-[3.25rem]">
+              הציגו את האמנות שלכם{" "}
+              <span className="text-primary-strong">לאלפי לקוחות</span>
+            </h1>
+            <p
+              className="rise mt-5 max-w-lg text-base leading-relaxed text-text-muted sm:text-lg"
+              style={{ "--i": 1 } as React.CSSProperties}
+            >
+              הצטרפו ל־{BRAND_NAME}, הפלטפורמה לספקי האירועים מהטופ של ישראל. קבלו לידים איכותיים ונהלו פגישות בקלות.
+            </p>
+            <div
+              className="rise mt-8 flex flex-col gap-4 sm:flex-row sm:items-center"
+              style={{ "--i": 2 } as React.CSSProperties}
+            >
+              <Link href="/supplier/join" className={joinButton + " group"}>
+                הצטרפו עכשיו
+                <ArrowLeft className="h-5 w-5 transition-[translate] duration-200 group-hover:-translate-x-1" />
+              </Link>
+              <p className="text-sm text-text-muted">הצטרפות חינם · עמלה רק על עבודה שנסגרה</p>
+            </div>
+          </div>
 
-        <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-          <span className="inline-block bg-primary/20 border border-primary/40 text-primary-strong font-bold text-sm px-4 py-1.5 rounded-full mb-6">
-            לספקי אירועים
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-black text-white leading-tight mb-4">
-            הציגו את האמנות שלכם
-            <br />
-            <span className="text-primary-strong">לאלפי לקוחות</span>
-          </h1>
-          <p className="text-lg text-white/80 mb-8 max-w-xl mx-auto leading-relaxed">
-            הצטרפו ל־{BRAND_NAME} — הפלטפורמה לספקי האירועים מהטופ של ישראל. קבלו לידים איכותיים ונהלו פגישות בקלות.
-          </p>
-          <Link
-            href="/supplier/join"
-            className="inline-flex items-center gap-2 bg-primary-strong text-white font-bold text-lg px-10 py-5 rounded-full shadow-2xl hover:shadow-primary/30 hover:bg-primary-dark transition duration-200 hover:-translate-y-0.5"
+          <div
+            className="rise overflow-hidden rounded-3xl bg-primary-light shadow-[var(--shadow-card-hover)]"
+            style={{ "--i": 1 } as React.CSSProperties}
           >
-            הצטרפו עכשיו
-            <ChevronLeft className="h-5 w-5" />
-          </Link>
-          <p className="mt-4 text-white/50 text-sm">
-            הצטרפות חינם · עמלה רק על עבודה שנסגרה
-          </p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              fetchPriority="high"
+              className="reveal aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+            />
+          </div>
         </div>
       </section>
 
-      {/* ── Value props ── */}
-      <section className="bg-white py-14 px-6 border-b border-border">
-        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
-          {[
-            {
-              icon: Gift,
-              label: "הצטרפות חינם",
-              sub: "בלי תשלום חודשי ובלי עמלת רישום",
-            },
-            {
-              icon: TrendingUp,
-              label: "עמלה רק על הצלחה",
-              sub: "אתם משלמים רק על עבודות שנסגרו דרך הפלטפורמה",
-            },
-            {
-              icon: Users,
-              label: "מרוויחים על הפניות",
-              sub: "קבלו עמלה על ספקים שאתם מפנים אלינו",
-            },
-          ].map(({ icon: Icon, label, sub }) => (
-            <div key={label} className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-2xl bg-primary-light flex items-center justify-center text-primary-strong mb-3">
-                <Icon className="h-6 w-6" />
-              </div>
-              <div className="font-bold text-text-main">{label}</div>
-              <div className="text-text-muted text-sm mt-1">{sub}</div>
+      {/* ── The three commercial facts ── */}
+      <section className="border-y border-border bg-white px-5 sm:px-6">
+        <dl className="mx-auto grid max-w-6xl sm:grid-cols-3">
+          {FACTS.map(({ label, sub }, i) => (
+            <div
+              key={label}
+              className={
+                "py-8 sm:px-8 sm:py-12 " +
+                (i > 0 ? "border-t border-border sm:border-t-0 sm:border-s" : "sm:ps-0")
+              }
+            >
+              <dt className="font-display text-2xl font-bold text-text-main sm:text-3xl">{label}</dt>
+              <dd className="mt-2 leading-relaxed text-text-muted">{sub}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       {/* ── Benefits ── */}
-      <section className="py-20 px-6 bg-surface">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-black text-text-main">
-              למה {BRAND_NAME}?
-            </h2>
-            <p className="text-text-muted mt-2 max-w-xl mx-auto">
-              כל הכלים שצריך כדי להצליח, במקום אחד
-            </p>
+      <section className="px-5 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
+          <div>
+            <h2 className="text-3xl font-bold text-text-main sm:text-4xl">למה {BRAND_NAME}?</h2>
+            <p className="mt-3 text-text-muted">כל הכלים שצריך כדי להצליח, במקום אחד</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[
-              {
-                icon: Calendar,
-                title: "לוח שנה חכם",
-                desc: "סנכרון Google Calendar, ניהול זמינות בזמן אמת. לקוחות רואים רק תאריכים שבהם אתם פנויים.",
-                color: "bg-blue-100 text-blue-600",
-              },
-              {
-                icon: TrendingUp,
-                title: "לידים איכותיים",
-                desc: "לקוחות מוכנים לרכישה, ללא בזבוז זמן. כל פנייה מגיעה עם פרטי האירוע והתאריך.",
-                color: "bg-amber-100 text-amber-600",
-              },
-              {
-                icon: Camera,
-                title: "ניהול עסקי",
-                desc: "כלים לניהול פגישות ואנליטיקה. ראו כמה לקוחות צפו בפרופיל ומאיפה מגיעות הפניות.",
-                color: "bg-green-100 text-green-600",
-              },
-            ].map(({ icon: Icon, title, desc, color }) => (
-              <div
+          <ul>
+            {BENEFITS.map(({ title, desc }) => (
+              <li
                 key={title}
-                className="bg-white rounded-2xl border border-border p-6 hover:shadow-lg transition duration-200"
+                className="grid gap-2 border-t border-border-strong py-6 last:border-b sm:grid-cols-[12rem_1fr] sm:gap-8 sm:py-8"
               >
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 ${color}`}>
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="font-bold text-text-main text-lg mb-2">{title}</h3>
-                <p className="text-text-muted text-sm leading-relaxed">{desc}</p>
-              </div>
+                <h3 className="text-lg font-bold text-text-main">{title}</h3>
+                <p className="leading-relaxed text-text-muted">{desc}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* ── How it works ── */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-black text-text-main">
-              איך מתחילים?
-            </h2>
-          </div>
-
-          <div className="space-y-6">
-            {[
-              {
-                step: "01",
-                title: "צרו פרופיל",
-                desc: "מלאו פרטים בסיסיים, הוסיפו תמונות מתיק העבודות שלכם, והגדירו חבילות ומחירים.",
-                time: "15 דקות",
-              },
-              {
-                step: "02",
-                title: "חברו לוח שנה",
-                desc: `סנכרנו את Google Calendar שלכם. כשאתם תפוסים, ${BRAND_NAME} תסמן תאריכים חסומים אוטומטית.`,
-                time: "2 דקות",
-              },
-              {
-                step: "03",
-                title: "קבלו פניות",
-                desc: "לקוחות פונים אליכם ישירות — אשרו פגישות ונהלו הכול מהפאנל שלכם.",
-                time: "מתמשך",
-              },
-            ].map(({ step, title, desc, time }, idx) => (
-              <div
-                key={step}
-                className="flex items-start gap-6 p-6 bg-surface rounded-2xl border border-border"
+      {/* ── How to start ── */}
+      <section className="border-t border-border bg-white px-5 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold text-text-main sm:text-4xl">איך מתחילים?</h2>
+          <ol className="mt-10 grid sm:mt-14 sm:grid-cols-3 sm:gap-10">
+            {STEPS.map(({ title, desc, time }, i) => (
+              <li
+                key={title}
+                className="flex gap-5 border-t border-border-strong py-6 sm:block sm:py-0 sm:pt-6"
               >
-                <div className="w-14 h-14 rounded-2xl bg-primary-strong flex items-center justify-center text-white font-black text-lg flex-shrink-0">
-                  {step}
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-bold text-text-main text-lg">{title}</h3>
-                    <span className="text-xs font-bold text-primary-strong bg-primary-light px-2.5 py-1 rounded-full whitespace-nowrap">
+                <span className="font-display tnum block text-5xl font-medium leading-none text-primary-strong sm:text-6xl">
+                  {i + 1}
+                </span>
+                <div className="sm:mt-6">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <h3 className="text-lg font-bold text-text-main">{title}</h3>
+                    <span className="tnum rounded-full bg-primary-wash px-2.5 py-0.5 text-xs font-semibold text-primary-dark">
                       {time}
                     </span>
                   </div>
-                  <p className="text-text-muted text-sm mt-1 leading-relaxed">{desc}</p>
+                  <p className="mt-1.5 leading-relaxed text-text-muted">{desc}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* ── Why suppliers trust us ── */}
-      <section className="py-20 px-6 bg-surface">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-black text-text-main">
-              ספקים מהטופ של ישראל
-            </h2>
-            <p className="text-text-muted mt-2 max-w-xl mx-auto">
-              {BRAND_NAME} היא קהילה סגורה של ספקים מאומתים — לא מאגר פתוח. אנחנו מצרפים רק את הטובים בכל קטגוריה.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {[
-              {
-                icon: ShieldCheck,
-                title: "ספקים מאומתים בלבד",
-                text: "כל ספק עובר אימות לפני שהוא עולה לפלטפורמה. הלקוחות יודעים שהם פונים למקצוענים אמיתיים.",
-              },
-              {
-                icon: Calendar,
-                title: "זמינות אמיתית",
-                text: "הלקוחות רואים מראש מתי אתם פנויים, כך שמגיעות אליכם רק פניות שמתאימות לתאריך שלכם.",
-              },
-            ].map(({ icon: Icon, title, text }) => (
-              <div
-                key={title}
-                className="bg-white rounded-2xl border border-border p-6 space-y-3"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-primary-light flex items-center justify-center text-primary-strong">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-bold text-text-main text-lg">{title}</h3>
-                <p className="text-text-muted leading-relaxed text-sm">{text}</p>
+      {/* ── A closed community ── */}
+      <section className="bg-ink px-5 py-20 text-white sm:px-6 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold sm:text-5xl">ספקים מהטופ של ישראל</h2>
+          <p className="font-display mt-5 max-w-3xl text-xl font-medium leading-relaxed text-white/80 sm:text-2xl">
+            {BRAND_NAME} היא קהילה סגורה של ספקים מאומתים, לא מאגר פתוח. אנחנו מצרפים רק את הטובים בכל קטגוריה.
+          </p>
+          <div className="mt-12 grid gap-0 sm:grid-cols-2 sm:gap-12">
+            {TRUST.map(({ title, text }) => (
+              <div key={title} className="border-t border-white/15 py-6 sm:py-0 sm:pt-6">
+                <h3 className="text-lg font-bold text-primary">{title}</h3>
+                <p className="mt-2 leading-relaxed text-white/70">{text}</p>
               </div>
             ))}
           </div>
@@ -247,24 +222,17 @@ export default function ForSuppliersPage() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-black text-text-main">שאלות נפוצות</h2>
-          </div>
-          <div className="space-y-4">
+      <section className="px-5 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
+          <h2 className="text-3xl font-bold text-text-main sm:text-4xl">שאלות נפוצות</h2>
+          <div className="border-b border-border-strong">
             {FAQS.map(({ q, a }) => (
-              <details
-                key={q}
-                className="group bg-surface rounded-2xl border border-border overflow-hidden"
-              >
-                <summary className="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer font-semibold text-text-main list-none hover:bg-primary-light/30 transition-colors">
+              <details key={q} className="group border-t border-border-strong">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-start font-semibold text-text-main hover:text-primary-strong [&::-webkit-details-marker]:hidden">
                   {q}
-                  <ChevronLeft className="h-4 w-4 text-text-muted group-open:-rotate-90 transition-transform flex-shrink-0" />
+                  <ChevronDown className="h-5 w-5 shrink-0 text-text-muted transition-[rotate] duration-200 group-open:rotate-180" />
                 </summary>
-                <div className="px-6 pb-5 text-text-muted text-sm leading-relaxed border-t border-border">
-                  <div className="pt-4">{a}</div>
-                </div>
+                <p className="rise max-w-2xl pb-6 leading-relaxed text-text-muted">{a}</p>
               </details>
             ))}
           </div>
@@ -272,45 +240,28 @@ export default function ForSuppliersPage() {
       </section>
 
       {/* ── Final CTA ── */}
-      <section className="py-24 px-6 bg-gradient-to-br from-amber-50 to-rose-50">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-4xl sm:text-5xl font-black text-text-main mb-4">
-            מוכנים להתחיל?
-          </h2>
-          <p className="text-lg text-text-muted mb-8">
-            הצטרפו לקהילת הספקים שלנו וקבלו גישה ללקוחות חדשים — בלי עלות מראש
+      <section className="border-t border-border bg-white px-5 py-20 sm:px-6 sm:py-28">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-4xl font-bold text-text-main sm:text-5xl">מוכנים להתחיל?</h2>
+          <p className="mt-4 text-lg text-text-muted">
+            הצטרפו לקהילת הספקים שלנו וקבלו גישה ללקוחות חדשים, בלי עלות מראש
           </p>
-          <Link
-            href="/supplier/join"
-            className="inline-flex items-center gap-2 bg-primary-strong text-white font-bold text-xl px-12 py-5 rounded-full shadow-xl hover:shadow-2xl hover:bg-primary-dark transition duration-200 hover:-translate-y-1"
-          >
+          <Link href="/supplier/join" className={joinButton + " group mt-8"}>
             הצטרפו עכשיו
-            <ChevronLeft className="h-5 w-5" />
+            <ArrowLeft className="h-5 w-5 transition-[translate] duration-200 group-hover:-translate-x-1" />
           </Link>
-          <div className="mt-6 flex items-center justify-center gap-6 text-sm text-text-muted">
+          <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-text-muted">
             {["הצטרפות חינם", "עמלה רק על עבודה שנסגרה", "ללא עלות מראש"].map((item) => (
-              <span key={item} className="flex items-center gap-1.5">
-                <CheckCircle className="h-4 w-4 text-green-500" />
+              <li key={item} className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-success" />
                 {item}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-10 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/50">
-          <TopEventsLogo size="sm" />
-          <div className="flex gap-6">
-            <Link href="/" className="hover:text-white/80 transition-colors">ללקוחות</Link>
-            <Link href="/terms" className="hover:text-white/80 transition-colors">תנאי שימוש</Link>
-            <Link href="/privacy" className="hover:text-white/80 transition-colors">פרטיות</Link>
-            <Link href="/contact" className="hover:text-white/80 transition-colors">יצירת קשר</Link>
-          </div>
-          <span>© {new Date().getFullYear()} {BRAND_NAME}</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

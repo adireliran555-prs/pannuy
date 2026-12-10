@@ -178,6 +178,36 @@ export function SupplierNavbar() {
   ].some((p) => pathname.startsWith(p));
   if (usesDashboardLayout) return null;
 
+  // Sign-up and login are focused flows: no navigation chrome.
+  if (pathname.startsWith("/supplier/join") || pathname.startsWith("/supplier/login")) {
+    return null;
+  }
+
+  // The public landing page gets a public header, not the supplier panel nav.
+  if (pathname.startsWith("/for-suppliers")) {
+    return (
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-surface/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
+          <TopEventsLogo href="/" size="md" />
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/supplier/login"
+              className="pressable inline-flex h-11 items-center rounded-full px-4 text-sm font-semibold text-text-main hover:bg-primary-wash"
+            >
+              כניסת ספקים
+            </Link>
+            <Link
+              href="/supplier/join"
+              className="pressable inline-flex h-11 items-center rounded-full bg-primary-strong px-5 text-sm font-semibold text-white hover:bg-primary-dark"
+            >
+              הצטרפו
+            </Link>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   const SUPPLIER_MOBILE_NAV = [
     { href: "/supplier/dashboard", label: "ראשי", icon: Camera },
     { href: "/supplier/bookings", label: "הזמנות", icon: ClipboardList },

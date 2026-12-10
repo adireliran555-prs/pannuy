@@ -147,20 +147,22 @@ export default function SupplierBookingsPage() {
   return (
     <SupplierDashboardLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-black text-text-main">ניהול פגישות</h1>
+        <div className="rise">
+          <h1 className="text-2xl sm:text-3xl font-bold text-text-main">ניהול פגישות</h1>
           <p className="text-text-muted text-sm mt-1">אשרו, דחו ונהלו את כל הפגישות שלכם</p>
         </div>
 
-        <div className="flex gap-1 bg-gray-100 rounded-2xl p-1">
+        <div role="tablist" aria-label="סינון פגישות" className="flex gap-1 rounded-full bg-primary-wash p-1">
           {tabs.map(({ id, label, count }) => (
             <button
               key={id}
+              role="tab"
+              aria-selected={activeTab === id}
               onClick={() => setActiveTab(id)}
               className={cn(
-                "flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold transition duration-200",
+                "flex h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold",
                 activeTab === id
-                  ? "bg-white text-text-main shadow-sm"
+                  ? "bg-white text-text-main shadow-[var(--shadow-card)]"
                   : "text-text-muted hover:text-text-main"
               )}
             >
@@ -168,12 +170,12 @@ export default function SupplierBookingsPage() {
               {count > 0 && (
                 <span
                   className={cn(
-                    "text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold",
+                    "tnum flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold",
                     activeTab === id && id === "pending"
-                      ? "bg-amber-500 text-white"
+                      ? "bg-warning text-white"
                       : activeTab === id
                       ? "bg-primary-strong text-white"
-                      : "bg-gray-200 text-text-muted"
+                      : "bg-border text-text-muted"
                   )}
                 >
                   {count}
@@ -215,7 +217,7 @@ export default function SupplierBookingsPage() {
                   className="bg-white rounded-2xl border border-border p-5 space-y-4"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-lg flex-shrink-0">
+                    <div className="font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-wash text-xl font-bold text-primary-strong">
                       {customerInitial}
                     </div>
 
@@ -234,10 +236,10 @@ export default function SupplierBookingsPage() {
                               </Badge>
                               <span
                                 className={cn(
-                                  "text-xs font-bold px-2 py-0.5 rounded-full",
+                                  "tnum text-xs font-bold px-2 py-0.5 rounded-full",
                                   countdown.color === "red"
-                                    ? "bg-red-100 text-red-700"
-                                    : "bg-amber-100 text-amber-700"
+                                    ? "bg-danger-light text-danger"
+                                    : "bg-warning-light text-warning"
                                 )}
                               >
                                 {countdown.label}
@@ -260,12 +262,12 @@ export default function SupplierBookingsPage() {
 
                       {meeting.status !== "PENDING" && meeting.customer?.phone && (
                         <p className="text-sm text-text-muted mt-0.5 flex items-center gap-1">
-                          <Phone className="h-3.5 w-3.5 flex-shrink-0" />
+                          <Phone className="h-3.5 w-3.5 shrink-0" />
                           <span className="ltr">{meeting.customer.phone}</span>
                         </p>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-text-muted">
+                      <div className="tnum flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-sm text-text-muted">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3.5 w-3.5" />
                           {formatHebrewDate(meeting.requestedDate)}
@@ -289,7 +291,7 @@ export default function SupplierBookingsPage() {
                   </div>
 
                   {actionError && actionError.id === meeting.id && !confirmAction && (
-                    <p role="alert" className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+                    <p role="alert" className="rounded-xl bg-danger-light border border-danger/30 px-3 py-2 text-sm text-danger">
                       {actionError.message}
                     </p>
                   )}
@@ -310,7 +312,7 @@ export default function SupplierBookingsPage() {
                         size="sm"
                         onClick={() => { setActionError(null); setConfirmAction({ id: meeting.id, action: "reject" }); }}
                         isLoading={actionLoading === meeting.id + "reject"}
-                        className="flex-shrink-0"
+                        className="shrink-0"
                       >
                         <X className="h-4 w-4" />
                         דחו
@@ -336,7 +338,7 @@ export default function SupplierBookingsPage() {
                         fullWidth
                       >
                         <CheckCircle className="h-4 w-4" />
-                        האירוע התקיים — סיום
+                        האירוע התקיים, סיום
                       </Button>
                       <p className="text-xs text-text-muted mt-1.5 text-center">
                         בסיום תתבקשו להזין את סכום העסקה לחישוב העמלה, והסימון משחרר עמלות הפניה
@@ -378,7 +380,7 @@ export default function SupplierBookingsPage() {
               </div>
             )}
             {actionError?.id === confirmAction.id && (
-              <p role="alert" className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+              <p role="alert" className="rounded-xl bg-danger-light border border-danger/30 px-3 py-2 text-sm text-danger">
                 {actionError.message}
               </p>
             )}

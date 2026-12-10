@@ -51,32 +51,32 @@ export default function SupplierAnalyticsPage() {
       value: stats.views,
       delta: stats.viewDeltaPct !== 0 ? `${stats.viewDeltaPct > 0 ? "+" : ""}${stats.viewDeltaPct}%` : null,
       icon: Eye,
-      color: "text-blue-600",
-      bg: "bg-blue-50",
+      color: "text-primary-strong",
+      bg: "bg-primary-wash",
     },
     {
       label: "בקשות לפגישה",
       value: stats.requests,
       delta: stats.requestDelta !== 0 ? `${stats.requestDelta > 0 ? "+" : ""}${stats.requestDelta}` : null,
       icon: Calendar,
-      color: "text-amber-600",
-      bg: "bg-amber-50",
+      color: "text-warning",
+      bg: "bg-warning-light",
     },
     {
       label: "פגישות שאושרו",
       value: stats.confirmed,
       delta: null,
       icon: CheckCircle,
-      color: "text-green-600",
-      bg: "bg-green-50",
+      color: "text-success",
+      bg: "bg-success-light",
     },
     {
       label: "שיעור אישור",
       value: `${stats.rate}%`,
       delta: null,
       icon: Percent,
-      color: "text-purple-600",
-      bg: "bg-purple-50",
+      color: "text-primary-strong",
+      bg: "bg-primary-wash",
     },
   ];
 
@@ -85,22 +85,24 @@ export default function SupplierAnalyticsPage() {
   return (
     <SupplierDashboardLayout>
       <div className="space-y-8">
-        <div>
-          <h1 className="text-2xl font-black text-text-main">אנליטיקה</h1>
+        <div className="rise">
+          <h1 className="text-2xl sm:text-3xl font-bold text-text-main">אנליטיקה</h1>
           <p className="text-text-muted text-sm mt-1">
             ראו כמה לקוחות צפו בפרופיל ואיפה מגיעות הפניות
           </p>
         </div>
 
-        <div className="flex gap-1 bg-gray-100 rounded-2xl p-1 w-fit">
+        <div role="tablist" aria-label="טווח זמן" className="flex w-fit gap-1 rounded-full bg-primary-wash p-1">
           {(Object.keys(TIMEFRAME_LABELS) as Timeframe[]).map((key) => (
             <button
               key={key}
+              role="tab"
+              aria-selected={timeframe === key}
               onClick={() => setTimeframe(key)}
               className={cn(
-                "px-4 py-2 rounded-xl text-sm font-semibold transition duration-200",
+                "flex h-11 items-center rounded-full px-5 text-sm font-semibold",
                 timeframe === key
-                  ? "bg-white text-text-main shadow-sm"
+                  ? "bg-white text-text-main shadow-[var(--shadow-card)]"
                   : "text-text-muted hover:text-text-main"
               )}
             >
@@ -109,50 +111,56 @@ export default function SupplierAnalyticsPage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {statCards.map(({ label, value, delta, icon: Icon, color, bg }) => (
-            <div key={label} className="bg-white rounded-2xl border border-border p-5 space-y-3">
-              <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center", bg)}>
-                <Icon className={cn("h-5 w-5", color)} />
-              </div>
-              <div>
-                <div className="text-2xl font-black text-text-main">
-                  {isLoading ? "—" : value}
-                </div>
-                <div className="text-xs font-medium text-text-muted mt-0.5">{label}</div>
-              </div>
+        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-white sm:grid-cols-4">
+          {statCards.map(({ label, value, delta, icon: Icon, color }, i) => (
+            <div
+              key={label}
+              className={cn(
+                "space-y-2 p-4 sm:p-5",
+                i % 2 === 1 && "border-s border-border",
+                i >= 2 && "border-t border-border sm:border-t-0",
+                i === 2 && "sm:border-s"
+              )}
+            >
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-text-muted">
+                <Icon className={cn("h-4 w-4", color)} />
+                {label}
+              </dt>
+              <dd className="font-display tnum text-3xl font-bold leading-none text-text-main">
+                {isLoading ? "—" : value}
+              </dd>
               {delta && (
-                <div className={cn("flex items-center gap-1 text-xs font-bold", delta.startsWith("-") ? "text-red-600" : "text-green-600")}>
+                <div className={cn("tnum flex items-center gap-1 text-xs font-bold", delta.startsWith("-") ? "text-danger" : "text-success")}>
                   <TrendingUp className="h-3 w-3" />
                   {delta} לעומת התקופה הקודמת
                 </div>
               )}
             </div>
           ))}
-        </div>
+        </dl>
 
         <div className="bg-white rounded-2xl border border-border p-6">
-          <h3 className="font-bold text-text-main mb-6">צפיות לפי יום בשבוע</h3>
+          <h2 className="mb-6 text-xl font-bold text-text-main">צפיות לפי יום בשבוע</h2>
           <div className="flex items-end gap-2 sm:gap-4 h-40">
             {stats.weekData.map((val, idx) => {
               const heightPct = Math.round((val / maxBar) * 100);
               return (
                 <div key={idx} className="flex flex-col items-center gap-2 flex-1">
-                  <span className="text-xs font-bold text-text-muted">{val}</span>
+                  <span className="tnum text-xs font-bold text-text-muted">{val}</span>
                   <div className="w-full relative" style={{ height: "100px" }}>
                     <div
                       className={cn(
-                        "absolute bottom-0 inset-x-0 rounded-t-lg transition duration-500",
+                        "absolute bottom-0 inset-x-0 rounded-t-md transition-[height] duration-500",
                         heightPct > 70
                           ? "bg-primary-strong"
                           : heightPct > 40
                           ? "bg-primary-light"
-                          : "bg-gray-100"
+                          : "bg-primary-wash"
                       )}
                       style={{ height: `${Math.max(heightPct, 3)}%`, minHeight: "4px" }}
                     />
                   </div>
-                  <span className="text-[10px] font-semibold text-text-muted text-center whitespace-nowrap">
+                  <span className="text-[11px] font-semibold text-text-muted text-center whitespace-nowrap">
                     {WEEK_DAYS[idx]}
                   </span>
                 </div>
@@ -168,7 +176,7 @@ export default function SupplierAnalyticsPage() {
 
         <div className="bg-white rounded-2xl border border-border overflow-hidden">
           <div className="px-6 py-4 border-b border-border">
-            <h3 className="font-bold text-text-main">פעילות אחרונה</h3>
+            <h2 className="text-xl font-bold text-text-main">פעילות אחרונה</h2>
           </div>
           {stats.activity.length === 0 ? (
             <div className="px-6 py-10 text-center text-sm text-text-muted">
@@ -180,11 +188,11 @@ export default function SupplierAnalyticsPage() {
                 const Icon = ICONS[a.kind];
                 return (
                   <li key={idx} className="flex items-center gap-4 px-6 py-4">
-                    <div className="w-8 h-8 rounded-full bg-primary-light flex items-center justify-center text-primary-strong flex-shrink-0">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-wash text-primary-strong">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div className="flex-1 text-sm text-text-main">{a.text}</div>
-                    <div className="flex items-center gap-1 text-xs text-text-muted whitespace-nowrap">
+                    <div className="tnum flex items-center gap-1 text-xs text-text-muted whitespace-nowrap">
                       <Clock className="h-3 w-3" />
                       {formatRelativeHebrew(a.at)}
                     </div>
@@ -195,13 +203,13 @@ export default function SupplierAnalyticsPage() {
           )}
         </div>
 
-        <div className="bg-gradient-to-br from-primary-light to-amber-50 rounded-2xl border border-primary/20 p-6">
+        <div className="rounded-2xl border border-border bg-primary-wash p-5">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-primary-strong flex items-center justify-center flex-shrink-0">
-              <TrendingUp className="h-5 w-5 text-white" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-primary-strong">
+              <TrendingUp className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-text-main mb-1">טיפ לשיפור ביצועים</h4>
+              <h3 className="mb-1 font-bold text-text-main">טיפ לשיפור ביצועים</h3>
               <p className="text-text-muted text-sm leading-relaxed">
                 פרופילים עם 10+ תמונות מקבלים בממוצע פי 2.5 יותר פניות. הוסיפו תמונות נוספות מתיק העבודות שלכם כדי לשפר את התוצאות.
               </p>

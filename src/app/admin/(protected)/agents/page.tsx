@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import AdminLayout from "@/components/common/AdminLayout";
 import AgentsTable from "./AgentsTable";
+import { AdminPageHeader } from "../_ui";
 
 export const dynamic = "force-dynamic";
 
@@ -26,10 +27,7 @@ export default async function AdminAgentsPage() {
 
   return (
     <AdminLayout>
-      <div className="mb-6">
-        <h1 className="text-2xl font-black text-text-main">סוכנים</h1>
-        <p className="text-text-muted text-sm mt-1">{rows.length} סוכנים רשומים</p>
-      </div>
+      <AdminPageHeader title="סוכנים" context={`${rows.length} סוכנים רשומים`} />
       <AgentsTable initialRows={rows} />
     </AdminLayout>
   );

@@ -39,18 +39,21 @@ export default function ImpersonationBanner() {
   const kindLabel = status.kind === "supplier" ? "כספק" : "כלקוח";
 
   return (
-    <div className="sticky top-0 z-[100] bg-amber-500 text-white px-4 py-2 flex items-center justify-between gap-3 shadow-md">
-      <span className="flex items-center gap-2 text-sm font-bold min-w-0 truncate">
-        <ShieldAlert className="h-4 w-4 flex-shrink-0" />
+    <div
+      role="status"
+      className="sticky top-0 z-[100] flex items-center justify-between gap-3 bg-warning px-4 py-2 text-white shadow-[var(--shadow-card)]"
+    >
+      <span className="flex min-w-0 items-center gap-2 text-sm font-bold">
+        <ShieldAlert className="h-4 w-4 shrink-0" />
         <span className="truncate">צפייה {kindLabel}: {status.label}</span>
       </span>
       <button
         onClick={stop}
         disabled={stopping}
-        className="inline-flex items-center gap-1.5 bg-white/95 hover:bg-white text-amber-700 font-bold text-xs px-3 py-1.5 rounded-full whitespace-nowrap disabled:opacity-50 transition-colors"
+        className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 text-xs font-bold text-warning hover:bg-warning-light disabled:opacity-50"
       >
         חזרה לפאנל ניהול
-        <ArrowRight className="h-3 w-3" />
+        <ArrowRight className="h-3.5 w-3.5" />
       </button>
     </div>
   );

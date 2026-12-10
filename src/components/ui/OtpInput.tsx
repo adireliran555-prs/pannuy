@@ -72,7 +72,7 @@ export default function OtpInput({
   return (
     <div className="flex flex-col items-center gap-3">
       <div
-        className="flex gap-2 sm:gap-3"
+        className="flex gap-1.5 sm:gap-3"
         dir="ltr" // OTP always LTR
       >
         {digits.map((digit, index) => (
@@ -96,21 +96,21 @@ export default function OtpInput({
             onPaste={handlePaste}
             onFocus={(e) => e.target.select()}
             className={cn(
-              "w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold rounded-xl border-2",
-              "transition duration-200 outline-none",
+              "tnum h-14 w-11 rounded-xl border text-center text-2xl font-bold sm:h-16 sm:w-14",
+              "outline-none transition-[border-color,box-shadow,background-color] duration-200",
               "bg-white text-text-main",
               digit
-                ? "border-primary bg-primary-light/30"
-                : "border-border hover:border-primary/50",
-              "focus:border-primary focus:ring-2 focus:ring-primary/20 focus:scale-105",
-              error && "border-red-400",
-              disabled && "opacity-50 cursor-not-allowed"
+                ? "border-primary-strong bg-primary-wash"
+                : "border-border-strong/70 hover:border-border-strong",
+              "focus:border-primary-strong focus:ring-4 focus:ring-primary/15",
+              error && "border-danger focus:border-danger focus:ring-danger/15",
+              disabled && "cursor-not-allowed opacity-50"
             )}
           />
         ))}
       </div>
       {error && (
-        <p role="alert" className="text-sm text-red-500 font-medium">{error}</p>
+        <p role="alert" className="text-sm font-medium text-danger">{error}</p>
       )}
     </div>
   );

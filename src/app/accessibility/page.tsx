@@ -58,7 +58,7 @@ export default function AccessibilityPage() {
         </p>
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-primary/20 bg-primary-light/30 p-5">
+      <section className="space-y-3 rounded-2xl border border-border bg-white p-5 sm:p-6">
         <h2 className="text-xl font-bold">5. פנייה בנושא נגישות</h2>
         <p>
           נתקלתם בבעיית נגישות, או שיש לכם הצעה לשיפור? נשמח לקבל את פנייתכם.

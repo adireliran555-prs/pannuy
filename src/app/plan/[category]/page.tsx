@@ -19,6 +19,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import { SupplierCardSkeleton } from "@/components/ui/Skeleton";
 import TopEventsLogo from "@/components/common/TopEventsLogo";
 import SupplierCard from "@/components/common/SupplierCard";
+import CategoryIcon from "@/components/plan/CategoryIcon";
 
 async function offersFetcher(url: string): Promise<CategoryPickerDTO> {
   const res = await fetch(url);
@@ -125,29 +126,31 @@ export default function CategoryStepPage() {
 
   return (
     <Shell>
-      <main className="mx-auto max-w-2xl space-y-5 px-4 py-6">
+      <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 pb-24 sm:px-6 sm:py-10">
         {/* Header */}
-        <div className="space-y-3">
+        <div className="rise space-y-3">
           <Link
             href="/plan"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-text-muted transition-colors hover:text-text-main"
+            className="-ms-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-semibold text-text-muted hover:text-text-main"
           >
             <ChevronRight className="h-4 w-4" />
             חזרה לתוכנית
           </Link>
 
-          <div className="flex items-center gap-2">
-            {step && <span className="text-2xl">{step.emoji}</span>}
-            <h1 className="text-2xl font-black text-text-main">{label}</h1>
+          <div className="flex items-center gap-3">
+            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary-wash text-primary-strong">
+              <CategoryIcon category={category} className="h-6 w-6" />
+            </span>
+            <h1 className="text-3xl font-bold text-text-main sm:text-4xl">{label}</h1>
           </div>
-          {step && <p className="text-sm text-text-muted">{step.tagline}</p>}
+          {step && <p className="max-w-xl leading-relaxed text-text-muted">{step.tagline}</p>}
 
           {/* Context chips */}
           <div className="flex flex-wrap items-center gap-2">
             {hasBudget && (
               <Badge variant="primary" size="sm">
                 תקציב מומלץ:{" "}
-                <span dir="ltr">{formatIls(data!.allocatedBudget!)}</span>
+                <span dir="ltr" className="tnum">{formatIls(data!.allocatedBudget!)}</span>
               </Badge>
             )}
             {!isVenue && data?.venueName && (
@@ -159,7 +162,7 @@ export default function CategoryStepPage() {
 
           {/* Area-fallback notice */}
           {data?.areaFallback && (
-            <div className="rounded-xl bg-warning-light p-3 text-sm text-warning">
+            <div className="rounded-xl border border-warning/20 bg-warning-light p-3 text-sm text-warning">
               לא נמצאו ספקים פנויים באזור שבחרתם, אז הרחבנו את החיפוש לכל הארץ.
             </div>
           )}
@@ -167,7 +170,7 @@ export default function CategoryStepPage() {
 
         {/* Current selection banner */}
         {selected && item?.selectedSupplier && (
-          <div className="flex items-center justify-between gap-3 rounded-xl bg-success-light p-4 text-success">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-success/20 bg-success-light p-4 text-success">
             <div className="flex items-center gap-2">
               <Check className="h-5 w-5 flex-shrink-0" />
               <span className="text-sm font-semibold">
@@ -176,7 +179,7 @@ export default function CategoryStepPage() {
                 {item.committedPrice != null && (
                   <>
                     {" · "}
-                    <span dir="ltr">{formatIls(item.committedPrice)}</span>
+                    <span dir="ltr" className="tnum">{formatIls(item.committedPrice)}</span>
                   </>
                 )}
               </span>
@@ -195,11 +198,10 @@ export default function CategoryStepPage() {
 
         {/* Step-level action bar (skip / not-needed) — not per-card */}
         {showActions && (
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button
               variant="secondary"
               size="sm"
-              fullWidth
               onClick={() => handleStatus("__skip__", "SKIPPED")}
               isLoading={busyId === "__skip__"}
               disabled={busyId !== null}
@@ -209,7 +211,6 @@ export default function CategoryStepPage() {
             <Button
               variant="ghost"
               size="sm"
-              fullWidth
               onClick={() => handleStatus("__notneeded__", "NOT_NEEDED")}
               isLoading={busyId === "__notneeded__"}
               disabled={busyId !== null}
@@ -221,7 +222,7 @@ export default function CategoryStepPage() {
 
         {/* Action error */}
         {actionError && (
-          <div className="rounded-xl bg-red-50 p-3 text-sm font-medium text-red-600">
+          <div role="alert" className="rounded-xl border border-danger/20 bg-danger-light p-3 text-sm font-medium text-danger">
             {actionError}
           </div>
         )}
@@ -229,7 +230,7 @@ export default function CategoryStepPage() {
         {/* Offers grid — same responsive layout as /search */}
         <div ref={listRef}>
           {offersLoading || eventLoading ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
               <SupplierCardSkeleton />
               <SupplierCardSkeleton />
               <SupplierCardSkeleton />
@@ -250,7 +251,7 @@ export default function CategoryStepPage() {
                 title="לא מצאנו ספקים פנויים בקטגוריה זו"
                 description="לתאריך ולאזור שבחרתם אין כרגע ספקים פנויים. אפשר לדלג בינתיים ולחזור בהמשך."
               />
-              <div className="flex flex-col gap-2 sm:flex-row">
+              <div className="mx-auto flex max-w-md flex-col gap-2 sm:flex-row">
                 <Button
                   variant="secondary"
                   fullWidth
@@ -272,12 +273,12 @@ export default function CategoryStepPage() {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
               {suppliers.map((supplier) => (
-                <div key={supplier.id} className="flex flex-col gap-1.5">
-                  {/* Preferred / within-budget hints (kept from the old card) */}
+                <div key={supplier.id} className="flex flex-col-reverse justify-end gap-2">
+                  {/* Preferred / within-budget hints, under the card */}
                   {(supplier.isPreferred || hasBudget) && (
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 px-1">
                       {supplier.isPreferred && (
                         <Badge variant="primary" size="sm">
                           מומלץ עבורכם
@@ -324,8 +325,8 @@ export default function CategoryStepPage() {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div dir="rtl" className="min-h-screen bg-surface">
-      <header className="border-b border-border bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-2xl items-center px-4 py-3">
+      <header className="border-b border-border/70 bg-surface">
+        <div className="mx-auto flex max-w-4xl items-center px-4 py-4 sm:px-6">
           <TopEventsLogo href="/" size="sm" />
         </div>
       </header>

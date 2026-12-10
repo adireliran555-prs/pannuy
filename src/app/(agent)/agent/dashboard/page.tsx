@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import useSWR from "swr";
-import { Copy, Check, Users, Briefcase, Wallet, Clock, LogOut, MessageCircle } from "lucide-react";
+import { Copy, Check, LogOut, MessageCircle } from "lucide-react";
 import Button from "@/components/ui/Button";
+import Badge from "@/components/ui/Badge";
 import TopEventsLogo from "@/components/common/TopEventsLogo";
 import { formatHebrewDate } from "@/lib/utils";
 import { CATEGORY_LABELS_SINGULAR } from "@/lib/categories";
@@ -19,11 +20,11 @@ const STATUS_LABEL: Record<string, string> = {
   PAID: "שולם",
   CANCELLED: "בוטל",
 };
-const STATUS_CLASS: Record<string, string> = {
-  PENDING: "bg-amber-50 text-amber-700",
-  CONFIRMED: "bg-green-50 text-green-700",
-  PAID: "bg-blue-50 text-blue-700",
-  CANCELLED: "bg-gray-100 text-gray-500",
+const STATUS_VARIANT: Record<string, "warning" | "success" | "info" | "default"> = {
+  PENDING: "warning",
+  CONFIRMED: "success",
+  PAID: "info",
+  CANCELLED: "default",
 };
 
 interface Data {
@@ -76,109 +77,130 @@ export default function AgentDashboardPage() {
 
   return (
     <div className="min-h-screen bg-surface">
-      <header className="bg-white border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 border-b border-border/70 bg-surface/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <TopEventsLogo href="/" size="sm" />
-            <span className="text-xs font-bold text-text-muted bg-primary-light text-primary-strong px-2 py-1 rounded-full">סוכנים</span>
+            <span className="rounded-full border border-primary/30 bg-primary-wash px-2.5 py-1 text-xs font-semibold text-primary-dark">
+              סוכנים
+            </span>
           </div>
-          <button onClick={logout} className="flex items-center gap-1 text-sm text-text-muted hover:text-text-main">
+          <button
+            onClick={logout}
+            className="-me-2 flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-text-muted hover:bg-primary-wash hover:text-text-main"
+          >
             <LogOut size={16} /> יציאה
           </button>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-        {isLoading && <p className="text-text-muted text-sm">טוען…</p>}
-        {error && <p className="text-red-600 text-sm">{error.message}</p>}
+      <main className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+        {isLoading && (
+          <div className="space-y-4" aria-busy="true">
+            <div className="skeleton-shimmer h-9 w-48 rounded-xl" />
+            <div className="skeleton-shimmer h-40 rounded-2xl" />
+            <div className="skeleton-shimmer h-24 rounded-2xl" />
+          </div>
+        )}
+        {error && (
+          <p role="alert" className="rounded-2xl border border-danger/25 bg-danger-light px-4 py-3 text-sm font-medium text-danger">
+            {error.message}
+          </p>
+        )}
         {data && (
           <>
-            <div>
-              <h1 className="text-2xl font-black text-text-main">שלום, {data.agent.name.split(" ")[0]} 👋</h1>
-              <p className="text-text-muted text-sm mt-1">
-                אתם מרוויחים <strong>{formatRate(AGENT_REFERRAL_RATE)}</strong> משווי כל עסקה שנסגרה והתקיימה
+            <div className="rise">
+              <h1 className="text-2xl font-bold text-text-main sm:text-3xl">שלום, {data.agent.name.split(" ")[0]}</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
+                אתם מרוויחים <strong className="tnum font-semibold text-text-main">{formatRate(AGENT_REFERRAL_RATE)}</strong> משווי כל עסקה שנסגרה והתקיימה
                 דרך לקוח או ספק שהפניתם. העמלה מאושרת לתשלום אחרי שהאירוע התקיים.
               </p>
             </div>
 
-            <section className="bg-white rounded-2xl border border-border p-5 space-y-4">
-              <h2 className="font-bold text-text-main">קישור ההפניה שלכם</h2>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <div dir="ltr" className="flex-1 bg-surface rounded-xl px-4 py-3 text-sm font-mono text-text-main break-all text-left">
+            <section
+              className="rise space-y-4 rounded-2xl border border-border bg-white p-5 sm:p-6"
+              style={{ "--i": 1 } as React.CSSProperties}
+            >
+              <h2 className="text-lg font-bold text-text-main">קישור ההפניה שלכם</h2>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <div dir="ltr" className="flex-1 break-all rounded-xl border border-border bg-surface px-4 py-3 text-left text-sm text-text-main">
                   {shareUrl}
                 </div>
-                <Button variant="secondary" onClick={copy} className="flex-shrink-0">
+                <Button variant="secondary" onClick={copy} className="shrink-0" aria-live="polite">
                   {copied ? <Check size={16} /> : <Copy size={16} />}
-                  <span className="ms-1">{copied ? "הועתק" : "העתקה"}</span>
+                  {copied ? "הועתק" : "העתקה"}
                 </Button>
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <p className="text-sm text-text-muted">
-                  קוד: <span dir="ltr" className="font-black text-text-main tracking-wider">{data.agent.referralCode}</span>
+                  קוד: <span dir="ltr" className="tnum font-bold text-text-main">{data.agent.referralCode}</span>
                 </p>
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-green-700 bg-green-50 px-3 py-1.5 rounded-full"
+                  className="pressable inline-flex min-h-11 items-center gap-2 rounded-full bg-success px-4 text-sm font-semibold text-white hover:bg-[#25573F]"
                 >
                   <MessageCircle size={16} /> שיתוף בוואטסאפ
                 </a>
               </div>
-              <p className="text-xs text-text-muted">
+              <p className="text-sm text-text-muted">
                 כל מי שנרשם דרך הקישור (לקוח או ספק) משויך אליכם ל־30 יום מרגע הלחיצה.
               </p>
             </section>
 
-            <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <dl
+              className="rise grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-white sm:grid-cols-4"
+              style={{ "--i": 2 } as React.CSSProperties}
+            >
               {[
-                { label: "לקוחות שהופנו", value: data.stats.referredCustomers, icon: Users },
-                { label: "ספקים שהופנו", value: data.stats.referredSuppliers, icon: Briefcase },
-                { label: "ממתין לאירוע", value: `₪${data.stats.earnings.pending.toLocaleString("he-IL")}`, icon: Clock },
+                { label: "לקוחות שהופנו", value: data.stats.referredCustomers },
+                { label: "ספקים שהופנו", value: data.stats.referredSuppliers },
+                { label: "ממתין לאירוע", value: `₪${data.stats.earnings.pending.toLocaleString("he-IL")}` },
                 {
                   label: "זמין לתשלום",
                   value: `₪${data.stats.earnings.confirmed.toLocaleString("he-IL")}`,
-                  icon: Wallet,
                   sub: `שולם עד כה: ₪${data.stats.earnings.paid.toLocaleString("he-IL")}`,
                 },
-              ].map(({ label, value, icon: Icon, sub }) => (
-                <div key={label} className="bg-white rounded-2xl border border-border p-4">
-                  <div className="flex items-center gap-2 text-text-muted text-xs">
-                    <Icon size={14} /> {label}
-                  </div>
-                  <p className="text-xl font-black text-text-main mt-1">{value}</p>
-                  {sub && <p className="text-[11px] text-text-muted mt-0.5">{sub}</p>}
+              ].map(({ label, value, sub }) => (
+                <div key={label} className="-mb-px -me-px border-b border-e border-border/70 px-4 py-4 sm:px-5">
+                  <dt className="text-xs text-text-muted">{label}</dt>
+                  <dd className="font-display tnum mt-1 text-2xl font-bold text-text-main">{value}</dd>
+                  {sub && <dd className="tnum mt-0.5 text-xs text-text-muted">{sub}</dd>}
                 </div>
               ))}
-            </section>
+            </dl>
 
-            <section className="bg-white rounded-2xl border border-border overflow-hidden">
-              <div className="px-5 py-4 border-b border-border">
-                <h2 className="font-bold text-text-main">עמלות</h2>
+            <section
+              className="rise overflow-hidden rounded-2xl border border-border bg-white"
+              style={{ "--i": 3 } as React.CSSProperties}
+            >
+              <div className="border-b border-border px-5 py-4">
+                <h2 className="text-lg font-bold text-text-main">עמלות</h2>
               </div>
               {data.recent.length === 0 ? (
-                <p className="px-5 py-8 text-sm text-text-muted text-center">
+                <p className="px-5 py-10 text-center text-sm text-text-muted">
                   עדיין אין עמלות. שתפו את הקישור והעמלות יופיעו כאן אחרי שעסקאות ייסגרו.
                 </p>
               ) : (
-                <ul className="divide-y divide-border">
+                <ul>
                   {data.recent.map((e) => (
-                    <li key={e.id} className="px-5 py-3 flex items-center justify-between gap-3">
+                    <li key={e.id} className="flex items-center justify-between gap-3 border-b border-border/70 px-5 py-3.5 last:border-b-0">
                       <div className="min-w-0">
-                        <p className="font-semibold text-text-main text-sm truncate">
+                        <p className="truncate text-sm font-semibold text-text-main">
                           {e.supplierName}
-                          <span className="text-text-muted font-normal"> · {CATEGORY_LABELS_SINGULAR[e.supplierCategory] ?? e.supplierCategory}</span>
+                          <span className="font-normal text-text-muted"> · {CATEGORY_LABELS_SINGULAR[e.supplierCategory] ?? e.supplierCategory}</span>
                         </p>
-                        <p className="text-xs text-text-muted">
+                        <p className="tnum text-xs text-text-muted">
                           אירוע ב־{formatHebrewDate(new Date(e.eventDate))}
                           {e.dealAmountIls ? ` · שווי עסקה ₪${e.dealAmountIls.toLocaleString("he-IL")}` : ""}
                         </p>
                       </div>
-                      <div className="text-end flex-shrink-0">
-                        <p className="font-black text-text-main">₪{e.amountIls.toLocaleString("he-IL")}</p>
-                        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${STATUS_CLASS[e.status] ?? ""}`}>
+                      <div className="flex shrink-0 flex-col items-end gap-1">
+                        <p className="tnum font-bold text-text-main">₪{e.amountIls.toLocaleString("he-IL")}</p>
+                        <Badge size="sm" variant={STATUS_VARIANT[e.status] ?? "default"}>
                           {STATUS_LABEL[e.status] ?? e.status}
-                        </span>
+                        </Badge>
                       </div>
                     </li>
                   ))}

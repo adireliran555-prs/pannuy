@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Plus, X, Check, CheckCircle, LogOut, Upload, ExternalLink } from "lucide-react";
+import { Plus, X, Check, CheckCircle, LogOut, Upload, ExternalLink, ImagePlus } from "lucide-react";
 import SupplierDashboardLayout from "@/components/common/SupplierDashboardLayout";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
@@ -511,9 +511,9 @@ export default function SupplierProfilePage() {
   return (
     <SupplierDashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div className="rise flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-black text-text-main">הפרופיל שלי</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-text-main">הפרופיל שלי</h1>
             <p className="text-text-muted text-sm mt-1">עדכנו את הפרטים שמוצגים ללקוחות</p>
           </div>
           {slug && (
@@ -527,17 +527,16 @@ export default function SupplierProfilePage() {
         </div>
 
         {saveSuccess && (
-          <div className="flex items-center gap-3 bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-green-700 text-sm font-semibold">
+          <div className="flex items-center gap-3 bg-success-light border border-success/20 rounded-xl px-4 py-3 text-success text-sm font-semibold">
             <CheckCircle className="h-5 w-5" />
             השינויים נשמרו בהצלחה!
           </div>
         )}
 
         {/* Landing import — first step in profile setup (מידע כללי) */}
-        <div className="p-5 bg-primary-light/50 border-2 border-primary/30 rounded-2xl space-y-3">
+        <div className="space-y-3 rounded-2xl border border-border bg-primary-wash p-5">
           <div>
-            <span className="inline-block text-xs font-bold text-primary-strong mb-1">מידע כללי</span>
-            <p className="text-base font-black text-text-main">ייבוא מדף נחיתה או אתר</p>
+            <h2 className="text-lg font-bold text-text-main">ייבוא מדף נחיתה או אתר</h2>
             <p className="text-sm text-text-muted mt-1">
               הדביקו קישור ונמלא אוטומטית שם, תיאור, מחירים, תמונות וחבילות.
               לתוצאה מלאה השתמשו בקישור ישיר לדף הצעת מחיר.
@@ -554,7 +553,7 @@ export default function SupplierProfilePage() {
               placeholder="https://…"
               dir="ltr"
               disabled={importing}
-              className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
+              className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15 disabled:opacity-60"
             />
             <Button
               onClick={requestImportLanding}
@@ -572,7 +571,7 @@ export default function SupplierProfilePage() {
             <p className="text-sm font-semibold text-primary-dark">{importMsg}</p>
           )}
           {importSummary && (
-            <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800 space-y-1">
+            <div role="status" className="tnum rounded-xl border border-success/20 bg-success-light p-4 text-sm text-success space-y-1">
               <p className="font-bold">ייבוא הושלם</p>
               {importSummary.fields.length > 0 && (
                 <p>עודכנו: {importSummary.fields.join(" · ")}</p>
@@ -580,21 +579,23 @@ export default function SupplierProfilePage() {
               <p>תמונות: {importSummary.imageCount}</p>
               <p>חבילות: {importSummary.packageCount}</p>
               {importSummary.warning && (
-                <p className="text-amber-700 font-semibold">{importSummary.warning}</p>
+                <p className="text-warning font-semibold">{importSummary.warning}</p>
               )}
             </div>
           )}
         </div>
 
-        <div className="flex gap-1 bg-gray-100 rounded-2xl p-1">
+        <div role="tablist" aria-label="חלקי הפרופיל" className="flex gap-1 rounded-full bg-primary-wash p-1">
           {tabs.map(({ id, label }) => (
             <button
               key={id}
+              role="tab"
+              aria-selected={activeTab === id}
               onClick={() => setActiveTab(id)}
               className={cn(
-                "flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold transition duration-200",
+                "flex h-11 flex-1 items-center justify-center rounded-full px-3 text-sm font-semibold",
                 activeTab === id
-                  ? "bg-white text-text-main shadow-sm"
+                  ? "bg-white text-text-main shadow-[var(--shadow-card)]"
                   : "text-text-muted hover:text-text-main"
               )}
             >
@@ -613,7 +614,7 @@ export default function SupplierProfilePage() {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full h-12 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="w-full h-12 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
               >
                 <option value="">בחרו תחום…</option>
                 {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
@@ -626,7 +627,7 @@ export default function SupplierProfilePage() {
               value={selectedEventTypes}
               onChange={setSelectedEventTypes}
               label="סוגי אירועים שאתם מלווים"
-              hint="בחרו את כל סוגי האירועים שאתם מלווים — כמו שהלקוחות בוחרים בחיפוש"
+              hint="בחרו את כל סוגי האירועים שאתם מלווים, כמו שהלקוחות בוחרים בחיפוש"
             />
 
             <div>
@@ -655,7 +656,7 @@ export default function SupplierProfilePage() {
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="text-sm font-semibold text-text-main">תיאור עצמי</label>
-                <span className={cn("text-xs", bio.length > 450 ? "text-red-500" : "text-text-muted")}>
+                <span className={cn("text-xs", bio.length > 450 ? "text-danger" : "text-text-muted")}>
                   {bio.length}/500
                 </span>
               </div>
@@ -663,7 +664,7 @@ export default function SupplierProfilePage() {
                 value={bio}
                 onChange={(e) => e.target.value.length <= 500 && setBio(e.target.value)}
                 rows={5}
-                className="w-full rounded-xl border border-border px-4 py-3 text-base text-text-main focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none"
+                className="w-full rounded-xl border border-border px-4 py-3 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15 resize-none"
               />
             </div>
 
@@ -675,7 +676,7 @@ export default function SupplierProfilePage() {
                 onChange={(e) => setMeetingAddress(e.target.value)}
                 maxLength={300}
                 placeholder="לדוגמה: הסטודיו, רחוב הרצל 10, תל אביב"
-                className="w-full h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="w-full h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
               />
               <p className="text-xs text-text-muted mt-1">נחשפת ללקוח רק לאחר אישור פגישה</p>
             </div>
@@ -688,7 +689,7 @@ export default function SupplierProfilePage() {
                   value={priceFrom}
                   onChange={(e) => setPriceFrom(e.target.value)}
                   dir="ltr"
-                  className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                 />
               </div>
               <div>
@@ -698,13 +699,13 @@ export default function SupplierProfilePage() {
                   value={priceTo}
                   onChange={(e) => setPriceTo(e.target.value)}
                   dir="ltr"
-                  className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                 />
               </div>
             </div>
 
             {saveError && (
-              <p role="alert" className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+              <p role="alert" className="rounded-xl bg-danger-light border border-danger/30 px-3 py-2 text-sm text-danger">
                 {saveError}
               </p>
             )}
@@ -748,7 +749,7 @@ export default function SupplierProfilePage() {
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addPhoto())}
                 placeholder="https://… (הוספת תמונה בודדת)"
                 dir="ltr"
-                className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
               />
               <Button
                 onClick={addPhoto}
@@ -773,14 +774,14 @@ export default function SupplierProfilePage() {
                       loading="lazy"
                     />
                     {photo.pending && (
-                      <span className="absolute bottom-1 inset-x-1 rounded-lg bg-amber-500/90 text-white text-[11px] font-bold text-center py-0.5">
-                        בבדיקה — תוצג ללקוחות לאחר אישור
+                      <span className="absolute bottom-1 inset-x-1 rounded-lg bg-warning text-white text-[11px] font-bold text-center py-0.5">
+                        בבדיקה, תוצג ללקוחות לאחר אישור
                       </span>
                     )}
                     <button
                       type="button"
                       onClick={() => removePhoto(photo)}
-                      className="absolute top-2 start-2 w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+                      className="absolute top-2 start-2 w-8 h-8 rounded-full bg-danger text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                       aria-label="מחקו תמונה"
                     >
                       <X className="h-4 w-4" />
@@ -789,8 +790,8 @@ export default function SupplierProfilePage() {
                 ))}
               </div>
             ) : (
-              <div className="border-2 border-dashed border-border rounded-2xl p-10 text-center text-text-muted">
-                <p className="text-4xl mb-2">📷</p>
+              <div className="rounded-2xl border border-dashed border-border-strong bg-surface p-10 text-center text-text-muted">
+                <ImagePlus className="mx-auto mb-3 h-8 w-8 text-primary-strong" strokeWidth={1.5} aria-hidden />
                 <p className="font-medium">עדיין אין תמונות</p>
               </div>
             )}
@@ -809,7 +810,7 @@ export default function SupplierProfilePage() {
                 )}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-text-muted uppercase tracking-wide">
+                  <span className="text-sm font-bold text-text-muted">
                     חבילה {pkgIdx + 1}
                   </span>
                   <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
@@ -850,7 +851,7 @@ export default function SupplierProfilePage() {
                         setPackages(updated);
                       }}
                       dir="ltr"
-                      className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                     />
                   </div>
                   <div>
@@ -864,7 +865,7 @@ export default function SupplierProfilePage() {
                         setPackages(updated);
                       }}
                       dir="ltr"
-                      className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                     />
                   </div>
                 </div>
@@ -907,7 +908,7 @@ export default function SupplierProfilePage() {
                           }
                         }
                       }}
-                      className="flex-1 h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="flex-1 h-12 rounded-xl border border-border px-4 text-base focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                     />
                     <button
                       type="button"
@@ -938,7 +939,7 @@ export default function SupplierProfilePage() {
                     { name: "", price: 0, hours: 0, includes: [], isPopular: false, includeInput: "" },
                   ])
                 }
-                className="w-full flex items-center justify-center gap-2 py-4 border-2 border-dashed border-border rounded-2xl text-text-muted hover:border-primary hover:text-primary-strong transition-colors font-medium text-sm"
+                className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-border-strong text-sm font-semibold text-text-muted hover:border-primary-strong hover:bg-primary-wash hover:text-primary-strong"
               >
                 <Plus className="h-4 w-4" />
                 הוסיפו חבילה
@@ -946,7 +947,7 @@ export default function SupplierProfilePage() {
             )}
 
             {saveError && (
-              <p role="alert" className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+              <p role="alert" className="rounded-xl bg-danger-light border border-danger/30 px-3 py-2 text-sm text-danger">
                 {saveError}
               </p>
             )}
@@ -960,7 +961,7 @@ export default function SupplierProfilePage() {
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center justify-center gap-2 py-3 text-red-500 hover:text-red-600 font-semibold text-sm border-t border-border pt-6 mt-4"
+          className="w-full flex items-center justify-center gap-2 py-3 text-danger hover:text-danger font-semibold text-sm border-t border-border pt-6 mt-4"
         >
           <LogOut className="h-4 w-4" />
           התנתקות מהחשבון

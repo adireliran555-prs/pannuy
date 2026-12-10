@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { formatRelativeHebrew } from "@/lib/utils";
 import { CATEGORY_LABELS_SINGULAR } from "@/lib/categories";
+import Badge from "@/components/ui/Badge";
+import { ACTION, AdminEmpty, AdminTable, TD, TH, TR } from "../_ui";
 
 type Status = "REPORTED" | "VERIFIED" | "DISPUTED";
 
@@ -23,10 +25,10 @@ interface Row {
   createdAt: string;
 }
 
-const STATUS: Record<Status, { label: string; cls: string }> = {
-  REPORTED: { label: "דווח", cls: "bg-amber-50 text-amber-700" },
-  VERIFIED: { label: "אומת", cls: "bg-green-50 text-green-700" },
-  DISPUTED: { label: "במחלוקת", cls: "bg-red-50 text-red-700" },
+const STATUS: Record<Status, { label: string; variant: "warning" | "success" | "error" }> = {
+  REPORTED: { label: "דווח", variant: "warning" },
+  VERIFIED: { label: "אומת", variant: "success" },
+  DISPUTED: { label: "במחלוקת", variant: "error" },
 };
 
 const ils = (n: number) => `₪${n.toLocaleString("he-IL")}`;
@@ -51,62 +53,68 @@ export default function DealsTable({ initialRows }: { initialRows: Row[] }) {
   };
 
   if (rows.length === 0) {
-    return <p className="text-text-muted text-sm bg-white rounded-2xl border border-border p-8 text-center">אין עסקאות שדווחו עדיין</p>;
+    return <AdminEmpty>אין עסקאות שדווחו עדיין</AdminEmpty>;
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-border overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead className="bg-surface text-text-muted text-xs">
-          <tr>
-            <th className="text-start px-4 py-3 font-semibold">ספק</th>
-            <th className="text-start px-4 py-3 font-semibold">לקוח</th>
-            <th className="text-start px-4 py-3 font-semibold">אירוע</th>
-            <th className="text-start px-4 py-3 font-semibold">עסקה</th>
-            <th className="text-start px-4 py-3 font-semibold">עמלה</th>
-            <th className="text-start px-4 py-3 font-semibold">סטטוס</th>
-            <th className="px-4 py-3" />
+    <AdminTable minWidth="min-w-[900px]">
+      <thead>
+        <tr>
+          <th className={TH}>ספק</th>
+          <th className={TH}>לקוח</th>
+          <th className={TH}>אירוע</th>
+          <th className={TH}>עסקה</th>
+          <th className={TH}>עמלה</th>
+          <th className={TH}>סטטוס</th>
+          <th className={TH}><span className="sr-only">פעולות</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.id} className={TR}>
+            <td className={TD}>
+              <p className="font-semibold text-text-main">{r.supplierName}</p>
+              <p className="text-xs text-text-muted">{CATEGORY_LABELS_SINGULAR[r.category] ?? r.category}</p>
+              <p className="text-xs text-text-muted"><span dir="ltr">{r.supplierPhone}</span></p>
+            </td>
+            <td className={TD}>
+              <p className="text-text-main">{r.customerName ?? "—"}</p>
+              {r.customerPhone && (
+                <p className="text-xs text-text-muted"><span dir="ltr">{r.customerPhone}</span></p>
+              )}
+              <p className="text-xs text-text-muted">
+                {r.matched ? (r.referralId ? "לקוח רשום · הפניה מהאתר" : "לקוח רשום · ללא הפניה") : "לא נמצא במערכת"}
+              </p>
+            </td>
+            <td className={`${TD} whitespace-nowrap text-text-main`}>
+              <p><span dir="ltr">{r.eventDate ?? "—"}</span></p>
+              <p className="text-xs text-text-muted">דווח {formatRelativeHebrew(new Date(r.createdAt))}</p>
+            </td>
+            <td className={`${TD} font-semibold text-text-main`}><span dir="ltr">{ils(r.amountIls)}</span></td>
+            <td className={`${TD} font-semibold text-success`}><span dir="ltr">{ils(r.commissionIls)}</span></td>
+            <td className={TD}>
+              <Badge size="sm" variant={STATUS[r.status].variant}>{STATUS[r.status].label}</Badge>
+              {r.note && (
+                <p className="mt-1 max-w-[200px] truncate text-xs text-text-muted" title={r.note}>{r.note}</p>
+              )}
+            </td>
+            <td className={TD}>
+              <div className="flex justify-end gap-2">
+                {r.status !== "VERIFIED" && (
+                  <button disabled={busyId === r.id} onClick={() => setStatus(r.id, "VERIFIED")} className={ACTION.success}>
+                    אמת
+                  </button>
+                )}
+                {r.status !== "DISPUTED" && (
+                  <button disabled={busyId === r.id} onClick={() => setStatus(r.id, "DISPUTED")} className={ACTION.danger}>
+                    במחלוקת
+                  </button>
+                )}
+              </div>
+            </td>
           </tr>
-        </thead>
-        <tbody className="divide-y divide-border">
-          {rows.map((r) => (
-            <tr key={r.id}>
-              <td className="px-4 py-3">
-                <p className="font-semibold text-text-main">{r.supplierName}</p>
-                <p className="text-xs text-text-muted">{CATEGORY_LABELS_SINGULAR[r.category] ?? r.category}</p>
-                <p dir="ltr" className="text-xs text-text-muted text-start">{r.supplierPhone}</p>
-              </td>
-              <td className="px-4 py-3">
-                <p className="text-text-main">{r.customerName ?? "—"}</p>
-                {r.customerPhone && <p dir="ltr" className="text-xs text-text-muted text-start">{r.customerPhone}</p>}
-                <p className="text-[11px] text-text-muted">
-                  {r.matched ? (r.referralId ? "לקוח רשום · הפניה מהאתר" : "לקוח רשום · ללא הפניה") : "לא נמצא במערכת"}
-                </p>
-              </td>
-              <td className="px-4 py-3 text-text-main whitespace-nowrap">
-                <p dir="ltr" className="text-start">{r.eventDate ?? "—"}</p>
-                <p className="text-[11px] text-text-muted">דווח {formatRelativeHebrew(new Date(r.createdAt))}</p>
-              </td>
-              <td className="px-4 py-3 font-semibold text-text-main">{ils(r.amountIls)}</td>
-              <td className="px-4 py-3 text-green-700 font-semibold">{ils(r.commissionIls)}</td>
-              <td className="px-4 py-3">
-                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${STATUS[r.status].cls}`}>{STATUS[r.status].label}</span>
-                {r.note && <p className="text-[11px] text-text-muted mt-1 max-w-[200px] truncate" title={r.note}>{r.note}</p>}
-              </td>
-              <td className="px-4 py-3">
-                <div className="flex gap-2 justify-end whitespace-nowrap">
-                  {r.status !== "VERIFIED" && (
-                    <button disabled={busyId === r.id} onClick={() => setStatus(r.id, "VERIFIED")} className="text-xs font-semibold text-white bg-green-600 px-3 py-1.5 rounded-lg disabled:opacity-50">אמת</button>
-                  )}
-                  {r.status !== "DISPUTED" && (
-                    <button disabled={busyId === r.id} onClick={() => setStatus(r.id, "DISPUTED")} className="text-xs font-semibold text-red-700 bg-red-50 px-3 py-1.5 rounded-lg disabled:opacity-50">במחלוקת</button>
-                  )}
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+        ))}
+      </tbody>
+    </AdminTable>
   );
 }

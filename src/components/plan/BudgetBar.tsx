@@ -29,23 +29,38 @@ export default function BudgetBar({
 
   return (
     <div className={className}>
-      <div className="flex items-center justify-between text-sm mb-2">
-        <span className="text-text-muted">שובץ עד כה</span>
-        <span
-          dir="ltr"
-          className={cn("font-bold", overBudget ? "text-red-600" : "text-text-main")}
-        >
-          {formatIls(committed)} / {formatIls(total)}
-        </span>
+      <div className="mb-3 flex items-end justify-between gap-3">
+        <div>
+          <p className="text-sm text-text-muted">שובץ עד כה</p>
+          <p
+            dir="ltr"
+            className={cn(
+              "font-display tnum text-3xl font-bold leading-tight",
+              overBudget ? "text-danger" : "text-text-main"
+            )}
+          >
+            {formatIls(committed)}
+          </p>
+        </div>
+        <p className="tnum pb-1 text-sm text-text-muted">
+          מתוך <span dir="ltr">{formatIls(total)}</span>
+        </p>
       </div>
 
-      <div className="relative h-3 rounded-full bg-border overflow-hidden">
+      <div
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct}
+        aria-label="ניצול התקציב"
+        className="relative h-2 overflow-hidden rounded-full bg-border"
+      >
         <div
           className={cn(
-            "h-full rounded-full transition-[width] duration-700 ease-out",
-            overBudget ? "bg-red-500" : "bg-primary-strong"
+            "h-full w-full origin-right rounded-full transition-transform duration-700 ease-out",
+            overBudget ? "bg-danger" : "bg-primary-strong"
           )}
-          style={{ width: `${pct}%` }}
+          style={{ transform: `scaleX(${pct / 100})` }}
         />
         {projPct !== null && projPct > pct && (
           <div
@@ -58,8 +73,8 @@ export default function BudgetBar({
 
       <p
         className={cn(
-          "text-sm mt-2 font-medium",
-          overBudget ? "text-red-600" : "text-success"
+          "tnum mt-2.5 text-sm font-semibold",
+          overBudget ? "text-danger" : "text-success"
         )}
       >
         {overBudget ? (

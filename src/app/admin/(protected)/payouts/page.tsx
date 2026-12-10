@@ -2,6 +2,8 @@ import prisma from "@/lib/prisma";
 import AdminLayout from "@/components/common/AdminLayout";
 import { formatPrice, formatRelativeHebrew } from "@/lib/utils";
 import PayoutActions from "./PayoutActions";
+import Badge from "@/components/ui/Badge";
+import { AdminEmpty, AdminPageHeader, AdminTable, TD, TH, TR } from "../_ui";
 
 export const dynamic = "force-dynamic";
 
@@ -12,11 +14,11 @@ const STATUS_LABEL: Record<string, string> = {
   REJECTED: "נדחה",
 };
 
-const STATUS_CLASS: Record<string, string> = {
-  PENDING: "bg-amber-50 text-amber-700 border-amber-200",
-  APPROVED: "bg-blue-50 text-blue-700 border-blue-200",
-  PAID: "bg-green-50 text-green-700 border-green-200",
-  REJECTED: "bg-red-50 text-red-700 border-red-200",
+const STATUS_VARIANT: Record<string, "warning" | "info" | "success" | "error"> = {
+  PENDING: "warning",
+  APPROVED: "info",
+  PAID: "success",
+  REJECTED: "error",
 };
 
 export default async function AdminPayoutsPage() {
@@ -45,70 +47,51 @@ export default async function AdminPayoutsPage() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-black text-text-main">משיכות</h1>
-          <p className="text-sm text-text-muted mt-1">{rows.length} בקשות משיכה סה״כ</p>
-        </div>
+      <AdminPageHeader title="משיכות" context={`${rows.length} בקשות משיכה סה״כ`} />
 
-        <div className="bg-white rounded-2xl border border-border overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-surface text-text-muted text-xs uppercase tracking-wide">
-                <tr>
-                  <th className="px-4 py-3 text-start">ספק</th>
-                  <th className="px-4 py-3 text-start">סכום</th>
-                  <th className="px-4 py-3 text-start">סטטוס</th>
-                  <th className="px-4 py-3 text-start">נוצר</th>
-                  <th className="px-4 py-3 text-start">טופל</th>
-                  <th className="px-4 py-3"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rows.length === 0 ? (
-                  <tr>
-                    <td colSpan={6} className="text-center py-10 text-text-muted">
-                      אין בקשות משיכה
-                    </td>
-                  </tr>
-                ) : (
-                  rows.map((r) => (
-                    <tr key={r.id} className="hover:bg-surface/50">
-                      <td className="px-4 py-3 font-semibold text-text-main">
-                        <div>{r.supplierName}</div>
-                        {r.note && (
-                          <div className="text-xs text-text-muted">{r.note}</div>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 font-bold text-text-main whitespace-nowrap">
-                        {formatPrice(r.amountIls)}
-                      </td>
-                      <td className="px-4 py-3">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                            STATUS_CLASS[r.status] ?? "bg-gray-50 text-gray-500 border-gray-200"
-                          }`}
-                        >
-                          {STATUS_LABEL[r.status] ?? r.status}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 text-xs text-text-muted whitespace-nowrap">
-                        {formatRelativeHebrew(r.createdAt)}
-                      </td>
-                      <td className="px-4 py-3 text-xs text-text-muted whitespace-nowrap">
-                        {r.processedAt ? formatRelativeHebrew(r.processedAt) : "—"}
-                      </td>
-                      <td className="px-4 py-3">
-                        <PayoutActions id={r.id} status={r.status} />
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+      {rows.length === 0 ? (
+        <AdminEmpty>אין בקשות משיכה</AdminEmpty>
+      ) : (
+        <AdminTable minWidth="min-w-[760px]">
+          <thead>
+            <tr>
+              <th className={TH}>ספק</th>
+              <th className={TH}>סכום</th>
+              <th className={TH}>סטטוס</th>
+              <th className={TH}>נוצר</th>
+              <th className={TH}>טופל</th>
+              <th className={TH}><span className="sr-only">פעולות</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id} className={TR}>
+                <td className={TD}>
+                  <div className="font-semibold text-text-main">{r.supplierName}</div>
+                  {r.note && <div className="text-xs text-text-muted">{r.note}</div>}
+                </td>
+                <td className={`${TD} whitespace-nowrap font-bold text-text-main`}>
+                  {formatPrice(r.amountIls)}
+                </td>
+                <td className={TD}>
+                  <Badge size="sm" variant={STATUS_VARIANT[r.status] ?? "default"}>
+                    {STATUS_LABEL[r.status] ?? r.status}
+                  </Badge>
+                </td>
+                <td className={`${TD} whitespace-nowrap text-xs text-text-muted`}>
+                  {formatRelativeHebrew(r.createdAt)}
+                </td>
+                <td className={`${TD} whitespace-nowrap text-xs text-text-muted`}>
+                  {r.processedAt ? formatRelativeHebrew(r.processedAt) : "—"}
+                </td>
+                <td className={TD}>
+                  <PayoutActions id={r.id} status={r.status} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </AdminTable>
+      )}
     </AdminLayout>
   );
 }

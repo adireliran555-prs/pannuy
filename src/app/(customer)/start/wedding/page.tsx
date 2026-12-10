@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { MapPin, CalendarDays } from "lucide-react";
 import Button from "@/components/ui/Button";
 import DatePickerField from "@/components/ui/DatePickerField";
 import FormSelect from "@/components/ui/FormSelect";
@@ -91,20 +90,25 @@ function WeddingPageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center px-4 py-10 sm:py-12">
+    <div className="flex min-h-[100svh] items-center justify-center bg-surface px-4 py-10 sm:py-12">
       <div className="w-full max-w-md">
-        <div className="text-center mb-6">
+        <div className="rise mb-7 text-center">
           <TopEventsLogo href="/" size="lg" />
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg border border-border/80 p-6 sm:p-8 space-y-5">
-          <StepProgress steps={STEPS} currentStep={2} />
+        <div
+          className="rise space-y-6 rounded-3xl border border-border bg-white p-6 shadow-[var(--shadow-card-hover)] sm:p-8"
+          style={{ "--i": 1 } as React.CSSProperties}
+        >
+          <div className="pb-3">
+            <StepProgress steps={STEPS} currentStep={2} />
+          </div>
 
           <div>
-            <h1 className="text-xl sm:text-2xl font-black text-text-main">
+            <h1 className="text-3xl font-bold text-text-main">
               ספרו לנו על האירוע שלכם
             </h1>
-            <p className="text-text-muted text-sm mt-1">
+            <p className="mt-1.5 text-text-muted">
               נמצא עבורכם את הספקים המתאימים
             </p>
           </div>
@@ -119,10 +123,7 @@ function WeddingPageContent() {
             />
 
             <div className="space-y-1.5">
-              <label className="text-sm font-semibold text-text-main flex items-center gap-1.5">
-                <CalendarDays className="h-4 w-4 text-primary-strong" />
-                תאריך האירוע
-              </label>
+              <label className="block text-sm font-semibold text-text-main">תאריך האירוע</label>
               <DatePickerField
                 value={eventDate}
                 onChange={(date) => setValue("eventDate", date, { shouldValidate: true })}
@@ -133,10 +134,7 @@ function WeddingPageContent() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-sm font-semibold text-text-main flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-primary-strong" />
-                אזור האירוע
-              </label>
+              <label className="block text-sm font-semibold text-text-main">אזור האירוע</label>
               <MultiSelectDropdown
                 values={selectedAreas}
                 onChange={(next) => {

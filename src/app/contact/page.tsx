@@ -11,14 +11,15 @@ export default function ContactPage() {
   return (
     <LegalPageShell title="יצירת קשר" updated="יוני 2026">
       <p>
-        נשמח לעזור בכל שאלה על {BRAND_NAME} — חיפוש ספקים, הצטרפות כספק, או
+        נשמח לעזור בכל שאלה על {BRAND_NAME}: חיפוש ספקים, הצטרפות כספק, או
         בעיות טכניות.
       </p>
-      <div className="rounded-2xl border border-border bg-white p-6 space-y-2">
+      <div className="border-y border-border-strong py-6">
         <p className="text-sm text-text-muted">דוא״ל</p>
         <a
           href={`mailto:${SUPPORT_EMAIL}`}
-          className="text-lg font-bold text-primary-strong hover:underline"
+          dir="ltr"
+          className="font-display mt-1 inline-block break-all text-2xl font-bold text-primary-strong hover:text-primary-dark sm:text-3xl"
         >
           {SUPPORT_EMAIL}
         </a>

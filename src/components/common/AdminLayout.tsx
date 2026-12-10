@@ -48,106 +48,120 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <div className="min-h-screen bg-surface flex">
+    <div className="flex min-h-screen bg-surface">
       {/* Sidebar (desktop) */}
-      <aside className="hidden lg:flex w-64 flex-col bg-white border-l border-border">
-        <div className="px-6 py-5 border-b border-border flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
-            <Shield className="h-5 w-5 text-primary-strong" />
-          </div>
-          <div>
-            <div className="font-black text-text-main">פאנל ניהול</div>
-            <div className="text-xs text-text-muted">{BRAND_NAME}</div>
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-e border-border bg-white lg:flex">
+        <div className="flex items-center gap-3 border-b border-border px-5 py-5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-primary">
+            <Shield className="h-[18px] w-[18px]" />
+          </span>
+          <div className="leading-tight">
+            <div className="font-display text-lg font-bold text-text-main">פאנל ניהול</div>
+            <div className="text-xs text-text-muted" dir="ltr">{BRAND_NAME}</div>
           </div>
         </div>
-        <nav className="flex-1 px-3 py-4 space-y-1">
-          {NAV.map(({ href, label, icon: Icon, exact }) => (
-            <Link
-              key={href}
-              href={href}
-              className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors",
-                isActive(href, exact)
-                  ? "bg-primary/10 text-primary-strong"
-                  : "text-text-muted hover:bg-surface hover:text-text-main"
-              )}
-            >
-              <Icon className="h-4 w-4" />
-              {label}
-            </Link>
-          ))}
+        <nav className="flex-1 space-y-0.5 px-3 py-4" aria-label="ניווט ניהול">
+          {NAV.map(({ href, label, icon: Icon, exact }) => {
+            const active = isActive(href, exact);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "pressable flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-semibold",
+                  active
+                    ? "bg-primary-wash text-primary-dark"
+                    : "text-text-muted hover:bg-surface hover:text-text-main"
+                )}
+              >
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={active ? 2.25 : 1.75} />
+                {label}
+              </Link>
+            );
+          })}
 
-          <div className="pt-4 mt-4 border-t border-border">
-            <p className="px-3 mb-1 text-[10px] font-bold tracking-widest text-text-muted uppercase">פלטפורמות</p>
+          <div className="mt-4 border-t border-border pt-4">
+            <p className="mb-1 px-3 text-xs font-semibold text-text-muted">פלטפורמות</p>
             <Link
               href="/"
               target="_blank"
-              className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-text-muted hover:bg-surface hover:text-text-main transition-colors"
+              className="flex min-h-10 items-center justify-between gap-3 rounded-xl px-3 text-sm font-semibold text-text-muted hover:bg-surface hover:text-text-main"
             >
               <span className="flex items-center gap-3">
-                <Globe className="h-4 w-4" />
+                <Globe className="h-4 w-4" strokeWidth={1.75} />
                 אתר ראשי (לקוחות)
               </span>
-              <ExternalLink className="h-3 w-3 opacity-50" />
+              <ExternalLink className="h-3 w-3 opacity-60" />
             </Link>
             <Link
               href="/supplier/login"
               target="_blank"
-              className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-text-muted hover:bg-surface hover:text-text-main transition-colors"
+              className="flex min-h-10 items-center justify-between gap-3 rounded-xl px-3 text-sm font-semibold text-text-muted hover:bg-surface hover:text-text-main"
             >
               <span className="flex items-center gap-3">
-                <Store className="h-4 w-4" />
+                <Store className="h-4 w-4" strokeWidth={1.75} />
                 פאנל ספקים
               </span>
-              <ExternalLink className="h-3 w-3 opacity-50" />
+              <ExternalLink className="h-3 w-3 opacity-60" />
             </Link>
-            <p className="px-3 pt-2 text-[11px] text-text-muted/70 leading-relaxed">
+            <p className="px-3 pt-2 text-xs leading-relaxed text-text-muted">
               לכניסה כלקוח/ספק ספציפי, לחצו על &quot;צפו כ…&quot; בטבלאות.
             </p>
           </div>
         </nav>
         <button
           onClick={logout}
-          className="mx-3 mb-4 flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-text-muted hover:bg-red-50 hover:text-red-600 transition-colors"
+          className="mx-3 mb-4 flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-text-muted hover:bg-danger-light hover:text-danger"
         >
-          <LogOut className="h-4 w-4" />
+          <LogOut className="h-4 w-4" strokeWidth={1.75} />
           יציאה
         </button>
       </aside>
 
       {/* Mobile top bar */}
-      <div className="lg:hidden fixed top-0 inset-x-0 z-40 bg-white border-b border-border">
-        <div className="flex items-center justify-between px-4 h-14">
+      <div className="fixed inset-x-0 top-0 z-40 border-b border-border bg-white/95 backdrop-blur-md lg:hidden">
+        <div className="flex h-14 items-center justify-between px-4">
           <div className="flex items-center gap-2">
-            <Shield className="h-4 w-4 text-primary-strong" />
-            <span className="font-bold text-sm">פאנל ניהול</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink text-primary">
+              <Shield className="h-3.5 w-3.5" />
+            </span>
+            <span className="font-display text-base font-bold">פאנל ניהול</span>
           </div>
-          <button onClick={logout} className="text-xs text-text-muted">
+          <button
+            onClick={logout}
+            className="-me-2 flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-text-muted hover:text-danger"
+          >
+            <LogOut className="h-4 w-4" />
             יציאה
           </button>
         </div>
-        <nav className="flex gap-1 overflow-x-auto px-2 pb-2 scrollbar-none">
-          {NAV.map(({ href, label, icon: Icon, exact }) => (
-            <Link
-              key={href}
-              href={href}
-              className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors",
-                isActive(href, exact)
-                  ? "bg-primary-strong text-white"
-                  : "bg-surface text-text-muted hover:text-text-main"
-              )}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              {label}
-            </Link>
-          ))}
+        <nav className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 pb-2.5" aria-label="ניווט ניהול">
+          {NAV.map(({ href, label, icon: Icon, exact }) => {
+            const active = isActive(href, exact);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "pressable flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold",
+                  active
+                    ? "bg-ink text-white"
+                    : "border border-border bg-white text-text-muted hover:text-text-main"
+                )}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
 
       {/* Content */}
-      <main className="flex-1 min-w-0 lg:py-8 lg:px-8 pt-28 px-4 pb-12">
-        <div className="max-w-6xl mx-auto">{children}</div>
+      <main className="min-w-0 flex-1 px-4 pb-16 pt-32 lg:px-10 lg:py-10">
+        <div className="mx-auto max-w-6xl">{children}</div>
       </main>
     </div>
   );

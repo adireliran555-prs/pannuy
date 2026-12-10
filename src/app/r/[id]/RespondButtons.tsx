@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, X } from "lucide-react";
+import { Check, CheckCircle, Loader2, X } from "lucide-react";
 
 export default function RespondButtons({
   referralId,
@@ -48,14 +48,18 @@ export default function RespondButtons({
 
   if (done === "connected") {
     return (
-      <p className="text-center text-green-700 font-semibold text-lg">
-        מעולה! שמחים שנוצר קשר 🙌
+      <p
+        role="status"
+        className="rise flex items-center justify-center gap-2 rounded-2xl border border-success/20 bg-success-light px-4 py-4 text-lg font-semibold text-success"
+      >
+        <CheckCircle className="h-5 w-5 flex-shrink-0" />
+        מעולה! שמחים שנוצר קשר
       </p>
     );
   }
   if (done === "not_connected") {
     return (
-      <p className="text-center text-text-muted">
+      <p role="status" className="rise rounded-2xl bg-surface px-4 py-4 text-center text-text-muted">
         תודה על העדכון. נדאג לבדוק מה קרה ונחזור אליכם.
       </p>
     );
@@ -67,29 +71,37 @@ export default function RespondButtons({
         type="button"
         disabled={loading}
         onClick={() => respond("connected")}
-        className="w-full inline-flex items-center justify-center gap-2 bg-primary-strong text-white font-bold px-6 py-3.5 rounded-xl shadow-md hover:bg-primary-dark transition-colors disabled:opacity-60"
+        className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary-strong px-6 font-bold text-white shadow-[0_6px_16px_-6px_rgb(122_86_54/0.55)] hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <Check className="h-5 w-5" />
+        {loading && lastAnswer === "connected" ? (
+          <Loader2 className="h-5 w-5 animate-spin" />
+        ) : (
+          <Check className="h-5 w-5" />
+        )}
         כן, יצרנו קשר
       </button>
       <button
         type="button"
         disabled={loading}
         onClick={() => respond("not_connected")}
-        className="w-full inline-flex items-center justify-center gap-2 bg-white border-2 border-border text-text-main font-bold px-6 py-3.5 rounded-xl hover:border-primary transition-colors disabled:opacity-60"
+        className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-6 font-bold text-text-main hover:border-primary-strong hover:bg-primary-wash disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <X className="h-5 w-5" />
+        {loading && lastAnswer === "not_connected" ? (
+          <Loader2 className="h-5 w-5 animate-spin" />
+        ) : (
+          <X className="h-5 w-5" />
+        )}
         לא, עדיין לא
       </button>
       {error && (
-        <div role="alert" className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 text-center">
+        <div role="alert" className="rounded-xl border border-danger/20 bg-danger-light px-4 py-3 text-center text-sm font-medium text-danger">
           {error}
           {lastAnswer && (
             <button
               type="button"
               disabled={loading}
               onClick={() => respond(lastAnswer)}
-              className="block mx-auto mt-2 font-bold underline underline-offset-2"
+              className="mx-auto mt-1 block min-h-11 px-3 font-bold underline"
             >
               נסו שוב
             </button>

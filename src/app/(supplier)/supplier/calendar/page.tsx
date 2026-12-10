@@ -68,7 +68,7 @@ function GoogleCalendarBanner({ onSynced }: { onSynced?: () => void }) {
         const res = await fetch("/api/supplier/calendar/sync", { method: "POST" });
         const json = await res.json();
         if (res.ok && json.success) {
-          setSyncMsg(`סונכרן ✓ (${json.data?.synced ?? 0} אירועים)`);
+          setSyncMsg(`סונכרן (${json.data?.synced ?? 0} אירועים)`);
           onSynced?.();
         } else if (!silent) {
           setSyncMsg(json.error ?? "הסנכרון נכשל");
@@ -94,11 +94,11 @@ function GoogleCalendarBanner({ onSynced }: { onSynced?: () => void }) {
 
   if (calendarConnected) {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-2xl px-5 py-4 space-y-3">
+      <div className="bg-success-light border border-success/20 rounded-2xl px-5 py-4 space-y-3">
         <div className="flex items-center gap-3 flex-wrap">
-          <CheckCircle className="h-5 w-5 text-green-600 shrink-0" />
-          <span className="font-semibold text-green-700 text-sm">
-            מחובר ל־Google Calendar ✓
+          <CheckCircle className="h-5 w-5 text-success shrink-0" />
+          <span className="font-semibold text-success text-sm">
+            מחובר ל־Google Calendar
           </span>
         </div>
         <Button
@@ -107,18 +107,18 @@ function GoogleCalendarBanner({ onSynced }: { onSynced?: () => void }) {
           isLoading={isSyncing}
           fullWidth
           size="lg"
-          className="shadow-lg ring-2 ring-green-400/60 bg-green-600 hover:bg-green-700 border-green-600"
+          className="bg-success shadow-none hover:bg-[#27593F] hover:shadow-none"
         >
           <RefreshCw className={cn("h-5 w-5", isSyncing && "animate-spin")} />
           {isSyncing ? "מסנכרנים יומן…" : "סנכרנו יומן עכשיו"}
         </Button>
-        <p className="text-xs text-green-700/90 leading-relaxed">
+        <p className="text-xs text-success leading-relaxed">
           יצרנו עבורכם יומן בשם <span className="font-bold">&quot;{BRAND_CALENDAR_NAME}&quot;</span> ב־Google Calendar.
-          כדי לחסום תאריך, צרו אירוע ובחרו את היומן הזה — רק אירועים ביומן זה נמשכים לאתר,
+          כדי לחסום תאריך, צרו אירוע ובחרו את היומן הזה. רק אירועים ביומן זה נמשכים לאתר,
           שאר היומנים הפרטיים שלכם נשארים פרטיים.
         </p>
         {syncMsg && (
-          <span className="block text-xs font-semibold text-green-700">{syncMsg}</span>
+          <span className="block text-xs font-semibold text-success">{syncMsg}</span>
         )}
       </div>
     );
@@ -126,19 +126,19 @@ function GoogleCalendarBanner({ onSynced }: { onSynced?: () => void }) {
 
   return (
     <div className="bg-white rounded-2xl border border-border p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-      <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center flex-shrink-0">
-        <Calendar className="h-6 w-6 text-blue-600" />
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-wash">
+        <Calendar className="h-5 w-5 text-primary-strong" />
       </div>
       <div className="flex-1">
-        <h3 className="font-bold text-text-main">חברו את Google Calendar</h3>
+        <h2 className="text-lg font-bold text-text-main">חברו את Google Calendar</h2>
         <p className="text-text-muted text-sm mt-0.5">
-          סנכרון אוטומטי של הזמינות שלכם — כשיש לכם אירוע, {BRAND_NAME} תסמן אותו אוטומטית
+          סנכרון אוטומטי של הזמינות שלכם. כשיש לכם אירוע, {BRAND_NAME} תסמן אותו אוטומטית
         </p>
         <p className="text-text-muted text-xs mt-1">
           פתחו את האתר ב־Safari או Chrome (לא מתוך WhatsApp).
         </p>
         {connectError && (
-          <p className="text-sm text-red-600 font-medium mt-2">{connectError}</p>
+          <p role="alert" className="text-sm text-danger font-medium mt-2">{connectError}</p>
         )}
       </div>
       <Button onClick={handleGoogleConnect} isLoading={isConnecting}>
@@ -289,24 +289,24 @@ export default function SupplierCalendarPage() {
 
   const STATUS_STYLES: Record<DayStatus, string> = {
     available: "bg-white hover:bg-primary-light text-text-main",
-    blocked: "bg-red-100 text-red-400 cursor-default",
-    confirmed: "bg-primary-strong text-white shadow-md",
-    pending: "bg-amber-400 text-white",
+    blocked: "bg-danger-light text-danger cursor-default",
+    confirmed: "bg-primary-strong text-white shadow-[var(--shadow-card)]",
+    pending: "bg-warning text-white",
   };
 
   const STATUS_LEGEND = [
     { color: "bg-white border border-border", label: "פנוי" },
-    { color: "bg-red-100", label: "חסום" },
+    { color: "bg-danger-light border border-danger/30", label: "חסום" },
     { color: "bg-primary-strong", label: "פגישה מאושרת" },
-    { color: "bg-amber-400", label: "פגישה ממתינה" },
+    { color: "bg-warning", label: "פגישה ממתינה" },
   ];
 
   return (
     <SupplierDashboardLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div>
-          <h1 className="text-2xl font-black text-text-main">לוח זמנים</h1>
+        <div className="rise">
+          <h1 className="text-2xl sm:text-3xl font-bold text-text-main">לוח זמנים</h1>
           <p className="text-text-muted text-sm mt-1">
             נהלו את הזמינות שלכם
           </p>
@@ -316,7 +316,7 @@ export default function SupplierCalendarPage() {
         <Suspense
           fallback={
             <div className="bg-white rounded-2xl border border-border p-5 flex items-center gap-4" aria-busy="true">
-              <div className="h-10 w-10 rounded-xl skeleton-shimmer flex-shrink-0" />
+              <div className="h-10 w-10 rounded-xl skeleton-shimmer shrink-0" />
               <div className="flex-1 space-y-2">
                 <div className="h-4 w-40 rounded-full skeleton-shimmer" />
                 <div className="h-3 w-64 max-w-full rounded-full skeleton-shimmer" />
@@ -340,19 +340,21 @@ export default function SupplierCalendarPage() {
         {/* Calendar */}
         <div className="bg-white rounded-2xl border border-border overflow-hidden">
           {/* Month nav */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-border">
             <button
               onClick={prevMonth}
-              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+              aria-label="החודש הקודם"
+              className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary-wash"
             >
               <ChevronRight className="h-5 w-5 text-text-muted" />
             </button>
-            <h2 className="font-bold text-text-main text-lg">
+            <h2 className="tnum font-bold text-text-main text-xl" aria-live="polite">
               {HEBREW_MONTHS[month]} {year}
             </h2>
             <button
               onClick={nextMonth}
-              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+              aria-label="החודש הבא"
+              className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary-wash"
             >
               <ChevronLeft className="h-5 w-5 text-text-muted" />
             </button>
@@ -389,13 +391,13 @@ export default function SupplierCalendarPage() {
                   type="button"
                   onClick={() => isClickable && handleDayClick(day)}
                   className={cn(
-                    "relative aspect-square flex items-center justify-center text-sm font-semibold rounded-xl transition duration-150",
+                    "tnum relative flex aspect-square items-center justify-center rounded-xl text-sm font-semibold transition-colors duration-150 sm:aspect-auto sm:h-14",
                     status ? STATUS_STYLES[status] : STATUS_STYLES.available,
                     // Today: emphasized number + a dot marker (no ring), so it's
                     // distinct from the selected day's ring.
-                    isToday && !status && "text-primary-strong font-black",
+                    isToday && !status && "text-primary-strong font-bold",
                     // Selected: a clear ring + offset (the only ringed day).
-                    isSelected && "ring-2 ring-primary ring-offset-2",
+                    isSelected && "ring-2 ring-primary-strong ring-offset-2",
                     !isClickable && "cursor-default"
                   )}
                 >
@@ -435,7 +437,7 @@ export default function SupplierCalendarPage() {
               )}
               <button
                 onClick={() => setSelectedDay(null)}
-                className="ms-auto text-sm text-text-muted hover:text-text-main"
+                className="ms-auto flex h-11 items-center px-2 text-sm font-semibold text-text-muted hover:text-text-main"
               >
                 ביטול
               </button>
@@ -446,7 +448,7 @@ export default function SupplierCalendarPage() {
           <div className="border-t border-border px-6 py-4 flex flex-wrap gap-4">
             {STATUS_LEGEND.map(({ color, label }) => (
               <div key={label} className="flex items-center gap-2 text-xs text-text-muted">
-                <div className={`w-4 h-4 rounded ${color}`} />
+                <div className={`h-3.5 w-3.5 rounded-full ${color}`} />
                 {label}
               </div>
             ))}

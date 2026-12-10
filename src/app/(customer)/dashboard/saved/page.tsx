@@ -24,13 +24,13 @@ export default function SavedPage() {
     <DashboardLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="rise flex items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-black text-text-main">
-              הספקים השמורים שלי ❤
+            <h1 className="text-2xl font-bold text-text-main sm:text-3xl">
+              הספקים השמורים שלי
             </h1>
             {!isLoading && saved.length > 0 && (
-              <p className="text-text-muted text-sm mt-1">
+              <p className="tnum mt-1 text-text-muted">
                 {saved.length} ספקים שמורים
               </p>
             )}
@@ -46,7 +46,7 @@ export default function SavedPage() {
 
         {/* Grid */}
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
             {[1, 2, 3, 4].map((i) => (
               <SupplierCardSkeleton key={i} />
             ))}
@@ -60,7 +60,7 @@ export default function SavedPage() {
             onCta={() => router.push("/search")}
           />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {saved.map((supplier: any) => (
               <SupplierCard

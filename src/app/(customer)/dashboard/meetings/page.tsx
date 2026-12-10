@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, Video, Phone, Users, Clock, CheckCircle, XCircle, AlertCircle, ClipboardList, MapPin, Mail, Lock } from "lucide-react";
+import { Calendar, Video, Phone, Users, Clock, CheckCircle, XCircle, AlertCircle, ClipboardList, MapPin, Mail, Lock, ChevronLeft } from "lucide-react";
 import DashboardLayout from "@/components/common/DashboardLayout";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
@@ -101,11 +101,11 @@ export default function MeetingsPage() {
     <DashboardLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div>
-          <h1 className="text-2xl font-black text-text-main">
+        <div className="rise">
+          <h1 className="text-2xl font-bold text-text-main sm:text-3xl">
             הפגישות שלי
           </h1>
-          <p className="text-text-muted text-sm mt-1">
+          <p className="mt-1 text-text-muted">
             נהלו את כל הפגישות עם הספקים
           </p>
         </div>
@@ -117,19 +117,19 @@ export default function MeetingsPage() {
         {hasActivePlan && (
           <Link
             href="/plan"
-            className="flex items-center justify-between gap-3 bg-primary-light border border-primary/20 rounded-2xl px-4 py-3.5 transition-colors hover:bg-primary-light/70"
+            className="pressable group flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-border bg-white px-4 py-3 hover:border-border-strong"
           >
-            <span className="flex items-center gap-2.5 text-primary-dark font-semibold">
-              <ClipboardList className="h-5 w-5 flex-shrink-0" />
+            <span className="flex items-center gap-2.5 font-semibold text-text-main">
+              <ClipboardList className="h-5 w-5 flex-shrink-0 text-primary-strong" />
               חזרה לתוכנית האירוע
             </span>
-            <span className="text-primary-dark text-sm">‹</span>
+            <ChevronLeft className="h-4 w-4 text-text-muted transition-[translate] duration-200 group-hover:-translate-x-1" />
           </Link>
         )}
 
         {/* Cancel error */}
         {cancelError && (
-          <div className="flex items-center gap-3 bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-red-700 text-sm font-semibold">
+          <div role="alert" className="flex items-center gap-3 rounded-xl border border-danger/20 bg-danger-light px-4 py-3 text-sm font-semibold text-danger">
             <AlertCircle className="h-5 w-5 flex-shrink-0" />
             {cancelError}
           </div>
@@ -137,16 +137,18 @@ export default function MeetingsPage() {
 
         {/* Tabs — sticky. Solid opaque background so scrolled list content
             never bleeds through, with a subtle bottom border + shadow. */}
-        <div className="sticky top-0 sm:top-16 z-30 -mx-4 border-b border-border bg-surface px-4 pb-3 pt-2 shadow-sm sm:-mx-6 sm:px-6">
-        <div className="flex gap-1 bg-gray-100 rounded-2xl p-1">
+        <div className="sticky top-0 z-30 -mx-4 border-b border-border bg-surface px-4 pb-3 pt-2 sm:top-16 sm:-mx-6 sm:px-6">
+        <div role="tablist" aria-label="סינון פגישות" className="flex gap-1 rounded-full bg-[#F1EBE2] p-1">
           {tabs.map(({ id, label, count }) => (
             <button
               key={id}
+              role="tab"
+              aria-selected={activeTab === id}
               onClick={() => setActiveTab(id)}
               className={cn(
-                "flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold transition duration-200",
+                "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold",
                 activeTab === id
-                  ? "bg-white text-text-main shadow-sm"
+                  ? "bg-white text-text-main shadow-[var(--shadow-card)]"
                   : "text-text-muted hover:text-text-main"
               )}
             >
@@ -154,10 +156,10 @@ export default function MeetingsPage() {
               {count !== undefined && count > 0 && (
                 <span
                   className={cn(
-                    "text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold",
+                    "tnum flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold",
                     activeTab === id
                       ? "bg-primary-strong text-white"
-                      : "bg-gray-200 text-text-muted"
+                      : "bg-border-strong/60 text-text-muted"
                   )}
                 >
                   {count}
@@ -172,9 +174,9 @@ export default function MeetingsPage() {
         {isLoading ? (
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="bg-white rounded-2xl border border-border p-5">
+              <div key={i} className="rounded-2xl border border-border bg-white p-5">
                 <div className="flex items-center gap-4">
-                  <Skeleton className="w-14 h-14 rounded-full flex-shrink-0" />
+                  <Skeleton className="h-16 w-16 flex-shrink-0 rounded-2xl" />
                   <div className="flex-1 space-y-2">
                     <Skeleton className="h-4 w-32" />
                     <Skeleton className="h-3 w-48" />
@@ -220,14 +222,14 @@ export default function MeetingsPage() {
               return (
                 <div
                   key={meeting.id}
-                  className="bg-white rounded-2xl border border-border p-5 transition hover:shadow-md"
+                  className="rounded-2xl border border-border bg-white p-4 shadow-[var(--shadow-card)] sm:p-5"
                 >
                   <div className="flex items-start gap-4">
                     <Link
                       href={`/suppliers/${meeting.supplier.slug}`}
-                      className="flex-shrink-0"
+                      className="pressable flex-shrink-0 rounded-2xl"
                     >
-                      <div className="relative w-14 h-14 rounded-full overflow-hidden bg-primary-light">
+                      <div className="relative h-16 w-16 overflow-hidden rounded-2xl bg-primary-light">
                         {supplierPhoto ? (
                           <Image
                             src={supplierPhoto}
@@ -237,7 +239,7 @@ export default function MeetingsPage() {
 
                           />
                         ) : (
-                          <span className="w-full h-full flex items-center justify-center text-primary-strong font-black text-xl">
+                          <span className="font-display flex h-full w-full items-center justify-center text-2xl font-bold text-primary-strong">
                             {meeting.supplier.name?.charAt(0) ?? "?"}
                           </span>
                         )}
@@ -248,7 +250,7 @@ export default function MeetingsPage() {
                       <div className="flex items-start justify-between gap-2 flex-wrap">
                         <Link
                           href={`/suppliers/${meeting.supplier.slug}`}
-                          className="font-bold text-text-main hover:text-primary-strong transition-colors"
+                          className="font-display text-lg font-bold leading-tight text-text-main hover:text-primary-strong"
                         >
                           {meeting.supplier.name}
                         </Link>
@@ -258,7 +260,7 @@ export default function MeetingsPage() {
                         </Badge>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-text-muted">
+                      <div className="tnum mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-text-muted">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3.5 w-3.5" />
                           {formatHebrewDate(meeting.requestedDate)}
@@ -274,34 +276,34 @@ export default function MeetingsPage() {
                       </div>
 
                       {meeting.customerNotes && (
-                        <p className="mt-2 text-sm text-text-muted bg-surface rounded-lg px-3 py-2 border border-border/50">
+                        <p className="mt-3 rounded-xl bg-surface px-3 py-2 text-sm leading-relaxed text-text-muted">
                           {meeting.customerNotes}
                         </p>
                       )}
 
                       {meeting.status === "PENDING" && (
-                        <p className="mt-3 flex items-center gap-1.5 text-xs text-text-muted bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                        <p className="mt-3 flex items-center gap-1.5 rounded-xl border border-warning/20 bg-warning-light px-3 py-2 text-xs text-warning">
                           <Lock className="h-3.5 w-3.5 flex-shrink-0" />
                           פרטי הקשר ייחשפו לאחר שהספק יאשר את הפגישה
                         </p>
                       )}
 
                       {(meeting.status === "CONFIRMED" || meeting.status === "COMPLETED") && meeting.supplier?.phone && (
-                        <div className="mt-3 rounded-xl border border-green-200 bg-green-50 px-3 py-2.5 space-y-1.5">
-                          <p className="text-xs font-bold text-green-800">פרטי הפגישה</p>
-                          <a href={`tel:${meeting.supplier.phone}`} className="flex items-center gap-1.5 text-sm text-text-main">
-                            <Phone className="h-3.5 w-3.5 text-green-700" />
+                        <div className="mt-3 space-y-1 rounded-xl border border-success/20 bg-success-light px-3 py-2.5">
+                          <p className="text-xs font-bold text-success">פרטי הפגישה</p>
+                          <a href={`tel:${meeting.supplier.phone}`} className="tnum flex min-h-9 items-center gap-2 text-sm font-medium text-text-main hover:text-success">
+                            <Phone className="h-3.5 w-3.5 text-success" />
                             <span className="ltr">{meeting.supplier.phone}</span>
                           </a>
                           {meeting.supplier.email && (
-                            <a href={`mailto:${meeting.supplier.email}`} className="flex items-center gap-1.5 text-sm text-text-main">
-                              <Mail className="h-3.5 w-3.5 text-green-700" />
+                            <a href={`mailto:${meeting.supplier.email}`} className="flex min-h-9 items-center gap-2 text-sm font-medium text-text-main hover:text-success">
+                              <Mail className="h-3.5 w-3.5 text-success" />
                               <span className="ltr">{meeting.supplier.email}</span>
                             </a>
                           )}
                           {meeting.meetingType === "IN_PERSON" && (
-                            <p className="flex items-center gap-1.5 text-sm text-text-main">
-                              <MapPin className="h-3.5 w-3.5 text-green-700" />
+                            <p className="flex min-h-9 items-center gap-2 text-sm text-text-main">
+                              <MapPin className="h-3.5 w-3.5 text-success" />
                               {meeting.supplier.meetingAddress ?? "הספק יעדכן את מקום המפגש"}
                             </p>
                           )}
@@ -309,7 +311,7 @@ export default function MeetingsPage() {
                             <p className="text-xs text-text-muted">הספק יתקשר אליכם בשעה שנקבעה</p>
                           )}
                           {meeting.meetingType === "VIDEO" && meeting.status === "CONFIRMED" && (
-                            <Link href={`/meet/${meeting.id}`} className="block pt-1">
+                            <Link href={`/meet/${meeting.id}`} className="block pt-2">
                               <Button size="sm" fullWidth>
                                 <Video className="h-4 w-4" />
                                 הצטרפו לשיחת וידאו
@@ -319,14 +321,14 @@ export default function MeetingsPage() {
                         </div>
                       )}
 
-                      <div className="flex gap-2 mt-3">
+                      <div className="-ms-3 mt-3 flex flex-wrap gap-1">
                         {(meeting.status === "PENDING" || meeting.status === "CONFIRMED") && (
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => handleCancel(meeting.id)}
                             isLoading={cancellingId === meeting.id}
-                            className="text-red-500 hover:text-red-600 hover:bg-red-50"
+                            className="text-danger hover:bg-danger-light hover:text-danger"
                           >
                             בטלו פגישה
                           </Button>
@@ -360,15 +362,18 @@ export default function MeetingsPage() {
               </Link>
             </p>
           ) : (
-            <div className="bg-gradient-to-br from-rose-50 to-amber-50 rounded-2xl p-6 text-center border border-border">
-              <p className="text-text-main font-semibold mb-2">
-                מוכנים להתחיל לחפש? 📸
+            <div className="rounded-2xl bg-ink p-6 text-center text-white sm:p-8">
+              <p className="font-display text-2xl font-bold">
+                מוכנים להתחיל לחפש?
               </p>
-              <p className="text-text-muted text-sm mb-4">
+              <p className="mt-1.5 text-sm text-white/75">
                 גלו ספקים פנויים בתאריך ובאזור שלכם
               </p>
-              <Link href="/search">
-                <Button>גלו ספקים</Button>
+              <Link
+                href="/search"
+                className="pressable mt-5 inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 font-bold text-ink hover:bg-primary-light"
+              >
+                גלו ספקים
               </Link>
             </div>
           )

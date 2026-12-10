@@ -5,7 +5,9 @@ import type { PlanItemDTO } from "@/types/event";
 import { getPyramidStep } from "@/lib/event-planning";
 import { CATEGORY_LABELS } from "@/lib/categories";
 import Badge from "@/components/ui/Badge";
+import { CheckCircle2, ChevronLeft } from "lucide-react";
 import StatusBadge from "./StatusBadge";
+import CategoryIcon from "./CategoryIcon";
 
 interface GapListProps {
   items: PlanItemDTO[];
@@ -30,8 +32,9 @@ export default function GapList({ items }: GapListProps) {
 
   if (gaps.length === 0) {
     return (
-      <div className="rounded-xl bg-success-light p-4 text-center text-success">
-        אין פערים פתוחים — כל הכבוד! 🎉
+      <div className="flex items-center justify-center gap-2 rounded-2xl border border-success/20 bg-success-light p-4 text-center font-semibold text-success">
+        <CheckCircle2 className="h-5 w-5 flex-shrink-0" />
+        אין פערים פתוחים, כל הכבוד!
       </div>
     );
   }
@@ -39,36 +42,35 @@ export default function GapList({ items }: GapListProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <h2 className="font-bold text-text-main">פערים שנשארו</h2>
+        <h2 className="text-xl font-bold text-text-main">פערים שנשארו</h2>
         <Badge variant="warning" size="sm">
           {gaps.length}
         </Badge>
       </div>
 
-      <div className="space-y-2">
+      <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">
         {gaps.map((item) => {
-          const step = getPyramidStep(item.category);
           const label = CATEGORY_LABELS[item.category] ?? item.category;
           return (
-            <div
-              key={item.id}
-              className="flex items-center gap-3 rounded-xl border border-border bg-white p-3"
-            >
-              <span className="text-lg">{step?.emoji}</span>
-              <span className="flex-1 truncate font-semibold text-text-main">
-                {label}
-              </span>
-              <StatusBadge status={item.status} />
+            <li key={item.id}>
               <Link
                 href={`/plan/${item.category}`}
-                className="text-sm font-semibold text-primary-strong"
+                className="pressable group flex min-h-14 items-center gap-3 px-4 py-3 hover:bg-primary-wash"
               >
-                להשלים
+                <CategoryIcon category={item.category} className="flex-shrink-0 text-primary-strong" />
+                <span className="flex-1 truncate font-semibold text-text-main">
+                  {label}
+                </span>
+                <StatusBadge status={item.status} />
+                <span className="inline-flex items-center gap-0.5 text-sm font-bold text-primary-strong">
+                  להשלים
+                  <ChevronLeft className="h-4 w-4 transition-[translate] duration-200 group-hover:-translate-x-1" />
+                </span>
               </Link>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }

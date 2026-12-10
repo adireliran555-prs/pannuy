@@ -7,9 +7,9 @@ import type { PyramidStep } from "@/lib/event-planning";
 import { formatIls } from "@/lib/event-planning";
 import { CATEGORY_LABELS } from "@/lib/categories";
 import { cn } from "@/lib/utils";
-import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import StatusBadge from "./StatusBadge";
+import CategoryIcon from "./CategoryIcon";
 
 interface PyramidTierProps {
   item: PlanItemDTO;
@@ -30,15 +30,25 @@ export default function PyramidTier({ item, step }: PyramidTierProps) {
       : step.tagline;
 
   const row = (
-    <Card
-      padding="sm"
-      hover={clickable}
-      className={cn(!clickable && "opacity-60")}
+    <div
+      className={cn(
+        "rounded-2xl border border-border bg-white p-4",
+        clickable
+          ? "group shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)]"
+          : "opacity-60"
+      )}
     >
       <div className="flex items-center gap-3">
-        {/* Emoji tile */}
-        <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-primary-light text-xl">
-          {step.emoji}
+        {/* Category icon: filled once a supplier is chosen */}
+        <div
+          className={cn(
+            "flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl",
+            item.status === "SELECTED"
+              ? "bg-primary-strong text-white"
+              : "bg-primary-wash text-primary-strong"
+          )}
+        >
+          <CategoryIcon category={item.category} />
         </div>
 
         {/* Name + sub */}
@@ -58,12 +68,12 @@ export default function PyramidTier({ item, step }: PyramidTierProps) {
         <div className="flex flex-shrink-0 flex-col items-end gap-1">
           <StatusBadge status={item.status} />
           {item.status === "SELECTED" && item.committedPrice != null ? (
-            <span dir="ltr" className="text-sm font-semibold text-text-main">
+            <span dir="ltr" className="tnum text-sm font-bold text-text-main">
               {formatIls(item.committedPrice)}
             </span>
           ) : (
             item.allocatedBudget != null && (
-              <span className="text-xs text-text-muted">
+              <span className="tnum hidden text-xs text-text-muted min-[400px]:inline">
                 תקציב מומלץ{" "}
                 <span dir="ltr">≈ {formatIls(item.allocatedBudget)}</span>
               </span>
@@ -72,15 +82,15 @@ export default function PyramidTier({ item, step }: PyramidTierProps) {
         </div>
 
         {clickable && (
-          <ChevronLeft className="h-5 w-5 flex-shrink-0 text-text-muted" />
+          <ChevronLeft className="h-5 w-5 flex-shrink-0 text-text-muted transition-[translate] duration-200 group-hover:-translate-x-1" />
         )}
       </div>
-    </Card>
+    </div>
   );
 
   if (clickable) {
     return (
-      <Link href={`/plan/${item.category}`} className="block">
+      <Link href={`/plan/${item.category}`} className="pressable block rounded-2xl">
         {row}
       </Link>
     );

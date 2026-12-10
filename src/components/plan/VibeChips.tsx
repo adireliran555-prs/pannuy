@@ -27,13 +27,12 @@ export default function VibeChips({ value, onChange }: VibeChipsProps) {
             aria-pressed={selected}
             onClick={() => toggle(tag.id)}
             className={cn(
-              "min-h-11 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors duration-200",
+              "min-h-11 rounded-full border px-4 py-2 text-sm font-semibold",
               selected
-                ? "border-primary bg-primary-strong text-white"
-                : "border-border bg-white text-text-main hover:border-primary/40"
+                ? "border-primary-strong bg-primary-strong text-white"
+                : "border-border-strong/70 bg-white text-text-main hover:border-primary-strong hover:bg-primary-wash"
             )}
           >
-            <span className="me-1">{tag.emoji}</span>
             {tag.label}
           </button>
         );

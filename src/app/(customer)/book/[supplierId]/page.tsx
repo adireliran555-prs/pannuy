@@ -4,7 +4,7 @@ import { use, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import useSWR from "swr";
 import Image from "next/image";
-import { Video, Phone, Users, ChevronRight, CheckCircle } from "lucide-react";
+import { Video, Phone, Users, ChevronRight, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import StepProgress from "@/components/ui/StepProgress";
 import Spinner from "@/components/ui/Spinner";
@@ -76,24 +76,18 @@ const MEETING_TYPES = [
     label: "שיחת וידאו",
     icon: Video,
     sub: "Zoom / Google Meet",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
   },
   {
     id: "phone",
     label: "שיחת טלפון",
     icon: Phone,
     sub: "שיחה ישירה",
-    color: "text-green-600",
-    bg: "bg-green-50",
   },
   {
     id: "in-person",
     label: "פגישה פנים אל פנים",
     icon: Users,
     sub: "מקום לתיאום",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
   },
 ];
 
@@ -198,9 +192,10 @@ export default function BookPage({ params }: PageProps) {
 
   if (!supplier) {
     return (
-      <div className="min-h-screen bg-surface flex items-center justify-center px-4">
-        <div className="text-center space-y-3">
-          <p className="text-lg font-bold text-text-main">הספק לא נמצא</p>
+      <div className="flex min-h-screen items-center justify-center bg-surface px-5">
+        <div className="rise max-w-sm space-y-4 text-center">
+          <h1 className="text-3xl font-bold text-text-main">הספק לא נמצא</h1>
+          <p className="text-text-muted">ייתכן שהקישור שגוי או שהספק כבר לא פעיל.</p>
           <Button onClick={() => router.push("/search")}>חזרה לחיפוש</Button>
         </div>
       </div>
@@ -209,18 +204,15 @@ export default function BookPage({ params }: PageProps) {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-50 flex items-center justify-center px-4">
-        <div className="text-center space-y-4 max-w-sm">
-          <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
-            <CheckCircle className="h-10 w-10 text-green-500" />
+      <div className="flex min-h-screen items-center justify-center bg-surface px-5">
+        <div role="status" className="rise max-w-sm space-y-4 text-center">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-success-light">
+            <CheckCircle className="h-10 w-10 text-success" strokeWidth={1.75} />
           </div>
-          <h1 className="text-2xl font-black text-text-main">
-            הבקשה נשלחה! 🎉
-          </h1>
-          <p className="text-text-muted">
-            הספק יאשר את הפגישה בהקדם.
-          </p>
-          <p className="text-sm text-text-muted animate-pulse">
+          <h1 className="text-3xl font-bold text-text-main">הבקשה נשלחה!</h1>
+          <p className="text-text-muted">הספק יאשר את הפגישה בהקדם.</p>
+          <p className="inline-flex items-center gap-2 text-sm text-text-muted">
+            <Loader2 className="h-4 w-4 animate-spin" />
             מעבירים לפגישות שלכם…
           </p>
         </div>
@@ -228,60 +220,57 @@ export default function BookPage({ params }: PageProps) {
     );
   }
 
-  return (
-    <div className="min-h-screen bg-surface py-6 px-4">
-      <div className="max-w-2xl mx-auto">
-        {/* Supplier summary */}
-        <div className="bg-white rounded-2xl border border-border p-4 mb-6 flex items-center gap-4">
-          <div className="relative w-14 h-14 rounded-full overflow-hidden bg-primary-light flex-shrink-0">
-            <Image
-              src={supplier.profilePhoto}
-              alt={supplier.name}
-              fill
-              className="object-cover"
+  const errorBox = (
+    <div
+      role="alert"
+      className="flex items-start gap-2 rounded-xl border border-danger/20 bg-danger-light p-4 text-sm font-medium text-danger"
+    >
+      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+      <span>{error}</span>
+    </div>
+  );
 
-            />
+  return (
+    <div className="min-h-screen bg-surface px-5 pb-28 pt-6 sm:px-6 sm:pb-16 sm:pt-10">
+      <div className="mx-auto max-w-xl">
+        {/* Who you are meeting */}
+        <div className="rise flex items-center gap-4">
+          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-primary-light shadow-[var(--shadow-card)]">
+            <Image src={supplier.profilePhoto} alt="" fill className="object-cover" />
           </div>
-          <div>
-            <p className="font-bold text-text-main">{supplier.name}</p>
-            <p className="text-sm text-text-muted">
-              {supplier.city ? `${supplier.city} · ` : ""}
+          <div className="min-w-0">
+            <p className="text-sm text-text-muted">פגישת היכרות עם</p>
+            <h1 className="truncate text-2xl font-bold leading-tight text-text-main sm:text-3xl">
+              {supplier.name}
+            </h1>
+            <p className="mt-0.5 text-sm text-text-muted">
               {CATEGORY_LABELS[supplier.category] ?? supplier.category}
+              {supplier.city ? ` · ${supplier.city}` : ""}
+              {supplier.priceFrom != null && (
+                <span className="tnum"> · החל מ־{formatPrice(supplier.priceFrom)}</span>
+              )}
             </p>
-            {supplier.priceFrom != null && (
-              <p className="text-sm font-semibold text-primary-strong">
-                החל מ־{formatPrice(supplier.priceFrom)}
-              </p>
-            )}
           </div>
         </div>
 
         {/* Step progress */}
-        <div className="bg-white rounded-2xl border border-border p-6 mb-6">
+        <div className="rise mt-8" style={{ "--i": 1 } as React.CSSProperties}>
           <StepProgress steps={STEPS} currentStep={step} />
         </div>
 
-        {error && step !== 3 && (
-          <div
-            role="alert"
-            className="bg-red-50 border border-red-200 rounded-xl p-4 text-sm text-red-700 mb-6"
-          >
-            {error}
-          </div>
-        )}
+        {error && step !== 3 && <div className="mt-6">{errorBox}</div>}
 
         {/* Step content */}
-        <div className="bg-white rounded-2xl border border-border p-6">
+        <div
+          className="rise mt-6 rounded-3xl border border-border bg-white p-5 shadow-[var(--shadow-card)] sm:p-8"
+          style={{ "--i": 2 } as React.CSSProperties}
+        >
           {/* ── Step 1: Date + Time ── */}
           {step === 1 && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-xl font-black text-text-main mb-1">
-                  בחרו מועד לפגישה
-                </h2>
-                <p className="text-text-muted text-sm">
-                  בחרו תאריך ושעה מתאימים
-                </p>
+                <h2 className="text-2xl font-bold text-text-main">בחרו מועד לפגישה</h2>
+                <p className="mt-1 text-text-muted">בחרו תאריך ושעה מתאימים</p>
               </div>
               <AvailabilityCalendar
                 supplierId={supplier.id}
@@ -302,62 +291,82 @@ export default function BookPage({ params }: PageProps) {
           {step === 2 && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-xl font-black text-text-main mb-1">
-                  איך תרצו להיפגש?
-                </h2>
-                <p className="text-text-muted text-sm">
+                <h2 className="text-2xl font-bold text-text-main">איך תרצו להיפגש?</h2>
+                <p className="tnum mt-1 text-text-muted">
                   {selectedDate && formatHebrewDate(selectedDate)} בשעה{" "}
                   <span dir="ltr">{selectedTime}</span>
                 </p>
               </div>
 
-              <div className="space-y-3">
-                {MEETING_TYPES.map(({ id, label, icon: Icon, sub, color, bg }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setMeetingType(id)}
-                    className={cn(
-                      "w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition duration-200 text-start",
-                      meetingType === id
-                        ? "border-primary bg-primary-light/30"
-                        : "border-border hover:border-primary/40 hover:bg-surface"
-                    )}
-                  >
-                    <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0", bg)}>
-                      <Icon className={cn("h-5 w-5", color)} />
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-semibold text-text-main">{label}</p>
-                      <p className="text-sm text-text-muted">{sub}</p>
-                    </div>
-                    {meetingType === id && (
-                      <CheckCircle className="h-5 w-5 text-primary-strong flex-shrink-0" />
-                    )}
-                  </button>
-                ))}
+              <div role="radiogroup" aria-label="סוג פגישה" className="space-y-2.5">
+                {MEETING_TYPES.map(({ id, label, icon: Icon, sub }) => {
+                  const active = meetingType === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setMeetingType(id)}
+                      className={cn(
+                        "flex w-full items-center gap-4 rounded-2xl border p-4 text-start",
+                        active
+                          ? "border-primary-strong bg-primary-wash"
+                          : "border-border-strong/70 bg-white hover:border-primary-strong/60 hover:bg-primary-wash/60"
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors duration-200",
+                          active ? "bg-primary-strong text-white" : "bg-primary-wash text-primary-strong"
+                        )}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold text-text-main">{label}</span>
+                        <span className="block text-sm text-text-muted">{sub}</span>
+                      </span>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors duration-200",
+                          active ? "border-primary-strong bg-primary-strong" : "border-border-strong bg-white"
+                        )}
+                      >
+                        {active && <span className="h-2 w-2 rounded-full bg-white" />}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Notes */}
               <div>
-                <label className="text-sm font-semibold text-text-main block mb-2">
-                  הערות (לא חובה)
+                <label htmlFor="booking-notes" className="mb-2 block text-sm font-semibold text-text-main">
+                  הערות <span className="font-normal text-text-muted">(לא חובה)</span>
                 </label>
                 <textarea
+                  id="booking-notes"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="ספרו לנו על האירוע שלכם, ואיזה קונספט אתם מחפשים…"
                   rows={4}
-                  className="w-full rounded-xl border-2 border-border px-4 py-3 text-base text-text-main placeholder:text-text-muted focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none"
+                  className="w-full resize-none rounded-xl border border-border-strong/70 bg-white px-4 py-3 text-base text-text-main transition-[border-color,box-shadow] duration-200 placeholder:text-text-muted hover:border-border-strong focus:border-primary-strong focus:outline-none focus:ring-4 focus:ring-primary/15"
                 />
               </div>
 
               <div className="flex gap-3">
-                <Button variant="secondary" onClick={() => setStep(1)} className="flex-shrink-0">
-                  <ChevronRight className="h-4 w-4" />
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  onClick={() => setStep(1)}
+                  className="shrink-0"
+                  leftIcon={<ChevronRight className="h-4 w-4" />}
+                >
                   חזרה
                 </Button>
-                <Button fullWidth disabled={!meetingType} onClick={() => setStep(3)}>
+                <Button fullWidth size="lg" disabled={!meetingType} onClick={() => setStep(3)}>
                   המשיכו
                 </Button>
               </div>
@@ -368,91 +377,64 @@ export default function BookPage({ params }: PageProps) {
           {step === 3 && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-xl font-black text-text-main mb-1">
-                  אישור פגישה
-                </h2>
-                <p className="text-text-muted text-sm">
-                  בדקו את הפרטים ואשרו
-                </p>
+                <h2 className="text-2xl font-bold text-text-main">אישור פגישה</h2>
+                <p className="mt-1 text-text-muted">בדקו את הפרטים ואשרו</p>
               </div>
 
-              {/* Summary card */}
-              <div className="bg-surface rounded-2xl border border-border p-5 space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="relative w-12 h-12 rounded-full overflow-hidden bg-primary-light">
-                    <Image
-                      src={supplier.profilePhoto}
-                      alt={supplier.name}
-                      fill
-                      className="object-cover"
-
-                    />
-                  </div>
-                  <div>
-                    <p className="font-bold text-text-main">{supplier.name}</p>
-                    <p className="text-sm text-text-muted">
+              {/* Summary */}
+              <dl className="divide-y divide-border border-y border-border text-sm">
+                <div className="flex items-center justify-between gap-4 py-3.5">
+                  <dt className="text-text-muted">ספק</dt>
+                  <dd className="text-end font-semibold text-text-main">
+                    {supplier.name}
+                    <span className="block text-xs font-normal text-text-muted">
                       {CATEGORY_LABELS[supplier.category] ?? supplier.category}
-                    </p>
-                  </div>
+                    </span>
+                  </dd>
                 </div>
-
-                <div className="space-y-3 pt-3 border-t border-border">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-text-muted">תאריך</span>
-                    <span className="font-semibold text-text-main">
-                      {selectedDate && formatHebrewDate(selectedDate)}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-text-muted">שעה</span>
-                    <span className="font-semibold text-text-main ltr">
-                      {selectedTime}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-text-muted">סוג פגישה</span>
-                    <span className="font-semibold text-text-main">
-                      {meetingType && MEETING_TYPE_LABELS[meetingType]}
-                    </span>
-                  </div>
-                  {notes && (
-                    <div className="text-sm">
-                      <span className="text-text-muted block mb-1">הערות</span>
-                      <p className="text-text-main bg-white rounded-xl px-3 py-2 border border-border">
-                        {notes}
-                      </p>
-                    </div>
-                  )}
+                <div className="flex items-center justify-between gap-4 py-3.5">
+                  <dt className="text-text-muted">תאריך</dt>
+                  <dd className="tnum font-semibold text-text-main">
+                    {selectedDate && formatHebrewDate(selectedDate)}
+                  </dd>
                 </div>
-              </div>
+                <div className="flex items-center justify-between gap-4 py-3.5">
+                  <dt className="text-text-muted">שעה</dt>
+                  <dd className="ltr tnum font-semibold text-text-main">{selectedTime}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-3.5">
+                  <dt className="text-text-muted">סוג פגישה</dt>
+                  <dd className="font-semibold text-text-main">
+                    {meetingType && MEETING_TYPE_LABELS[meetingType]}
+                  </dd>
+                </div>
+                {notes && (
+                  <div className="py-3.5">
+                    <dt className="mb-1 text-text-muted">הערות</dt>
+                    <dd className="whitespace-pre-line leading-relaxed text-text-main">{notes}</dd>
+                  </div>
+                )}
+              </dl>
 
-              <div className="bg-green-50 border border-green-200 rounded-xl p-4 text-sm text-green-700">
-                <CheckCircle className="h-4 w-4 inline me-2" />
+              <p className="flex items-start gap-2 rounded-xl bg-success-light p-4 text-sm font-medium text-success">
+                <CheckCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 הפגישה חינמית ואינה מחייבת בחירה בספק
-              </div>
+              </p>
 
-              {error && (
-                <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-sm text-red-700">
-                  {error}
-                </div>
-              )}
+              {error && errorBox}
 
               <div className="flex gap-3">
                 <Button
                   variant="secondary"
+                  size="lg"
                   onClick={() => setStep(2)}
-                  className="flex-shrink-0"
+                  className="shrink-0"
+                  leftIcon={<ChevronRight className="h-4 w-4" />}
                 >
-                  <ChevronRight className="h-4 w-4" />
                   חזרה
                 </Button>
-                <Button
-                  fullWidth
-                  size="lg"
-                  isLoading={isLoading}
-                  onClick={handleConfirm}
-                >
-                  אשרו פגישה ✓
+                <Button fullWidth size="lg" isLoading={isLoading} onClick={handleConfirm}>
+                  אשרו פגישה
                 </Button>
               </div>
             </div>

@@ -99,18 +99,18 @@ export default function SupplierDealsPage() {
   return (
     <SupplierDashboardLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-black text-text-main">דיווח עסקאות</h1>
+        <div className="rise">
+          <h1 className="text-2xl sm:text-3xl font-bold text-text-main">דיווח עסקאות</h1>
           <p className="text-text-muted text-sm mt-1">
             דיווח על עסקאות שנסגרו עם לקוחות שהגיעו דרך האתר, גם ללא פגישה באתר
           </p>
         </div>
 
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <Info className="h-5 w-5 flex-shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 rounded-2xl border border-warning/25 bg-warning-light p-4 text-sm leading-relaxed text-text-main">
+          <Info className="h-5 w-5 shrink-0 mt-0.5 text-warning" />
           <div className="space-y-1">
             <p className="font-bold">מה ההסכם מחייב</p>
-            <ul className="list-disc ps-5 space-y-0.5">
+            <ul className="list-disc ps-5 space-y-1 marker:text-warning">
               <li>דיווח על סגירת עסקה בתוך {DEAL_REPORT_DAYS} ימים מהסגירה.</li>
               <li>עמלה בשיעור <strong>{formatRate(rate)}</strong> מהתמורה (לפני מע״מ), לתשלום בתוך {COMMISSION_PAYMENT_DAYS} ימים מקבלת כל תשלום מהלקוח.</li>
               <li>העמלה חלה גם אם התשלום מהלקוח נעשה ישירות אליכם, מחוץ לאתר.</li>
@@ -121,7 +121,7 @@ export default function SupplierDealsPage() {
         <form onSubmit={submit} className="bg-white rounded-2xl border border-border p-5 space-y-4">
           <div className="flex items-center gap-2">
             <Receipt className="h-5 w-5 text-primary-strong" />
-            <h2 className="font-bold text-text-main">עסקה חדשה</h2>
+            <h2 className="text-xl font-bold text-text-main">עסקה חדשה</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input label="טלפון הלקוח" type="tel" inputMode="tel" ltr placeholder="05X-XXXXXXX" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} helperText="עוזר לנו לשייך את העסקה לפנייה מהאתר" />
@@ -131,17 +131,17 @@ export default function SupplierDealsPage() {
           </div>
           <Input label="הערות (לא חובה)" value={note} onChange={(e) => setNote(e.target.value)} />
           {preview !== null && (
-            <p className="text-sm text-text-muted">
+            <p className="tnum rounded-xl bg-primary-wash px-4 py-3 text-sm text-text-muted">
               עמלת הפלטפורמה ({formatRate(rate)}): <strong className="text-text-main">₪{preview.toLocaleString("he-IL")}</strong>
             </p>
           )}
-          {error && <p role="alert" className="text-sm text-red-600 font-medium">{error}</p>}
-          {success && <p role="status" className="text-sm text-green-700 font-medium">{success}</p>}
+          {error && <p role="alert" className="text-sm text-danger font-medium">{error}</p>}
+          {success && <p role="status" className="text-sm text-success font-medium">{success}</p>}
           <Button type="submit" isLoading={submitting} fullWidth size="lg">שליחת דיווח</Button>
         </form>
 
         <section className="space-y-3">
-          <h2 className="font-bold text-text-main">דיווחים קודמים</h2>
+          <h2 className="text-xl font-bold text-text-main">דיווחים קודמים</h2>
           {isLoading ? (
             <Skeleton className="h-24 w-full rounded-2xl" />
           ) : !reports || reports.length === 0 ? (
@@ -152,10 +152,10 @@ export default function SupplierDealsPage() {
                 <div key={r.id} className="bg-white rounded-2xl border border-border p-4 flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="font-semibold text-text-main truncate">{r.customer?.name ?? r.customerName ?? "לקוח ללא שם"}</p>
-                    <p className="text-xs text-text-muted">
+                    <p className="tnum text-xs text-text-muted">
                       {r.eventDate ? `אירוע ${formatShortDate(r.eventDate)} · ` : ""}דווח {formatShortDate(r.createdAt)}
                     </p>
-                    <p className="text-sm text-text-main mt-1">
+                    <p className="tnum text-sm text-text-main mt-1">
                       ₪{r.amountIls.toLocaleString("he-IL")} · עמלה ₪{r.commissionIls.toLocaleString("he-IL")}
                     </p>
                   </div>

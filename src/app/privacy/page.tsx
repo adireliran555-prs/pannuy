@@ -124,7 +124,7 @@ export default function PrivacyPage() {
         </ul>
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-primary/20 bg-primary-light/30 p-5">
+      <section className="space-y-3 rounded-2xl border border-border bg-white p-5 sm:p-6">
         <h2 className="text-xl font-bold">6. Google Calendar (ספקים בלבד)</h2>
         <p>
           ספקים יכולים לבחור לחבר את חשבון Google Calendar שלהם לסנכרון
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
           הגדרות האבטחה של Google. עם הניתוק אנו מפסיקים לגשת לנתוני היומן ומוחקים
           את אסימוני הגישה השמורים.
         </p>
-        <div className="rounded-xl border border-border bg-surface p-4 space-y-2">
+        <div className="space-y-2 rounded-xl border border-border bg-white p-4">
           <p className="font-semibold">
             שימוש מוגבל בנתוני Google (Limited Use)
           </p>

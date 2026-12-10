@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -136,19 +137,22 @@ export default function AgentLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-rose-50 flex items-center justify-center px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-12">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
+        <div className="rise mb-8 text-center">
           <TopEventsLogo href="/" size="lg" />
-          <p className="text-text-muted text-sm mt-1">פאנל סוכנים</p>
+          <p className="mt-2 text-sm text-text-muted">פאנל סוכנים</p>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-xl p-8 space-y-6">
+        <div
+          className="rise space-y-6 rounded-3xl border border-border bg-white p-6 shadow-[var(--shadow-card-hover)] sm:p-8"
+          style={{ "--i": 1 } as React.CSSProperties}
+        >
           {stage === "form" ? (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">
-                  כניסה לפאנל הסוכנים 🤝
+                <h1 className="text-2xl font-bold text-text-main sm:text-3xl">
+                  כניסה לפאנל הסוכנים
                 </h1>
                 <p className="text-text-muted text-sm mt-1">
                   הכניסו את מספר הטלפון שלכם
@@ -175,7 +179,7 @@ export default function AgentLoginPage() {
 
               <p className="text-center text-sm text-text-muted">
                 עדיין לא נרשמתם?{" "}
-                <Link href="/agent/join" className="text-primary-strong font-semibold">
+                <Link href="/agent/join" className="font-semibold text-primary-strong underline hover:text-primary-dark">
                   הצטרפו ל־{BRAND_NAME}
                 </Link>
               </p>
@@ -183,10 +187,10 @@ export default function AgentLoginPage() {
           ) : (
             <>
               <div>
-                <h1 className="text-2xl font-black text-text-main">אימות 📱</h1>
+                <h1 className="text-2xl font-bold text-text-main sm:text-3xl">אימות</h1>
                 <p className="text-text-muted text-sm mt-1">
                   הזינו את קוד האימות שנשלח ל־
-                  <span dir="ltr" className="font-semibold text-text-main">
+                  <span dir="ltr" className="tnum font-semibold text-text-main">
                     {phone}
                   </span>
                 </p>
@@ -194,9 +198,9 @@ export default function AgentLoginPage() {
 
               <div className="flex flex-col items-center gap-4 py-4">
                 {devOtp && (
-                  <div className="w-full text-center bg-amber-50 border-2 border-amber-300 rounded-xl px-4 py-3 text-sm text-amber-900 space-y-1">
-                    <p className="font-bold">הקוד שלכם:</p>
-                    <p dir="ltr" className="font-black tracking-[0.3em] text-2xl">
+                  <div className="w-full space-y-1 rounded-xl border border-warning/25 bg-warning-light px-4 py-3 text-center text-sm text-warning">
+                    <p className="font-semibold">הקוד שלכם:</p>
+                    <p dir="ltr" className="tnum text-2xl font-bold tracking-[0.3em]">
                       {devOtp}
                     </p>
                   </div>
@@ -210,7 +214,10 @@ export default function AgentLoginPage() {
                   autoFocus
                 />
                 {isLoading && (
-                  <p className="text-sm text-text-muted animate-pulse">מאמת…</p>
+                  <p role="status" className="inline-flex items-center gap-2 text-sm text-text-muted">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    מאמת…
+                  </p>
                 )}
               </div>
 
@@ -247,9 +254,9 @@ export default function AgentLoginPage() {
           )}
         </div>
 
-        <p className="text-center text-xs text-text-muted mt-6">
+        <p className="mt-6 text-center text-sm text-text-muted">
           ספקים?{" "}
-          <Link href="/supplier/login" className="text-primary-strong font-semibold">
+          <Link href="/supplier/login" className="font-semibold text-primary-strong underline hover:text-primary-dark">
             כניסה לפאנל הספקים
           </Link>
         </p>

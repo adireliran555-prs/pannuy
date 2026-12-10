@@ -52,7 +52,7 @@ export default function Modal({
           </div>
 
           {(title || description) && (
-            <div className="px-6 pt-4 pb-2 border-b border-border">
+            <div className="border-b border-border pb-3 pe-6 ps-14 pt-4 sm:pt-5">
               {title && (
                 <Dialog.Title className="font-display text-xl font-bold text-text-main">
                   {title}

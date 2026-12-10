@@ -61,7 +61,7 @@ export default function AvailabilityCalendar({
   return (
     <div className="space-y-6">
       {isLoading ? (
-        <div className="flex justify-center py-12">
+        <div className="flex min-h-[20rem] items-center justify-center" role="status" aria-label="טוענים זמינות">
           <Spinner size="lg" />
         </div>
       ) : (
@@ -74,8 +74,8 @@ export default function AvailabilityCalendar({
       )}
 
       {selectedDate && (
-        <div>
-          <h4 className="font-semibold text-text-main mb-3 text-sm">
+        <div className="border-t border-border pt-5">
+          <h4 className="mb-3 text-sm font-semibold text-text-main">
             שעות פנויות ב{formatHebrewDate(selectedDate)}
           </h4>
           <TimeSlotPicker
