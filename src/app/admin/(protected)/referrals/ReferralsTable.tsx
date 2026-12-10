@@ -111,7 +111,7 @@ export default function ReferralsTable({ initialRows }: { initialRows: Row[] }) 
               {r.customerPhone && (
                 <a
                   href={`tel:${r.customerPhone}`}
-                  className="mt-0.5 inline-flex min-h-7 items-center gap-1 text-xs font-semibold text-primary-strong hover:text-primary-dark"
+                  className="mt-0.5 inline-flex min-h-11 sm:min-h-7 items-center gap-1 text-xs font-semibold text-primary-strong hover:text-primary-dark"
                 >
                   <Phone className="h-3 w-3" />
                   <span dir="ltr">{r.customerPhone}</span>
@@ -141,7 +141,7 @@ export default function ReferralsTable({ initialRows }: { initialRows: Row[] }) 
                 onChange={(e) => onStatusChange(r.id, e.target.value)}
                 aria-label="סטטוס הפניה"
                 className={cn(
-                  "h-9 cursor-pointer rounded-full border px-3 text-xs font-semibold outline-none focus-visible:ring-4 focus-visible:ring-primary/15",
+                  "h-11 sm:h-9 cursor-pointer rounded-full border px-3 text-xs font-semibold outline-none focus-visible:ring-4 focus-visible:ring-primary/15",
                   STATUS_COLOR[r.status] ?? "border-border"
                 )}
               >
@@ -162,13 +162,13 @@ export default function ReferralsTable({ initialRows }: { initialRows: Row[] }) 
                 onBlur={(e) => patch(r.id, { adminNotes: e.target.value })}
                 placeholder="הוסיפו הערה…"
                 aria-label="הערות"
-                className={cn(FIELD, "h-9 text-xs")}
+                className={cn(FIELD, "h-11 sm:h-9 text-xs")}
               />
             </td>
             <td className={`${TD} whitespace-nowrap`}>
               <Link
                 href={`/admin/evidence?customerId=${r.customerId}&supplierId=${r.supplierId}`}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-primary-strong hover:bg-primary-wash"
+                className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-primary-strong hover:bg-primary-wash"
               >
                 <FileSearch className="h-3.5 w-3.5" />
                 ציר זמן

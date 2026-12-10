@@ -303,6 +303,23 @@ a.pressable:active {
   animation: pop-in 180ms var(--ease-out) both;
 }
 
+/* Radix popovers: grow from the trigger, whichever side they open on. */
+@keyframes popover-in {
+  from { opacity: 0; scale: 0.97; }
+}
+@keyframes popover-out {
+  to { opacity: 0; scale: 0.98; }
+}
+.popover-anim {
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+.popover-anim[data-state="open"] {
+  animation: popover-in 170ms var(--ease-out) both;
+}
+.popover-anim[data-state="closed"] {
+  animation: popover-out 110ms var(--ease-out) both;
+}
+
 /* Skeleton shimmer */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
@@ -331,7 +348,7 @@ a.pressable:active {
 
 /* Reduced motion: keep fades, drop movement. */
 @media (prefers-reduced-motion: reduce) {
-  .rise, .reveal, .page-enter, .pop-in {
+  .rise, .reveal, .page-enter, .pop-in, .popover-anim[data-state="open"] {
     animation: fade 200ms ease both;
   }
   .dialog-anim[data-state="open"] {

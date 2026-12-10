@@ -174,6 +174,7 @@ export function SupplierNavbar() {
     "/supplier/calendar",
     "/supplier/analytics",
     "/supplier/finances",
+    "/supplier/deals",
     "/supplier/profile",
   ].some((p) => pathname.startsWith(p));
   if (usesDashboardLayout) return null;

@@ -87,10 +87,10 @@ export default async function HomePage() {
       <Navbar />
 
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="relative overflow-hidden">
+      <section className="relative">
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_0%,#F3E4D0_0%,transparent_60%)]"
+          className="pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(120%_80%_at_85%_0%,#F3E4D0_0%,transparent_60%)]"
         />
         <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-5 pb-14 pt-8 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,29rem)_1fr] lg:gap-16 lg:pb-24 lg:pt-20">
           {/* Words + actions */}

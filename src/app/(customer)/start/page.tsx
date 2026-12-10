@@ -370,7 +370,7 @@ function StartPageContent() {
                 <button
                   type="button"
                   onClick={() => { setMode("login"); setOtpError(""); setNameError(""); }}
-                  className="rounded py-2 font-bold text-primary-strong underline hover:text-primary-dark"
+                  className="inline-flex min-h-11 items-center rounded px-1 font-bold text-primary-strong underline hover:text-primary-dark"
                 >
                   לחצו כאן
                 </button>{" "}
@@ -382,7 +382,7 @@ function StartPageContent() {
                 <button
                   type="button"
                   onClick={() => { setMode("signup"); setOtpError(""); }}
-                  className="rounded py-2 font-bold text-primary-strong underline hover:text-primary-dark"
+                  className="inline-flex min-h-11 items-center rounded px-1 font-bold text-primary-strong underline hover:text-primary-dark"
                 >
                   הירשמו כאן
                 </button>

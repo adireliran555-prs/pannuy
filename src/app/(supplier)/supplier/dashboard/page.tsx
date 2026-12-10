@@ -427,7 +427,7 @@ export default function SupplierDashboardPage() {
               ))}
             </ul>
 
-            <Link href="/supplier/profile">
+            <Link href="/supplier/profile" className="block">
               <Button variant="secondary" fullWidth size="sm">
                 עדכנו פרופיל
               </Button>

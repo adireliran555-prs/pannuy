@@ -9,7 +9,7 @@ import Modal from "@/components/ui/Modal";
 import { ACTION, AdminEmpty, AdminTable, FIELD, TD, TH, TR, chip } from "../_ui";
 
 const ROW_LINK =
-  "inline-flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-text-muted hover:bg-primary-wash hover:text-primary-strong disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-text-muted hover:bg-primary-wash hover:text-primary-strong disabled:cursor-not-allowed disabled:opacity-50";
 
 interface Row {
   id: string;
@@ -301,7 +301,7 @@ function Pill({
       disabled={disabled}
       aria-pressed={on}
       className={cn(
-        "inline-flex min-h-7 items-center gap-1 rounded-full border px-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-h-11 sm:min-h-7 items-center gap-1 rounded-full border px-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50",
         on
           ? greenWhenOn
             ? "border-success/25 bg-success-light text-success hover:border-success/50"

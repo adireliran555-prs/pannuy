@@ -24,10 +24,10 @@ export default function Modal({
   size = "md",
 }: ModalProps) {
   const sizes = {
-    sm: "max-w-sm",
-    md: "max-w-md",
-    lg: "max-w-2xl",
-    full: "max-w-full h-full",
+    sm: "sm:max-w-sm",
+    md: "sm:max-w-md",
+    lg: "sm:max-w-2xl",
+    full: "sm:max-w-full h-full",
   };
 
   return (
@@ -38,7 +38,7 @@ export default function Modal({
           className={cn(
             "dialog-anim fixed z-50 bg-white shadow-[var(--shadow-sheet)] sm:shadow-[var(--shadow-dropdown)]",
             // Mobile: bottom sheet full width
-            "inset-x-0 bottom-0 rounded-t-3xl pb-[env(safe-area-inset-bottom)]",
+            "inset-x-0 bottom-0 w-full rounded-t-3xl pb-[env(safe-area-inset-bottom)]",
             // Desktop: centered (reset inset-x from mobile — right-0 + left-1/2 breaks centering)
             "sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl",
             sizes[size],

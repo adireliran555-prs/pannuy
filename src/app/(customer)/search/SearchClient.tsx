@@ -113,8 +113,15 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
         closeAllDropdowns();
       }
     };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeAllDropdowns();
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
   }, []);
 
   const handleCategoryChange = (categoryId: string) => {
@@ -228,7 +235,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
       </div>
 
       {/* ── Categories + filters ── */}
-      <div className="sticky top-0 z-30 mt-5 border-y border-border bg-surface/90 backdrop-blur-md">
+      <div className="sticky top-0 z-30 mt-5 border-y border-border bg-surface/90 backdrop-blur-md sm:top-16">
         <div
           role="tablist"
           aria-label="קטגוריות"
@@ -293,7 +300,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
             <div className="relative">
               <button
                 aria-expanded={showAreaDropdown}
-                onClick={() => { closeAllDropdowns(); setShowAreaDropdown((v) => !v); }}
+                onClick={() => { const next = !showAreaDropdown; closeAllDropdowns(); setShowAreaDropdown(next); }}
                 className={cn(chip(!!locationDisplay), "max-w-[240px]")}
               >
                 <span className="truncate">{locationDisplay || "כל האזורים"}</span>
@@ -352,7 +359,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
             <div className="relative">
               <button
                 aria-expanded={showPriceDropdown}
-                onClick={() => { closeAllDropdowns(); setShowPriceDropdown((v) => !v); }}
+                onClick={() => { const next = !showPriceDropdown; closeAllDropdowns(); setShowPriceDropdown(next); }}
                 className={cn(chip(filters.priceMax > 0), "tnum")}
               >
                 {filters.priceMax > 0 ? formatMax(filters.priceMax) : "מחיר"}
@@ -385,7 +392,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
             <div className="relative">
               <button
                 aria-expanded={showSortDropdown}
-                onClick={() => { closeAllDropdowns(); setShowSortDropdown((v) => !v); }}
+                onClick={() => { const next = !showSortDropdown; closeAllDropdowns(); setShowSortDropdown(next); }}
                 className={chip(false)}
               >
                 <span className="font-medium text-text-muted">מיון:</span> {SORT_LABELS[filters.sortBy]}

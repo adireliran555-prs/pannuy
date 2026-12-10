@@ -256,7 +256,7 @@ export default function AgentLoginPage() {
 
         <p className="mt-6 text-center text-sm text-text-muted">
           ספקים?{" "}
-          <Link href="/supplier/login" className="font-semibold text-primary-strong underline hover:text-primary-dark">
+          <Link href="/supplier/login" className="inline-flex min-h-11 items-center font-semibold text-primary-strong underline hover:text-primary-dark">
             כניסה לפאנל הספקים
           </Link>
         </p>

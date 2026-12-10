@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
+import * as Popover from "@radix-ui/react-popover";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -32,30 +33,33 @@ export default function FormSelect({
 }: FormSelectProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
   const ghost = variant === "ghost";
-
-  useEffect(() => {
-    const onClickOutside = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onClickOutside);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onClickOutside);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, []);
 
   const selected = options.find((o) => o.value === value);
 
+  // Arrow keys move through the options; Home/End jump to the edges.
+  const onListKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const items = Array.from(
+      e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]')
+    );
+    if (items.length === 0) return;
+    const current = items.indexOf(document.activeElement as HTMLButtonElement);
+    const next =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? items.length - 1
+          : e.key === "ArrowDown"
+            ? (current + 1) % items.length
+            : (current - 1 + items.length) % items.length;
+    items[next].focus();
+  };
+
   return (
-    <div ref={rootRef} className={cn("relative", ghost ? "space-y-1" : "space-y-1.5", className)}>
+    <Popover.Root open={open} onOpenChange={setOpen}>
+    <div className={cn("relative", ghost ? "space-y-1" : "space-y-1.5", className)}>
       {label && (
         <label
           id={`${id}-label`}
@@ -69,13 +73,13 @@ export default function FormSelect({
           {label}
         </label>
       )}
+      <Popover.Trigger asChild>
       <button
         type="button"
-        aria-labelledby={`${id}-label`}
-        aria-expanded={open}
+        aria-labelledby={label ? `${id}-label` : undefined}
+        aria-label={label ? undefined : placeholder}
         aria-haspopup="listbox"
         data-no-press
-        onClick={() => setOpen((v) => !v)}
         className={cn(
           "flex w-full items-center justify-between gap-2 text-start",
           ghost
@@ -98,14 +102,31 @@ export default function FormSelect({
           )}
         />
       </button>
+      </Popover.Trigger>
 
-      {open && (
-        <div
+      <Popover.Portal>
+        <Popover.Content
+          side="bottom"
+          align="start"
+          sideOffset={8}
+          collisionPadding={12}
+          onKeyDown={onListKeyDown}
+          onOpenAutoFocus={(e) => {
+            // Focus the list itself, so no option shows a focus ring until the keyboard is used.
+            e.preventDefault();
+            (e.currentTarget as HTMLElement).focus();
+          }}
+          tabIndex={-1}
           role="listbox"
           className={cn(
-            "pop-in absolute inset-x-0 top-full z-50 mt-2 max-h-72 overflow-y-auto",
-            "rounded-xl border border-border bg-white p-1 shadow-[var(--shadow-dropdown)]"
+            "popover-anim z-[60] overflow-y-auto overscroll-contain",
+            "rounded-xl border border-border bg-white p-1 shadow-[var(--shadow-dropdown)] focus:outline-none"
           )}
+          style={{
+            width: "var(--radix-popover-trigger-width)",
+            minWidth: "12rem",
+            maxHeight: "min(20rem, var(--radix-popover-content-available-height))",
+          }}
         >
           {options.map((opt) => {
             const isSelected = opt.value === value;
@@ -131,10 +152,11 @@ export default function FormSelect({
               </button>
             );
           })}
-        </div>
-      )}
+        </Popover.Content>
+      </Popover.Portal>
 
       {error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
     </div>
+    </Popover.Root>
   );
 }

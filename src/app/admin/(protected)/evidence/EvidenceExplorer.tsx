@@ -155,7 +155,7 @@ export default function EvidenceExplorer() {
             <button
               type="button"
               onClick={clearPair}
-              className="ms-auto min-h-8 rounded-full px-2 font-semibold text-primary-strong underline hover:text-primary-dark"
+              className="ms-auto min-h-11 sm:min-h-8 rounded-full px-2 font-semibold text-primary-strong underline hover:text-primary-dark"
             >
               נקו סינון זוג
             </button>
@@ -226,7 +226,7 @@ export default function EvidenceExplorer() {
             <span
               role="status"
               className={cn(
-                "tnum inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-semibold",
+                "tnum inline-flex min-h-11 sm:min-h-8 items-center rounded-full border px-3 text-xs font-semibold",
                 verify.ok
                   ? "border-success/20 bg-success-light text-success"
                   : "border-danger/25 bg-danger-light text-danger"

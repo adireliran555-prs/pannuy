@@ -518,7 +518,7 @@ export default function SupplierProfilePage() {
           </div>
           {slug && (
             <Link href={`/suppliers/${slug}`} target="_blank" rel="noopener noreferrer">
-              <Button variant="secondary" size="sm" className="whitespace-nowrap">
+              <Button variant="secondary" size="sm">
                 <ExternalLink className="h-4 w-4" />
                 הציגו את הפרופיל שלי מנקודת המבט של לקוח
               </Button>
@@ -553,7 +553,7 @@ export default function SupplierProfilePage() {
               placeholder="https://…"
               dir="ltr"
               disabled={importing}
-              className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15 disabled:opacity-60"
+              className="min-w-0 flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15 disabled:opacity-60"
             />
             <Button
               onClick={requestImportLanding}
@@ -749,7 +749,7 @@ export default function SupplierProfilePage() {
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addPhoto())}
                 placeholder="https://… (הוספת תמונה בודדת)"
                 dir="ltr"
-                className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
+                className="min-w-0 flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
               />
               <Button
                 onClick={addPhoto}

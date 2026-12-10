@@ -48,7 +48,7 @@ export default function TopEventsLogo({
 
   if (href) {
     return (
-      <Link href={href} className="hover:opacity-85 transition-opacity inline-block">
+      <Link href={href} className="inline-flex min-h-11 items-center hover:opacity-85">
         {mark}
       </Link>
     );

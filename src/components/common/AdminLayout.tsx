@@ -145,7 +145,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "pressable flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold",
+                  "pressable flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold",
                   active
                     ? "bg-ink text-white"
                     : "border border-border bg-white text-text-muted hover:text-text-main"

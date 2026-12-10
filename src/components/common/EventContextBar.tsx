@@ -117,7 +117,13 @@ export default function EventContextBar() {
 
   return (
     <>
-      <div className="sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur-md sm:top-16">
+      <div
+        className={cn(
+          "z-30 border-b border-border bg-surface/90 backdrop-blur-md",
+          // On search the filter bar is the sticky one; two stacked sticky bars cover each other.
+          pathname.startsWith("/search") ? "relative" : "sticky top-0 sm:top-16"
+        )}
+      >
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-1.5 text-sm sm:px-6">
           <span className="hidden shrink-0 text-xs font-semibold text-text-muted sm:inline">האירוע שלכם</span>
           <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">

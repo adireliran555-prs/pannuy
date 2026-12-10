@@ -19,7 +19,7 @@ export default function ContactPage() {
         <a
           href={`mailto:${SUPPORT_EMAIL}`}
           dir="ltr"
-          className="font-display mt-1 inline-block break-all text-2xl font-bold text-primary-strong hover:text-primary-dark sm:text-3xl"
+          className="font-display mt-1 inline-flex min-h-11 items-center break-all text-2xl font-bold text-primary-strong hover:text-primary-dark sm:text-3xl"
         >
           {SUPPORT_EMAIL}
         </a>

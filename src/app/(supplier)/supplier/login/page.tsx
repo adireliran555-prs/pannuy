@@ -250,7 +250,7 @@ export default function SupplierLoginPage() {
 
         <p className="text-center text-sm text-text-muted mt-6">
           לקוחות?{" "}
-          <Link href="/start" className="text-primary-strong font-semibold underline">
+          <Link href="/start" className="inline-flex min-h-11 items-center font-semibold text-primary-strong underline">
             כניסה ללקוחות
           </Link>
         </p>

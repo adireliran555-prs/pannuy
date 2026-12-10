@@ -60,7 +60,7 @@ export function AdminEmpty({ children }: { children: ReactNode }) {
 }
 
 const ACTION_BASE =
-  "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full px-3.5 text-xs font-semibold whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-11 sm:min-h-9 items-center justify-center gap-1.5 rounded-full px-3.5 text-xs font-semibold whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50";
 
 /** Compact row actions. `danger` is reserved for destructive or adversarial steps. */
 export const ACTION = {
@@ -80,7 +80,7 @@ export const ACTION = {
 /** Segmented control / filter chips used above tables. */
 export function chip(active: boolean) {
   return cn(
-    "inline-flex min-h-9 items-center rounded-full px-3.5 text-xs font-semibold whitespace-nowrap",
+    "inline-flex min-h-11 sm:min-h-9 items-center rounded-full px-3.5 text-xs font-semibold whitespace-nowrap",
     active
       ? "bg-ink text-white"
       : "border border-border bg-white text-text-muted hover:border-border-strong hover:text-text-main"
