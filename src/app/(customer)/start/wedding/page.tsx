@@ -120,7 +120,7 @@ function WeddingPageContent() {
 
             <div className="space-y-1.5">
               <label className="text-sm font-semibold text-text-main flex items-center gap-1.5">
-                <CalendarDays className="h-4 w-4 text-primary" />
+                <CalendarDays className="h-4 w-4 text-primary-strong" />
                 תאריך האירוע
               </label>
               <DatePickerField
@@ -134,7 +134,7 @@ function WeddingPageContent() {
 
             <div className="space-y-1.5">
               <label className="text-sm font-semibold text-text-main flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-primary" />
+                <MapPin className="h-4 w-4 text-primary-strong" />
                 אזור האירוע
               </label>
               <MultiSelectDropdown

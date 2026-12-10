@@ -249,7 +249,7 @@ export default function BookPage({ params }: PageProps) {
               {CATEGORY_LABELS[supplier.category] ?? supplier.category}
             </p>
             {supplier.priceFrom != null && (
-              <p className="text-sm font-semibold text-primary">
+              <p className="text-sm font-semibold text-primary-strong">
                 החל מ־{formatPrice(supplier.priceFrom)}
               </p>
             )}
@@ -318,7 +318,7 @@ export default function BookPage({ params }: PageProps) {
                     type="button"
                     onClick={() => setMeetingType(id)}
                     className={cn(
-                      "w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-200 text-start",
+                      "w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition duration-200 text-start",
                       meetingType === id
                         ? "border-primary bg-primary-light/30"
                         : "border-border hover:border-primary/40 hover:bg-surface"
@@ -332,7 +332,7 @@ export default function BookPage({ params }: PageProps) {
                       <p className="text-sm text-text-muted">{sub}</p>
                     </div>
                     {meetingType === id && (
-                      <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-primary-strong flex-shrink-0" />
                     )}
                   </button>
                 ))}

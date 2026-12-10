@@ -28,7 +28,7 @@ export default function PackageCard({
   return (
     <div
       className={cn(
-        "relative bg-white rounded-2xl border-2 p-6 transition-all duration-200",
+        "relative bg-white rounded-2xl border-2 p-6 transition duration-200",
         isPopular
           ? "border-primary shadow-lg shadow-primary/10"
           : "border-border hover:border-primary/30",
@@ -52,7 +52,7 @@ export default function PackageCard({
 
         {/* Price */}
         <div>
-          <span className="text-3xl font-black text-primary">
+          <span className="text-3xl font-black text-primary-strong">
             {formatPrice(price)}
           </span>
         </div>
@@ -61,7 +61,7 @@ export default function PackageCard({
         <ul className="space-y-2">
           {includes.map((item, idx) => (
             <li key={idx} className="flex items-center gap-2 text-sm">
-              <Check className="h-4 w-4 text-primary flex-shrink-0" />
+              <Check className="h-4 w-4 text-primary-strong flex-shrink-0" />
               <span className="text-text-main">{item}</span>
             </li>
           ))}

@@ -15,7 +15,7 @@ export default function Spinner({ size = "md", className }: SpinnerProps) {
 
   return (
     <Loader2
-      className={cn("animate-spin text-primary", sizes[size], className)}
+      className={cn("animate-spin text-primary-strong", sizes[size], className)}
     />
   );
 }

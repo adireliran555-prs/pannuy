@@ -23,13 +23,13 @@ export default function Badge({
   ...props
 }: BadgeProps) {
   const variants: Record<BadgeVariant, string> = {
-    success: "bg-green-100 text-green-700 border border-green-200",
-    warning: "bg-yellow-100 text-yellow-700 border border-yellow-200",
-    error: "bg-red-100 text-red-700 border border-red-200",
-    info: "bg-blue-100 text-blue-700 border border-blue-200",
-    default: "bg-gray-100 text-gray-600 border border-gray-200",
-    primary: "bg-primary-light text-primary-dark border border-primary/30",
-    "coming-soon": "bg-gray-800 text-white border border-gray-700",
+    success: "bg-success-light text-success border border-success/20",
+    warning: "bg-warning-light text-warning border border-warning/20",
+    error: "bg-danger-light text-danger border border-danger/20",
+    info: "bg-[#EEF2F6] text-[#3B546E] border border-[#3B546E]/15",
+    default: "bg-[#F3EEE7] text-text-muted border border-border",
+    primary: "bg-primary-wash text-primary-dark border border-primary/30",
+    "coming-soon": "bg-ink text-white border border-ink",
   };
 
   const sizes = {

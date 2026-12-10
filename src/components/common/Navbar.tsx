@@ -42,7 +42,7 @@ export default function Navbar() {
   return (
     <>
       {/* Desktop Top Navbar */}
-      <header className="hidden sm:block sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-border">
+      <header className="hidden sm:block sticky top-0 z-40 border-b border-border/70 bg-surface/85 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo + nav — right side in RTL */}
           <div className="flex items-center gap-8">
@@ -51,9 +51,9 @@ export default function Navbar() {
               <Link
                 href="/search"
                 className={cn(
-                  "text-sm font-semibold transition-colors",
+                  "link-draw py-1 text-sm font-semibold",
                   pathname === "/search"
-                    ? "text-primary"
+                    ? "text-primary-strong"
                     : "text-text-muted hover:text-text-main"
                 )}
               >
@@ -64,9 +64,9 @@ export default function Navbar() {
                   <Link
                     href="/plan"
                     className={cn(
-                      "text-sm font-semibold transition-colors",
+                      "link-draw py-1 text-sm font-semibold",
                       pathname.startsWith("/plan")
-                        ? "text-primary"
+                        ? "text-primary-strong"
                         : "text-text-muted hover:text-text-main"
                     )}
                   >
@@ -75,9 +75,9 @@ export default function Navbar() {
                   <Link
                     href="/dashboard/meetings"
                     className={cn(
-                      "text-sm font-semibold transition-colors",
+                      "link-draw py-1 text-sm font-semibold",
                       pathname.startsWith("/dashboard/meetings")
-                        ? "text-primary"
+                        ? "text-primary-strong"
                         : "text-text-muted hover:text-text-main"
                     )}
                   >
@@ -129,7 +129,7 @@ export default function Navbar() {
       </header>
 
       {/* Mobile Bottom Navbar */}
-      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-border safe-area-pb">
+      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border/70 bg-white/92 backdrop-blur-md safe-area-pb">
         <div className="flex items-center justify-around h-16">
           {MOBILE_NAV.map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || pathname.startsWith(href);
@@ -137,13 +137,21 @@ export default function Navbar() {
               <Link
                 key={href}
                 href={href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 py-2 px-4 transition-colors min-w-0",
-                  isActive ? "text-primary" : "text-text-muted"
+                  "pressable relative flex min-w-0 flex-1 flex-col items-center gap-0.5 py-2",
+                  isActive ? "text-primary-strong" : "text-text-muted"
                 )}
               >
-                <Icon className={cn("h-5 w-5", isActive && "stroke-primary")} />
-                <span className="text-xs font-medium">{label}</span>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute top-0 h-0.5 w-8 rounded-full bg-primary-strong transition-opacity duration-200",
+                    isActive ? "opacity-100" : "opacity-0"
+                  )}
+                />
+                <Icon className="h-5 w-5" strokeWidth={isActive ? 2.25 : 1.75} />
+                <span className={cn("text-[11px]", isActive ? "font-bold" : "font-medium")}>{label}</span>
               </Link>
             );
           })}
@@ -180,7 +188,7 @@ export function SupplierNavbar() {
   return (
     <>
       {/* Desktop Supplier Top Navbar */}
-      <header className="hidden sm:block sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-border">
+      <header className="hidden sm:block sticky top-0 z-40 border-b border-border/70 bg-surface/85 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-8">
             <TopEventsLogo href="/supplier/dashboard" size="md" />
@@ -196,9 +204,9 @@ export function SupplierNavbar() {
                   key={href}
                   href={href}
                   className={cn(
-                    "text-sm font-semibold transition-colors",
+                    "link-draw py-1 text-sm font-semibold",
                     pathname === href
-                      ? "text-primary"
+                      ? "text-primary-strong"
                       : "text-text-muted hover:text-text-main"
                   )}
                 >
@@ -214,7 +222,7 @@ export function SupplierNavbar() {
       </header>
 
       {/* Mobile Bottom Navbar */}
-      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-border safe-area-pb">
+      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border/70 bg-white/92 backdrop-blur-md safe-area-pb">
         <div className="flex items-center justify-around h-16">
           {SUPPLIER_MOBILE_NAV.map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href;
@@ -222,13 +230,21 @@ export function SupplierNavbar() {
               <Link
                 key={href}
                 href={href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 py-2 px-4 transition-colors",
-                  isActive ? "text-primary" : "text-text-muted"
+                  "pressable relative flex min-w-0 flex-1 flex-col items-center gap-0.5 py-2",
+                  isActive ? "text-primary-strong" : "text-text-muted"
                 )}
               >
-                <Icon className="h-5 w-5" />
-                <span className="text-xs font-medium">{label}</span>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute top-0 h-0.5 w-8 rounded-full bg-primary-strong transition-opacity duration-200",
+                    isActive ? "opacity-100" : "opacity-0"
+                  )}
+                />
+                <Icon className="h-5 w-5" strokeWidth={isActive ? 2.25 : 1.75} />
+                <span className={cn("text-[11px]", isActive ? "font-bold" : "font-medium")}>{label}</span>
               </Link>
             );
           })}

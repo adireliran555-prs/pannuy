@@ -38,7 +38,7 @@ export default function PrivacyPage() {
             <strong>דוא״ל:</strong>{" "}
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
-              className="text-primary font-semibold hover:underline"
+              className="text-primary-strong font-semibold hover:underline"
             >
               {SUPPORT_EMAIL}
             </a>
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
             <a
               href="tel:+972508263639"
               dir="ltr"
-              className="text-primary font-semibold hover:underline"
+              className="text-primary-strong font-semibold hover:underline"
             >
               050-8263639
             </a>
@@ -164,7 +164,7 @@ export default function PrivacyPage() {
               href="https://developers.google.com/terms/api-services-user-data-policy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary font-semibold hover:underline"
+              className="text-primary-strong font-semibold hover:underline"
             >
               Google API Services User Data Policy
             </a>
@@ -219,7 +219,7 @@ export default function PrivacyPage() {
           או למחוק אותו — בפנייה ל־{" "}
           <a
             href={`mailto:${SUPPORT_EMAIL}`}
-            className="text-primary font-semibold hover:underline"
+            className="text-primary-strong font-semibold hover:underline"
           >
             {SUPPORT_EMAIL}
           </a>
@@ -251,7 +251,7 @@ export default function PrivacyPage() {
         שאלות?{" "}
         <a
           href={`mailto:${SUPPORT_EMAIL}`}
-          className="text-primary font-semibold hover:underline"
+          className="text-primary-strong font-semibold hover:underline"
         >
           {SUPPORT_EMAIL}
         </a>

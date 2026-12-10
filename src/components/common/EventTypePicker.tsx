@@ -49,9 +49,9 @@ export default function EventTypePicker({
               type="button"
               onClick={() => toggle(id)}
               className={cn(
-                "flex items-center gap-2 p-3 rounded-xl border-2 text-start text-sm font-semibold transition-all",
+                "flex items-center gap-2 p-3 rounded-xl border-2 text-start text-sm font-semibold transition",
                 selected
-                  ? "border-primary bg-primary text-white"
+                  ? "border-primary bg-primary-strong text-white"
                   : "border-border text-text-main hover:border-primary/40 bg-white"
               )}
             >

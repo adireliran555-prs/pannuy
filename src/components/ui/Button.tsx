@@ -30,17 +30,17 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const base =
-      "inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-200 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-strong disabled:opacity-50 disabled:cursor-not-allowed";
+      "inline-flex items-center justify-center gap-2 font-semibold rounded-full select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:ring-primary-strong disabled:opacity-50 disabled:cursor-not-allowed";
 
     const variants = {
       primary:
-        "bg-primary-strong text-white hover:bg-primary-dark active:scale-[0.98] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)]",
+        "bg-primary-strong text-white hover:bg-primary-dark shadow-[0_1px_0_rgb(255_255_255/0.18)_inset,0_6px_16px_-6px_rgb(122_86_54/0.55)] hover:shadow-[0_1px_0_rgb(255_255_255/0.18)_inset,0_10px_24px_-8px_rgb(122_86_54/0.6)]",
       secondary:
-        "bg-white text-primary border border-primary/40 hover:bg-primary-light hover:border-primary active:scale-[0.98]",
+        "bg-white text-primary-strong border border-border-strong hover:bg-primary-wash hover:border-primary-strong/60",
       ghost:
-        "bg-transparent text-text-main hover:bg-primary-light/50 active:scale-[0.98]",
+        "bg-transparent text-text-main hover:bg-primary-light/50",
       danger:
-        "bg-red-500 text-white hover:bg-red-600 active:scale-[0.98]",
+        "bg-danger text-white hover:bg-[#99201A]",
     };
 
     const sizes = {

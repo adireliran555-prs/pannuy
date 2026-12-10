@@ -98,7 +98,7 @@ export default function SupplierAnalyticsPage() {
               key={key}
               onClick={() => setTimeframe(key)}
               className={cn(
-                "px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200",
+                "px-4 py-2 rounded-xl text-sm font-semibold transition duration-200",
                 timeframe === key
                   ? "bg-white text-text-main shadow-sm"
                   : "text-text-muted hover:text-text-main"
@@ -142,9 +142,9 @@ export default function SupplierAnalyticsPage() {
                   <div className="w-full relative" style={{ height: "100px" }}>
                     <div
                       className={cn(
-                        "absolute bottom-0 inset-x-0 rounded-t-lg transition-all duration-500",
+                        "absolute bottom-0 inset-x-0 rounded-t-lg transition duration-500",
                         heightPct > 70
-                          ? "bg-primary"
+                          ? "bg-primary-strong"
                           : heightPct > 40
                           ? "bg-primary-light"
                           : "bg-gray-100"
@@ -180,7 +180,7 @@ export default function SupplierAnalyticsPage() {
                 const Icon = ICONS[a.kind];
                 return (
                   <li key={idx} className="flex items-center gap-4 px-6 py-4">
-                    <div className="w-8 h-8 rounded-full bg-primary-light flex items-center justify-center text-primary flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-primary-light flex items-center justify-center text-primary-strong flex-shrink-0">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div className="flex-1 text-sm text-text-main">{a.text}</div>
@@ -197,7 +197,7 @@ export default function SupplierAnalyticsPage() {
 
         <div className="bg-gradient-to-br from-primary-light to-amber-50 rounded-2xl border border-primary/20 p-6">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-primary-strong flex items-center justify-center flex-shrink-0">
               <TrendingUp className="h-5 w-5 text-white" />
             </div>
             <div>

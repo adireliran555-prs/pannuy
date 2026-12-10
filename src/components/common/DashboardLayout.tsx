@@ -38,7 +38,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                       key={href}
                       href={href}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all",
+                        "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition",
                         isActive
                           ? "bg-primary-light text-primary-dark"
                           : "text-text-muted hover:bg-gray-50 hover:text-text-main"

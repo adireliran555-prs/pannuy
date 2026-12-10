@@ -26,7 +26,7 @@ export default function Card({
         "bg-white rounded-2xl border border-border shadow-[var(--shadow-card)]",
         paddings[padding],
         hover &&
-          "transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] cursor-pointer",
+          "lift cursor-pointer",
         className
       )}
       {...props}

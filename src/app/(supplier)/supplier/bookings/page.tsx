@@ -158,7 +158,7 @@ export default function SupplierBookingsPage() {
               key={id}
               onClick={() => setActiveTab(id)}
               className={cn(
-                "flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold transition-all duration-200",
+                "flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold transition duration-200",
                 activeTab === id
                   ? "bg-white text-text-main shadow-sm"
                   : "text-text-muted hover:text-text-main"
@@ -172,7 +172,7 @@ export default function SupplierBookingsPage() {
                     activeTab === id && id === "pending"
                       ? "bg-amber-500 text-white"
                       : activeTab === id
-                      ? "bg-primary text-white"
+                      ? "bg-primary-strong text-white"
                       : "bg-gray-200 text-text-muted"
                   )}
                 >

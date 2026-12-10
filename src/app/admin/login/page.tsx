@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm bg-white rounded-3xl shadow-xl border border-border p-8">
         <div className="flex items-center justify-center mb-6">
           <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
-            <Shield className="h-7 w-7 text-primary" />
+            <Shield className="h-7 w-7 text-primary-strong" />
           </div>
         </div>
         <h1 className="text-2xl font-black text-text-main text-center">פאנל ניהול</h1>

@@ -70,7 +70,7 @@ export default function OutcomePrompt({ referralId, supplierName, onDone, classN
   return (
     <div className={cn("rounded-2xl border border-primary/20 bg-primary-light/40 p-4 space-y-3", className)}>
       <div className="flex items-start gap-2">
-        <MessageCircle className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+        <MessageCircle className="h-5 w-5 text-primary-strong flex-shrink-0 mt-0.5" />
         <div>
           <p className="font-bold text-text-main">דיברתם עם {supplierName}? מה קרה?</p>
           <p className="text-xs text-text-muted mt-0.5">העדכון עוזר לנו לשמור על הספקים ברמה הגבוהה ביותר.</p>
@@ -86,7 +86,7 @@ export default function OutcomePrompt({ referralId, supplierName, onDone, classN
             className={cn(
               "rounded-xl border px-3 py-2.5 text-sm font-semibold text-start transition-colors disabled:opacity-60",
               selected === o.value
-                ? "border-primary bg-primary text-white"
+                ? "border-primary bg-primary-strong text-white"
                 : "border-border bg-white text-text-main hover:border-primary"
             )}
           >
@@ -111,7 +111,7 @@ export default function OutcomePrompt({ referralId, supplierName, onDone, classN
             type="button"
             disabled={loading}
             onClick={() => submit("CLOSED")}
-            className="rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white hover:bg-primary-dark disabled:opacity-60"
+            className="rounded-xl bg-primary-strong px-5 py-2.5 text-sm font-bold text-white hover:bg-primary-dark disabled:opacity-60"
           >
             {loading ? "שומר…" : "שליחה"}
           </button>

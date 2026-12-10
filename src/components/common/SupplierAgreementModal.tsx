@@ -66,7 +66,7 @@ export default function SupplierAgreementModal({ open, onClose, onAccept, isLoad
 
           <section className="space-y-2">
             <h3 className="flex items-center gap-2 font-bold text-text-main">
-              <Percent className="h-4 w-4 text-primary" />
+              <Percent className="h-4 w-4 text-primary-strong" />
               עמלות לפי סוג השירות
             </h3>
             <CommissionTable />
@@ -107,7 +107,7 @@ export default function SupplierAgreementModal({ open, onClose, onAccept, isLoad
             <button
               type="button"
               onClick={() => setShowFull((v) => !v)}
-              className="flex items-center gap-2 text-sm font-semibold text-primary underline"
+              className="flex items-center gap-2 text-sm font-semibold text-primary-strong underline"
             >
               <FileText className="h-4 w-4" />
               {showFull ? "הסתירו את ההסכם המלא" : "הציגו את ההסכם המלא"}

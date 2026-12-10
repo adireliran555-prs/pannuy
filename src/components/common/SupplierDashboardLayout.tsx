@@ -55,13 +55,13 @@ export default function SupplierDashboardLayout({
           <aside className="hidden sm:block w-56 flex-shrink-0">
             <div className="bg-white rounded-2xl border border-border p-4 sticky top-24">
               <div className="mb-4 px-2 pb-3 border-b border-border">
-                <div className="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center text-primary font-black text-lg mb-2">
+                <div className="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center text-primary-strong font-black text-lg mb-2">
                   {supplierInitial || "ס"}
                 </div>
                 <h2 className="font-bold text-text-main text-base">פאנל הספקים</h2>
                 <p className="text-text-muted text-xs">ניהול העסק שלכם</p>
                 {isAdmin && (
-                  <Link href="/admin" className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary underline">
+                  <Link href="/admin" className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary-strong underline">
                     <Shield className="h-3.5 w-3.5" /> פאנל ניהול
                   </Link>
                 )}
@@ -74,7 +74,7 @@ export default function SupplierDashboardLayout({
                       key={href}
                       href={href}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all",
+                        "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition",
                         isActive
                           ? "bg-primary-light text-primary-dark"
                           : "text-text-muted hover:bg-gray-50 hover:text-text-main"
@@ -88,7 +88,7 @@ export default function SupplierDashboardLayout({
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-text-muted hover:bg-red-50 hover:text-red-600 mt-2 border-t border-border pt-4"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-text-muted hover:bg-red-50 hover:text-red-600 mt-2 border-t border-border pt-4"
                 >
                   <LogOut className="h-4 w-4" />
                   התנתקות
@@ -112,7 +112,7 @@ export default function SupplierDashboardLayout({
                 key={href}
                 href={href}
                 className={cn(
-                  "min-w-0 flex flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-bold transition-all",
+                  "min-w-0 flex flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-bold transition",
                   isActive
                     ? "bg-primary-light text-primary-dark"
                     : "text-text-muted"

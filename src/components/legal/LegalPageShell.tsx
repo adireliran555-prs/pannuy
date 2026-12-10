@@ -18,7 +18,7 @@ export default function LegalPageShell({
           <TopEventsLogo href="/" size="sm" />
           <Link
             href="/"
-            className="text-sm font-semibold text-primary hover:underline"
+            className="text-sm font-semibold text-primary-strong hover:underline"
           >
             חזרה לדף הבית
           </Link>

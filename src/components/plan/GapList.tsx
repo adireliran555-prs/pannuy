@@ -61,7 +61,7 @@ export default function GapList({ items }: GapListProps) {
               <StatusBadge status={item.status} />
               <Link
                 href={`/plan/${item.category}`}
-                className="text-sm font-semibold text-primary"
+                className="text-sm font-semibold text-primary-strong"
               >
                 להשלים
               </Link>

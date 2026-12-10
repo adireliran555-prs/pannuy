@@ -120,8 +120,8 @@ export default function SupplierDashboardPage() {
       value: meetingsThisWeek.toString(),
       icon: Calendar,
       bg: "bg-primary-light",
-      iconColor: "text-primary",
-      valueColor: "text-primary",
+      iconColor: "text-primary-strong",
+      valueColor: "text-primary-strong",
     },
     {
       label: "בקשות ממתינות",
@@ -169,7 +169,7 @@ export default function SupplierDashboardPage() {
             <span className="font-bold text-text-main block">סגרתם עסקה עם לקוח מהאתר?</span>
             <span className="text-text-muted">דיווח על עסקה בתוך 7 ימים — כפי שמוגדר בהסכם</span>
           </span>
-          <span className="flex-shrink-0 rounded-xl bg-primary px-3 py-1.5 text-xs font-bold text-white">דיווח על עסקה</span>
+          <span className="flex-shrink-0 rounded-xl bg-primary-strong px-3 py-1.5 text-xs font-bold text-white">דיווח על עסקה</span>
         </Link>
 
         {/* Affiliate link widget */}
@@ -195,7 +195,7 @@ export default function SupplierDashboardPage() {
                   setTimeout(() => setCopied(false), 2000);
                 });
               }}
-              className="flex-shrink-0 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-primary-dark transition-colors"
+              className="flex-shrink-0 rounded-xl bg-primary-strong px-4 py-2 text-sm font-bold text-white hover:bg-primary-dark transition-colors"
             >
               {copied ? "הועתק ✓" : "העתיקו"}
             </button>
@@ -209,7 +209,7 @@ export default function SupplierDashboardPage() {
         {referrals.length > 0 && (
           <section className="bg-white rounded-2xl border border-border p-5">
             <div className="flex items-center gap-2 mb-1">
-              <Target className="h-5 w-5 text-primary" />
+              <Target className="h-5 w-5 text-primary-strong" />
               <h2 className="text-lg font-black text-text-main">לידים שהפנינו אליכם 🎯</h2>
             </div>
             <p className="text-sm text-text-muted mb-4">
@@ -265,7 +265,7 @@ export default function SupplierDashboardPage() {
               <h2 className="text-lg font-black text-text-main">בקשות ממתינות</h2>
               <Link
                 href="/supplier/bookings"
-                className="text-sm font-semibold text-primary hover:text-primary-dark flex items-center gap-1"
+                className="text-sm font-semibold text-primary-strong hover:text-primary-dark flex items-center gap-1"
               >
                 ראו הכל
                 <ArrowLeft className="h-3.5 w-3.5" />
@@ -296,7 +296,7 @@ export default function SupplierDashboardPage() {
 
                   <Link
                     href="/supplier/bookings"
-                    className="flex-shrink-0 inline-flex items-center gap-1 rounded-full bg-primary-light px-4 py-2 text-sm font-bold text-primary-dark hover:bg-primary hover:text-white transition-colors"
+                    className="flex-shrink-0 inline-flex items-center gap-1 rounded-full bg-primary-light px-4 py-2 text-sm font-bold text-primary-dark hover:bg-primary-strong hover:text-white transition-colors"
                   >
                     לטיפול
                     <ArrowLeft className="h-3.5 w-3.5" />
@@ -314,7 +314,7 @@ export default function SupplierDashboardPage() {
               <h2 className="text-lg font-black text-text-main">הפגישות הקרובות</h2>
               <Link
                 href="/supplier/bookings"
-                className="text-sm font-semibold text-primary hover:text-primary-dark flex items-center gap-1"
+                className="text-sm font-semibold text-primary-strong hover:text-primary-dark flex items-center gap-1"
               >
                 ראו הכל
                 <ArrowLeft className="h-3.5 w-3.5" />
@@ -336,7 +336,7 @@ export default function SupplierDashboardPage() {
                         month: "short",
                       })}
                     </div>
-                    <div className="text-xl font-black text-primary leading-none">
+                    <div className="text-xl font-black text-primary-strong leading-none">
                       {new Date(meeting.requestedDate).getDate()}
                     </div>
                   </div>
@@ -371,7 +371,7 @@ export default function SupplierDashboardPage() {
               </div>
               <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary rounded-full transition-all duration-500"
+                  className="h-full bg-primary-strong rounded-full transition duration-500"
                   style={{ width: `${completionPct}%` }}
                 />
               </div>
@@ -397,7 +397,7 @@ export default function SupplierDashboardPage() {
                   {!done && (
                     <Link
                       href="/supplier/profile"
-                      className="ms-auto text-xs font-semibold text-primary hover:text-primary-dark"
+                      className="ms-auto text-xs font-semibold text-primary-strong hover:text-primary-dark"
                     >
                       השלימו ←
                     </Link>
@@ -417,7 +417,7 @@ export default function SupplierDashboardPage() {
         {/* Analytics teaser */}
         <section>
           <div className="bg-gradient-to-br from-primary-light to-amber-50 rounded-2xl border border-primary/20 p-6 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-primary-strong flex items-center justify-center flex-shrink-0">
               <TrendingUp className="h-6 w-6 text-white" />
             </div>
             <div className="flex-1">

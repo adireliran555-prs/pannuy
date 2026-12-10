@@ -120,7 +120,7 @@ export default function SupplierDealsPage() {
 
         <form onSubmit={submit} className="bg-white rounded-2xl border border-border p-5 space-y-4">
           <div className="flex items-center gap-2">
-            <Receipt className="h-5 w-5 text-primary" />
+            <Receipt className="h-5 w-5 text-primary-strong" />
             <h2 className="font-bold text-text-main">עסקה חדשה</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

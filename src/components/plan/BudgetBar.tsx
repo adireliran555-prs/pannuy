@@ -43,7 +43,7 @@ export default function BudgetBar({
         <div
           className={cn(
             "h-full rounded-full transition-[width] duration-700 ease-out",
-            overBudget ? "bg-red-500" : "bg-primary"
+            overBudget ? "bg-red-500" : "bg-primary-strong"
           )}
           style={{ width: `${pct}%` }}
         />

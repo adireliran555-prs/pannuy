@@ -183,7 +183,7 @@ export default function SupplierProfileClient({
     <div className="min-h-screen bg-surface pb-28 lg:pb-8">
       {/* ── Sticky top bar (shows on scroll) ── */}
       <div className={cn(
-        "fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border shadow-sm transition-all duration-300",
+        "fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border shadow-sm transition duration-300",
         showStickyBar ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
       )}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
@@ -249,7 +249,7 @@ export default function SupplierProfileClient({
             onClick={handleShare}
             title={shareSuccess ? "הקישור הועתק!" : "שתפו"}
             className={cn(
-              "p-2.5 backdrop-blur-sm rounded-full shadow-md transition-all",
+              "p-2.5 backdrop-blur-sm rounded-full shadow-md transition",
               shareSuccess
                 ? "bg-green-500 text-white"
                 : "bg-white/90 text-text-muted hover:text-text-main"
@@ -264,9 +264,9 @@ export default function SupplierProfileClient({
             onClick={handleToggleSave}
             disabled={savePending}
             title={isSaved ? "הסירו מהשמורים" : "שמרו"}
-            className="p-2.5 bg-white/90 backdrop-blur-sm rounded-full shadow-md transition-all hover:scale-110 disabled:opacity-60"
+            className="p-2.5 bg-white/90 backdrop-blur-sm rounded-full shadow-md transition hover:scale-110 disabled:opacity-60"
           >
-            <Heart className={`h-5 w-5 transition-all ${isSaved ? "fill-red-500 stroke-red-500" : "stroke-gray-600"}`} />
+            <Heart className={`h-5 w-5 transition ${isSaved ? "fill-red-500 stroke-red-500" : "stroke-gray-600"}`} />
           </button>
         </div>
       </div>
@@ -308,7 +308,7 @@ export default function SupplierProfileClient({
               ספק מאומת
             </span>
           )}
-          <span className="text-xs font-semibold text-primary flex items-center gap-1">
+          <span className="text-xs font-semibold text-primary-strong flex items-center gap-1">
             <Sparkles className="h-3.5 w-3.5" />
             מהטופ של ישראל
           </span>
@@ -336,7 +336,7 @@ export default function SupplierProfileClient({
                 {supplier.bio.length > 200 && (
                   <button
                     onClick={() => setBioExpanded((v) => !v)}
-                    className="mt-2 text-primary font-semibold text-sm hover:text-primary-dark"
+                    className="mt-2 text-primary-strong font-semibold text-sm hover:text-primary-dark"
                   >
                     {bioExpanded ? "הציגו פחות" : "קראו עוד"}
                   </button>
@@ -467,10 +467,10 @@ export default function SupplierProfileClient({
                   <button
                     onClick={handleToggleSave}
                     disabled={savePending}
-                    className={`w-full flex items-center justify-center gap-2 py-3 rounded-full border-2 font-semibold text-sm transition-all disabled:opacity-60 ${
+                    className={`w-full flex items-center justify-center gap-2 py-3 rounded-full border-2 font-semibold text-sm transition disabled:opacity-60 ${
                       isSaved
                         ? "border-red-300 text-red-500 bg-red-50"
-                        : "border-border text-text-muted hover:border-primary hover:text-primary"
+                        : "border-border text-text-muted hover:border-primary hover:text-primary-strong"
                     }`}
                   >
                     <Heart className={`h-4 w-4 ${isSaved ? "fill-red-500 stroke-red-500" : ""}`} />

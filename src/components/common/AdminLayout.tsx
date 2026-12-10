@@ -53,7 +53,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <aside className="hidden lg:flex w-64 flex-col bg-white border-l border-border">
         <div className="px-6 py-5 border-b border-border flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
-            <Shield className="h-5 w-5 text-primary" />
+            <Shield className="h-5 w-5 text-primary-strong" />
           </div>
           <div>
             <div className="font-black text-text-main">פאנל ניהול</div>
@@ -68,7 +68,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               className={cn(
                 "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors",
                 isActive(href, exact)
-                  ? "bg-primary/10 text-primary"
+                  ? "bg-primary/10 text-primary-strong"
                   : "text-text-muted hover:bg-surface hover:text-text-main"
               )}
             >
@@ -119,7 +119,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <div className="lg:hidden fixed top-0 inset-x-0 z-40 bg-white border-b border-border">
         <div className="flex items-center justify-between px-4 h-14">
           <div className="flex items-center gap-2">
-            <Shield className="h-4 w-4 text-primary" />
+            <Shield className="h-4 w-4 text-primary-strong" />
             <span className="font-bold text-sm">פאנל ניהול</span>
           </div>
           <button onClick={logout} className="text-xs text-text-muted">
@@ -134,7 +134,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               className={cn(
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors",
                 isActive(href, exact)
-                  ? "bg-primary text-white"
+                  ? "bg-primary-strong text-white"
                   : "bg-surface text-text-muted hover:text-text-main"
               )}
             >

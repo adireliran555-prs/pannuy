@@ -151,7 +151,7 @@ export default function EvidenceExplorer() {
             <span className="font-semibold text-amber-800">מסונן לזוג לקוח↔ספק ספציפי</span>
             {rows[0]?.customerName && <span>לקוח: {rows[0].customerName}</span>}
             {rows[0]?.supplierName && <span>ספק: {rows[0].supplierName}</span>}
-            <button type="button" onClick={clearPair} className="text-primary underline ms-auto">
+            <button type="button" onClick={clearPair} className="text-primary-strong underline ms-auto">
               נקו סינון זוג
             </button>
           </div>

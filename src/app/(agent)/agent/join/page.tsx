@@ -159,7 +159,7 @@ export default function AgentJoinPage() {
                   />
                   <span>
                     קראתי ואני מאשר/ת את{" "}
-                    <Link href={AGENT_TERMS_URL} target="_blank" className="text-primary underline">
+                    <Link href={AGENT_TERMS_URL} target="_blank" className="text-primary-strong underline">
                       תנאי תוכנית הסוכנים
                     </Link>
                     , לרבות שיעור העמלה ותנאי התשלום.
@@ -175,7 +175,7 @@ export default function AgentJoinPage() {
 
               <p className="text-center text-sm text-text-muted">
                 כבר סוכנים?{" "}
-                <Link href="/agent/login" className="text-primary font-semibold">
+                <Link href="/agent/login" className="text-primary-strong font-semibold">
                   כניסה
                 </Link>
               </p>

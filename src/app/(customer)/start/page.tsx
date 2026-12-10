@@ -281,7 +281,7 @@ function StartPageContent() {
 
               <p className="text-center text-sm text-text-muted">
                 בלחיצה על &apos;המשיכו&apos; מסכימים ל
-                <Link href="/terms" className="text-primary font-semibold">
+                <Link href="/terms" className="text-primary-strong font-semibold">
                   תנאי השימוש
                 </Link>
               </p>
@@ -364,7 +364,7 @@ function StartPageContent() {
                 <button
                   type="button"
                   onClick={() => { setMode("login"); setOtpError(""); setNameError(""); }}
-                  className="text-primary font-bold underline"
+                  className="text-primary-strong font-bold underline"
                 >
                   לחצו כאן
                 </button>{" "}
@@ -376,7 +376,7 @@ function StartPageContent() {
                 <button
                   type="button"
                   onClick={() => { setMode("signup"); setOtpError(""); }}
-                  className="text-primary font-bold underline"
+                  className="text-primary-strong font-bold underline"
                 >
                   הירשמו כאן
                 </button>

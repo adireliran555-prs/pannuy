@@ -85,7 +85,7 @@ export default function DatePickerField({
           className={cn(
             "inline-flex items-center gap-1 rounded-full border-2 text-sm font-semibold transition-colors whitespace-nowrap overflow-hidden",
             value
-              ? "border-primary bg-primary text-white"
+              ? "border-primary bg-primary-strong text-white"
               : "border-border bg-white text-text-main hover:border-primary",
             triggerClassName
           )}

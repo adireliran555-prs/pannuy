@@ -290,14 +290,14 @@ export default function SupplierCalendarPage() {
   const STATUS_STYLES: Record<DayStatus, string> = {
     available: "bg-white hover:bg-primary-light text-text-main",
     blocked: "bg-red-100 text-red-400 cursor-default",
-    confirmed: "bg-primary text-white shadow-md",
+    confirmed: "bg-primary-strong text-white shadow-md",
     pending: "bg-amber-400 text-white",
   };
 
   const STATUS_LEGEND = [
     { color: "bg-white border border-border", label: "פנוי" },
     { color: "bg-red-100", label: "חסום" },
-    { color: "bg-primary", label: "פגישה מאושרת" },
+    { color: "bg-primary-strong", label: "פגישה מאושרת" },
     { color: "bg-amber-400", label: "פגישה ממתינה" },
   ];
 
@@ -389,11 +389,11 @@ export default function SupplierCalendarPage() {
                   type="button"
                   onClick={() => isClickable && handleDayClick(day)}
                   className={cn(
-                    "relative aspect-square flex items-center justify-center text-sm font-semibold rounded-xl transition-all duration-150",
+                    "relative aspect-square flex items-center justify-center text-sm font-semibold rounded-xl transition duration-150",
                     status ? STATUS_STYLES[status] : STATUS_STYLES.available,
                     // Today: emphasized number + a dot marker (no ring), so it's
                     // distinct from the selected day's ring.
-                    isToday && !status && "text-primary font-black",
+                    isToday && !status && "text-primary-strong font-black",
                     // Selected: a clear ring + offset (the only ringed day).
                     isSelected && "ring-2 ring-primary ring-offset-2",
                     !isClickable && "cursor-default"
@@ -401,7 +401,7 @@ export default function SupplierCalendarPage() {
                 >
                   {day}
                   {isToday && (
-                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary" />
+                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary-strong" />
                   )}
                 </button>
               );

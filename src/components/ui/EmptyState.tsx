@@ -25,7 +25,7 @@ export default function EmptyState({
         className
       )}
     >
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-light text-primary text-3xl select-none">
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-light text-primary-strong text-3xl select-none">
         {emoji}
       </div>
       <h3 className="text-lg font-semibold text-text-main">{title}</h3>

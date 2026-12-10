@@ -33,11 +33,11 @@ export default function StepProgress({
             <div className="flex flex-col items-center gap-1.5">
               <div
                 className={cn(
-                  "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300",
+                  "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition duration-300",
                   isDone &&
-                    "bg-primary text-white",
+                    "bg-primary-strong text-white",
                   isActive &&
-                    "bg-primary text-white ring-4 ring-primary/20 scale-110",
+                    "bg-primary-strong text-white ring-4 ring-primary/20 scale-110",
                   isUpcoming && "bg-gray-100 text-text-muted border-2 border-border"
                 )}
               >
@@ -46,9 +46,9 @@ export default function StepProgress({
               <span
                 className={cn(
                   "text-xs font-medium text-center leading-tight max-w-[4.5rem] sm:max-w-none",
-                  isActive && "text-primary",
+                  isActive && "text-primary-strong",
                   isUpcoming && "text-text-muted",
-                  isDone && "text-primary"
+                  isDone && "text-primary-strong"
                 )}
               >
                 {step.label}
@@ -59,8 +59,8 @@ export default function StepProgress({
             {index < steps.length - 1 && (
               <div
                 className={cn(
-                  "flex-1 h-0.5 mx-2 mt-4 self-start transition-all duration-300",
-                  isDone ? "bg-primary" : "bg-border"
+                  "flex-1 h-0.5 mx-2 mt-4 self-start transition duration-300",
+                  isDone ? "bg-primary-strong" : "bg-border"
                 )}
               />
             )}

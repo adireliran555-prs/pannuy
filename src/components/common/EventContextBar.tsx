@@ -118,23 +118,23 @@ export default function EventContextBar() {
     <>
       <div className="sticky top-0 sm:top-16 z-30 bg-surface border-b border-primary/15 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 flex-wrap text-sm">
-          <span className="font-bold text-text-main text-xs uppercase tracking-wide text-primary">
+          <span className="font-bold text-text-main text-xs uppercase tracking-wide text-primary-strong">
             האירוע שלכם
           </span>
           <span className="inline-flex items-center gap-1.5 bg-white border border-border rounded-full px-3 py-1">
-            <CalendarDays className="h-3.5 w-3.5 text-primary" />
+            <CalendarDays className="h-3.5 w-3.5 text-primary-strong" />
             {formatEventDate(ctx.date)}
           </span>
           {ctx.areas.length > 0 && (
             <span className="inline-flex items-center gap-1.5 bg-white border border-border rounded-full px-3 py-1">
-              <MapPin className="h-3.5 w-3.5 text-primary" />
+              <MapPin className="h-3.5 w-3.5 text-primary-strong" />
               {ctx.areas.map((a) => REGION_LABEL[a] ?? a).join(" · ")}
             </span>
           )}
           <button
             type="button"
             onClick={openEdit}
-            className="ms-auto inline-flex items-center gap-1 text-primary font-semibold text-xs hover:underline"
+            className="ms-auto inline-flex items-center gap-1 text-primary-strong font-semibold text-xs hover:underline"
           >
             <Pencil className="h-3.5 w-3.5" />
             ערכו
@@ -167,9 +167,9 @@ export default function EventContextBar() {
                     aria-pressed={draftAreas.includes(id)}
                     onClick={() => toggleArea(id)}
                     className={cn(
-                      "min-h-11 px-3 py-1.5 rounded-full border-2 text-sm font-medium transition-all",
+                      "min-h-11 px-3 py-1.5 rounded-full border-2 text-sm font-medium transition",
                       draftAreas.includes(id)
-                        ? "border-primary bg-primary text-white"
+                        ? "border-primary bg-primary-strong text-white"
                         : "border-border text-text-main"
                     )}
                   >

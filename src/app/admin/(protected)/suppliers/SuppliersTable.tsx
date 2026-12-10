@@ -144,7 +144,7 @@ export default function SuppliersTable({ initialRows }: { initialRows: Row[] }) 
             className={cn(
               "px-3 py-1.5 rounded-full text-xs font-semibold border-2 transition-colors",
               filter === k
-                ? "border-primary bg-primary text-white"
+                ? "border-primary bg-primary-strong text-white"
                 : "border-border bg-white text-text-main hover:border-primary"
             )}
           >
@@ -210,7 +210,7 @@ export default function SuppliersTable({ initialRows }: { initialRows: Row[] }) 
                         <Link
                           href={`/suppliers/${r.slug}`}
                           target="_blank"
-                          className="inline-flex items-center gap-1 text-xs text-primary font-semibold hover:text-primary-dark"
+                          className="inline-flex items-center gap-1 text-xs text-primary-strong font-semibold hover:text-primary-dark"
                         >
                           <ExternalLink className="h-3 w-3" />
                           פרופיל
@@ -218,14 +218,14 @@ export default function SuppliersTable({ initialRows }: { initialRows: Row[] }) 
                         <button
                           onClick={() => impersonate(r.id)}
                           disabled={busyId === r.id}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary disabled:opacity-50"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary-strong disabled:opacity-50"
                         >
                           <LogIn className="h-3 w-3" />
                           צפו כספק
                         </button>
                         <button
                           onClick={() => setExpandedId((id) => (id === r.id ? null : r.id))}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary-strong"
                         >
                           <ChevronDown className={cn("h-3 w-3 transition-transform", expandedId === r.id && "rotate-180")} />
                           ניהול
@@ -315,7 +315,7 @@ function Pill({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition-all",
+        "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition",
         on
           ? greenWhenOn
             ? "bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
@@ -385,7 +385,7 @@ function SupplierDetail({
         <button
           onClick={() => onSaveHighlights(text.split("\n"))}
           disabled={busy || !dirty}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold border-2 border-primary bg-primary text-white hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold border-2 border-primary bg-primary-strong text-white hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Save className="h-4 w-4" />
           שמירה

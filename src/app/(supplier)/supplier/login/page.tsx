@@ -175,7 +175,7 @@ export default function SupplierLoginPage() {
 
               <p className="text-center text-sm text-text-muted">
                 עדיין לא נרשמתם?{" "}
-                <Link href="/supplier/join" className="text-primary font-semibold">
+                <Link href="/supplier/join" className="text-primary-strong font-semibold">
                   הצטרפו ל־{BRAND_NAME}
                 </Link>
               </p>
@@ -249,7 +249,7 @@ export default function SupplierLoginPage() {
 
         <p className="text-center text-xs text-text-muted mt-6">
           לקוחות?{" "}
-          <Link href="/start" className="text-primary font-semibold">
+          <Link href="/start" className="text-primary-strong font-semibold">
             כניסה ללקוחות
           </Link>
         </p>

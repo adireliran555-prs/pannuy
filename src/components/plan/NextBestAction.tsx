@@ -40,7 +40,7 @@ export default function NextBestAction({ items }: NextBestActionProps) {
 
   return (
     <div className="rounded-2xl border border-primary/30 bg-gradient-to-br from-primary-light to-accent-warm p-6 shadow-[var(--shadow-card)]">
-      <p className="text-xs font-black uppercase tracking-widest text-primary">
+      <p className="text-xs font-black uppercase tracking-widest text-primary-strong">
         הצעד הבא שלכם
       </p>
       <p className="mt-2 text-xl font-black text-text-main">

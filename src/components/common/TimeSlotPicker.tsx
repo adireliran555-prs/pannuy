@@ -33,10 +33,10 @@ export default function TimeSlotPicker({
             type="button"
             onClick={() => onSlotSelect(slot)}
             className={cn(
-              "py-2.5 px-3 rounded-xl text-sm font-semibold border-2 transition-all duration-150",
+              "py-2.5 px-3 rounded-xl text-sm font-semibold border-2 transition duration-150",
               "focus:outline-none focus:ring-2 focus:ring-primary/30",
               isSelected
-                ? "bg-primary text-white border-primary shadow-md scale-105"
+                ? "bg-primary-strong text-white border-primary shadow-md scale-105"
                 : "bg-white text-text-main border-border hover:border-primary/50 hover:bg-primary-light/30"
             )}
             dir="ltr"

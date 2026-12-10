@@ -14,13 +14,13 @@ export default function NotFound() {
       <div className="flex gap-3">
         <Link
           href="/search"
-          className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-base font-semibold text-white shadow-[var(--shadow-card)] hover:bg-primary-dark transition-colors"
+          className="inline-flex items-center justify-center rounded-full bg-primary-strong px-6 py-3 text-base font-semibold text-white shadow-[var(--shadow-card)] hover:bg-primary-dark transition-colors"
         >
           חפשו ספקים
         </Link>
         <Link
           href="/"
-          className="inline-flex items-center justify-center rounded-full border border-primary/40 bg-white px-6 py-3 text-base font-semibold text-primary hover:bg-primary-light transition-colors"
+          className="inline-flex items-center justify-center rounded-full border border-primary/40 bg-white px-6 py-3 text-base font-semibold text-primary-strong hover:bg-primary-light transition-colors"
         >
           לדף הבית
         </Link>

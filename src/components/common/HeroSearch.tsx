@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Search } from "lucide-react";
 import Button from "@/components/ui/Button";
 import DatePickerField from "@/components/ui/DatePickerField";
 import FormSelect from "@/components/ui/FormSelect";
@@ -26,8 +27,8 @@ export default function HeroSearch() {
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-xl border border-border p-5 sm:p-6 max-w-md mx-auto w-full text-start">
-      <div className="space-y-5">
+    <div className="w-full rounded-3xl border border-border bg-white p-5 text-start shadow-[var(--shadow-card-hover)] sm:p-6">
+      <div className="space-y-4">
         {/* Event type — dropdown */}
         <FormSelect
           label="סוג האירוע"
@@ -57,8 +58,15 @@ export default function HeroSearch() {
           placeholder="בחרו אזור אחד או יותר"
         />
 
-        <Button type="button" onClick={submit} fullWidth size="lg" className="mt-2">
-          מצאו ספקים 🔍
+        <Button
+          type="button"
+          onClick={submit}
+          fullWidth
+          size="lg"
+          className="mt-2"
+          leftIcon={<Search className="h-[18px] w-[18px]" />}
+        >
+          מצאו ספקים פנויים
         </Button>
       </div>
     </div>

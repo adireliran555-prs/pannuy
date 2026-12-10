@@ -19,12 +19,12 @@ export default function TermsPage() {
           אדיר הלפון (עוסק בהליכי רישום); ניתן לפנות אלינו בכתובת{" "}
           <a
             href={`mailto:${SUPPORT_EMAIL}`}
-            className="text-primary font-semibold hover:underline"
+            className="text-primary-strong font-semibold hover:underline"
           >
             {SUPPORT_EMAIL}
           </a>{" "}
           או בטלפון{" "}
-          <a href="tel:+972508263639" dir="ltr" className="text-primary font-semibold hover:underline">
+          <a href="tel:+972508263639" dir="ltr" className="text-primary-strong font-semibold hover:underline">
             050-8263639
           </a>
           .
@@ -83,7 +83,7 @@ export default function TermsPage() {
         <h2 className="text-xl font-bold">6. פרטיות</h2>
         <p>
           השימוש במידע האישי כפוף ל־{" "}
-          <Link href="/privacy" className="text-primary font-semibold hover:underline">
+          <Link href="/privacy" className="text-primary-strong font-semibold hover:underline">
             מדיניות הפרטיות
           </Link>
           .
@@ -147,7 +147,7 @@ export default function TermsPage() {
         ליצירת קשר:{" "}
         <a
           href={`mailto:${SUPPORT_EMAIL}`}
-          className="text-primary font-semibold hover:underline"
+          className="text-primary-strong font-semibold hover:underline"
         >
           {SUPPORT_EMAIL}
         </a>

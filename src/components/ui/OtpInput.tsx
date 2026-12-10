@@ -97,7 +97,7 @@ export default function OtpInput({
             onFocus={(e) => e.target.select()}
             className={cn(
               "w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold rounded-xl border-2",
-              "transition-all duration-200 outline-none",
+              "transition duration-200 outline-none",
               "bg-white text-text-main",
               digit
                 ? "border-primary bg-primary-light/30"

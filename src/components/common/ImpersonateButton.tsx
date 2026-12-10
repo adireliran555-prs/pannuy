@@ -26,7 +26,7 @@ export default function ImpersonateButton({
     <button
       onClick={onClick}
       disabled={busy}
-      className="inline-flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary disabled:opacity-50"
+      className="inline-flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary-strong disabled:opacity-50"
     >
       <LogIn className="h-3 w-3" />
       {label}

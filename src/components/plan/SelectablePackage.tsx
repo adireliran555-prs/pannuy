@@ -42,7 +42,7 @@ export default function SelectablePackage({
         <span
           className={cn(
             "mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2",
-            selected ? "border-primary bg-primary" : "border-border bg-white"
+            selected ? "border-primary bg-primary-strong" : "border-border bg-white"
           )}
         >
           {selected && <span className="h-2 w-2 rounded-full bg-white" />}
@@ -63,7 +63,7 @@ export default function SelectablePackage({
           <div className="flex items-baseline gap-2">
             <span
               dir="ltr"
-              className={cn("font-black", overBudget ? "text-warning" : "text-primary")}
+              className={cn("font-black", overBudget ? "text-warning" : "text-primary-strong")}
             >
               {formatPrice(pkg.price)}
             </span>
@@ -82,7 +82,7 @@ export default function SelectablePackage({
                   key={idx}
                   className="flex items-center gap-1.5 text-sm text-text-main"
                 >
-                  <Check className="h-3.5 w-3.5 flex-shrink-0 text-primary" />
+                  <Check className="h-3.5 w-3.5 flex-shrink-0 text-primary-strong" />
                   <span className="truncate">{line}</span>
                 </li>
               ))}

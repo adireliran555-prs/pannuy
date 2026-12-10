@@ -196,7 +196,7 @@ export default function SupplierFinancesPage() {
               key={id}
               onClick={() => setTab(id)}
               className={cn(
-                "flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold transition-all",
+                "flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold transition",
                 tab === id ? "bg-white text-text-main shadow-sm" : "text-text-muted hover:text-text-main"
               )}
             >
@@ -219,7 +219,7 @@ export default function SupplierFinancesPage() {
         ) : (
         <>
         {/* Withdrawable balance card */}
-        <div className="bg-primary text-white rounded-2xl p-6 space-y-4 shadow-md">
+        <div className="bg-primary-strong text-white rounded-2xl p-6 space-y-4 shadow-md">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="space-y-1">
               <p className="text-sm font-medium text-white/80">יתרה למשיכה</p>
@@ -239,7 +239,7 @@ export default function SupplierFinancesPage() {
               size="sm"
               isLoading={payoutSubmitting}
               disabled={isLoading || payoutDisabled}
-              className="bg-white text-primary border-white hover:bg-white/90 shrink-0"
+              className="bg-white text-primary-strong border-white hover:bg-white/90 shrink-0"
               onClick={submitPayout}
             >
               משכו {formatILS(withdrawableBalance)}

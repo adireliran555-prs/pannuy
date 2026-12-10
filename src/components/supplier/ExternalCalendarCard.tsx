@@ -172,7 +172,7 @@ export default function ExternalCalendarCard({
               className={cn(
                 "rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors",
                 provider === p
-                  ? "border-primary bg-primary/5 text-primary"
+                  ? "border-primary bg-primary/5 text-primary-strong"
                   : "border-border text-text-muted hover:bg-gray-50"
               )}
             >

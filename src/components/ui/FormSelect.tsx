@@ -124,7 +124,7 @@ export default function FormSelect({
                 )}
               >
                 <span className="font-medium text-text-main">{opt.label}</span>
-                {isSelected && <Check className="h-4 w-4 text-primary flex-shrink-0" />}
+                {isSelected && <Check className="h-4 w-4 text-primary-strong flex-shrink-0" />}
               </button>
             );
           })}

@@ -44,7 +44,7 @@ const STATUS_COLOR: Record<string, string> = {
   AWAITING_REPLY: "bg-amber-50 text-amber-700 border-amber-200",
   CONNECTED: "bg-green-50 text-green-700 border-green-200",
   NO_ANSWER: "bg-red-50 text-red-700 border-red-200",
-  CONVERTED: "bg-primary/10 text-primary border-primary/20",
+  CONVERTED: "bg-primary/10 text-primary-strong border-primary/20",
   LOST: "bg-gray-100 text-gray-500 border-gray-200",
 };
 
@@ -115,7 +115,7 @@ export default function ReferralsTable({ initialRows }: { initialRows: Row[] }) 
                 {r.customerPhone && (
                   <a
                     href={`tel:${r.customerPhone}`}
-                    className="inline-flex items-center gap-1 text-xs text-primary mt-0.5"
+                    className="inline-flex items-center gap-1 text-xs text-primary-strong mt-0.5"
                   >
                     <Phone className="h-3 w-3" />
                     {r.customerPhone}
@@ -128,7 +128,7 @@ export default function ReferralsTable({ initialRows }: { initialRows: Row[] }) 
                     href={`/suppliers/${r.supplierSlug}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-text-main hover:text-primary"
+                    className="inline-flex items-center gap-1 text-text-main hover:text-primary-strong"
                   >
                     {r.supplierName}
                     <ExternalLink className="h-3 w-3 opacity-50" />
@@ -172,7 +172,7 @@ export default function ReferralsTable({ initialRows }: { initialRows: Row[] }) 
               <td className="px-4 py-3 whitespace-nowrap">
                 <Link
                   href={`/admin/evidence?customerId=${r.customerId}&supplierId=${r.supplierId}`}
-                  className="inline-flex items-center gap-1 text-primary text-xs font-semibold hover:underline"
+                  className="inline-flex items-center gap-1 text-primary-strong text-xs font-semibold hover:underline"
                 >
                   <FileSearch className="h-3.5 w-3.5" />
                   ציר זמן

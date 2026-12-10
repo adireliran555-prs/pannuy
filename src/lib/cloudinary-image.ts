@@ -17,6 +17,7 @@ export function cld(url: string | undefined | null, transform: string): string {
 
 // Common presets, sized for their surface.
 export const CLD_CARD = "w_640,h_427,c_fill,f_auto,q_auto";
+export const CLD_CARD_TALL = "w_640,h_800,c_fill,g_auto,f_auto,q_auto";
 export const CLD_COVER = "w_1600,h_900,c_fill,f_auto,q_auto";
 export const CLD_AVATAR = "w_256,h_256,c_fill,f_auto,q_auto";
 export const CLD_THUMB = "w_120,h_120,c_fill,f_auto,q_auto";

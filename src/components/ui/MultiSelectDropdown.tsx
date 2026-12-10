@@ -136,7 +136,7 @@ export default function MultiSelectDropdown({
                 )}
               >
                 <span className="font-medium text-text-main">{opt.label}</span>
-                {selected && <Check className="h-4 w-4 text-primary flex-shrink-0" />}
+                {selected && <Check className="h-4 w-4 text-primary-strong flex-shrink-0" />}
               </button>
             );
           })}

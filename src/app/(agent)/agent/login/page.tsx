@@ -175,7 +175,7 @@ export default function AgentLoginPage() {
 
               <p className="text-center text-sm text-text-muted">
                 עדיין לא נרשמתם?{" "}
-                <Link href="/agent/join" className="text-primary font-semibold">
+                <Link href="/agent/join" className="text-primary-strong font-semibold">
                   הצטרפו ל־{BRAND_NAME}
                 </Link>
               </p>
@@ -249,7 +249,7 @@ export default function AgentLoginPage() {
 
         <p className="text-center text-xs text-text-muted mt-6">
           ספקים?{" "}
-          <Link href="/supplier/login" className="text-primary font-semibold">
+          <Link href="/supplier/login" className="text-primary-strong font-semibold">
             כניסה לפאנל הספקים
           </Link>
         </p>

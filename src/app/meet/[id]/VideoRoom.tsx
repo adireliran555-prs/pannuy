@@ -70,7 +70,7 @@ export default function VideoRoom({ roomName, displayName, backHref, title, subt
       <header className="flex items-center justify-between gap-3 px-4 py-3 bg-neutral-900 border-b border-neutral-800">
         <div className="min-w-0">
           <h1 className="font-bold text-base truncate flex items-center gap-2">
-            <Video className="h-4 w-4 text-primary" />
+            <Video className="h-4 w-4 text-primary-strong" />
             {title}
           </h1>
           <p className="text-xs text-neutral-400 truncate">{subtitle}</p>

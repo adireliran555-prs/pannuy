@@ -80,7 +80,7 @@ export default function AgentDashboardPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <TopEventsLogo href="/" size="sm" />
-            <span className="text-xs font-bold text-text-muted bg-primary-light text-primary px-2 py-1 rounded-full">סוכנים</span>
+            <span className="text-xs font-bold text-text-muted bg-primary-light text-primary-strong px-2 py-1 rounded-full">סוכנים</span>
           </div>
           <button onClick={logout} className="flex items-center gap-1 text-sm text-text-muted hover:text-text-main">
             <LogOut size={16} /> יציאה

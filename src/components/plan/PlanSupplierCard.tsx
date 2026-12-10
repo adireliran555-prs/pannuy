@@ -93,7 +93,7 @@ export default function ProfilePlanPicker({
     <>
       <div className="space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <Sparkles className="h-5 w-5 flex-shrink-0 text-primary" />
+          <Sparkles className="h-5 w-5 flex-shrink-0 text-primary-strong" />
           <h2
             className={cn(
               "font-black text-text-main",

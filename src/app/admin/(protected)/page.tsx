@@ -159,7 +159,7 @@ export default function AdminDashboard() {
                 key={key}
                 onClick={() => setTf(key)}
                 className={cn(
-                  "px-4 py-1.5 rounded-xl text-sm font-semibold transition-all",
+                  "px-4 py-1.5 rounded-xl text-sm font-semibold transition",
                   tf === key ? "bg-white shadow-sm text-text-main" : "text-text-muted"
                 )}
               >

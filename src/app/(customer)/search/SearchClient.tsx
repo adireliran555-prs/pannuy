@@ -202,7 +202,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
               className={cn(
                 "flex items-center gap-1.5 px-4 py-2 rounded-full border-2 text-sm font-semibold whitespace-nowrap mb-3 transition-colors",
                 selectedCategory === id
-                  ? "border-primary bg-primary text-white"
+                  ? "border-primary bg-primary-strong text-white"
                   : "border-border text-text-main hover:border-primary"
               )}
             >
@@ -224,7 +224,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
               <SlidersHorizontal className="h-4 w-4" />
               פילטרים
               {activeFilterCount > 0 && (
-                <span className="bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                <span className="bg-primary-strong text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
                   {activeFilterCount}
                 </span>
               )}
@@ -251,7 +251,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
                 className={cn(
                   "flex items-center gap-2 px-4 py-2.5 rounded-full border-2 text-sm font-semibold transition-colors whitespace-nowrap max-w-[220px]",
                   locationDisplay
-                    ? "border-primary bg-primary text-white"
+                    ? "border-primary bg-primary-strong text-white"
                     : "border-border text-text-main hover:border-primary"
                 )}
               >
@@ -278,9 +278,9 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
                             prev.includes(id) ? prev.filter((a) => a !== id) : [...prev, id]
                           )}
                           className={cn(
-                            "relative flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl border-2 text-xs font-semibold transition-all",
+                            "relative flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl border-2 text-xs font-semibold transition",
                             selected
-                              ? "border-primary bg-primary text-white"
+                              ? "border-primary bg-primary-strong text-white"
                               : "border-border bg-white text-text-main hover:border-primary/50"
                           )}
                         >
@@ -298,7 +298,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
                   {selectedAreas.length > 0 && (
                     <button
                       onClick={() => { setSelectedAreas([]); setShowAreaDropdown(false); }}
-                      className="mt-2 w-full text-xs text-text-muted hover:text-primary transition-colors text-center"
+                      className="mt-2 w-full text-xs text-text-muted hover:text-primary-strong transition-colors text-center"
                     >
                       נקו בחירה
                     </button>
@@ -324,7 +324,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
                 className={cn(
                   "flex items-center gap-2 px-4 py-2.5 rounded-full border-2 text-sm font-semibold transition-colors whitespace-nowrap",
                   filters.priceMax > 0
-                    ? "border-primary bg-primary text-white"
+                    ? "border-primary bg-primary-strong text-white"
                     : "border-border text-text-main hover:border-primary"
                 )}
               >
@@ -370,7 +370,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
                       className={cn(
                         "block w-full text-start px-4 py-3 text-sm transition-colors",
                         filters.sortBy === key
-                          ? "bg-primary-light text-primary font-semibold"
+                          ? "bg-primary-light text-primary-strong font-semibold"
                           : "hover:bg-gray-50 text-text-main"
                       )}
                       onClick={() => { setFilters((f) => ({ ...f, sortBy: key })); setShowSortDropdown(false); }}
@@ -398,7 +398,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
               <Link
                 key={slug}
                 href={`/suppliers/${slug}`}
-                className="flex-shrink-0 text-xs font-medium text-primary bg-primary-light border border-primary/20 px-3 py-1.5 rounded-full hover:bg-primary hover:text-white transition-colors"
+                className="flex-shrink-0 text-xs font-medium text-primary-strong bg-primary-light border border-primary/20 px-3 py-1.5 rounded-full hover:bg-primary-strong hover:text-white transition-colors"
               >
                 {name}
               </Link>
@@ -532,7 +532,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
                     className={cn(
                       "flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl border-2 text-xs font-semibold transition-colors min-h-11",
                       selectedAreas.includes(id)
-                        ? "border-primary bg-primary text-white"
+                        ? "border-primary bg-primary-strong text-white"
                         : "border-border text-text-main"
                     )}
                   >
@@ -554,7 +554,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
                     className={cn(
                       "py-2 px-3 rounded-xl border-2 text-sm font-medium transition-colors",
                       filters.priceMax === price
-                        ? "border-primary bg-primary text-white"
+                        ? "border-primary bg-primary-strong text-white"
                         : "border-border text-text-main"
                     )}
                   >
@@ -575,7 +575,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
                     className={cn(
                       "py-2 px-2 rounded-xl border-2 text-xs font-semibold transition-colors",
                       filters.sortBy === key
-                        ? "border-primary bg-primary text-white"
+                        ? "border-primary bg-primary-strong text-white"
                         : "border-border text-text-main"
                     )}
                   >

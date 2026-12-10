@@ -146,12 +146,12 @@ export default function CalendarPicker({
               disabled={blocked}
               onClick={() => onDaySelect(new Date(viewYear, viewMonth, day))}
               className={cn(
-                "relative w-full aspect-square flex items-center justify-center text-sm rounded-full transition-all duration-150",
+                "relative w-full aspect-square flex items-center justify-center text-sm rounded-full transition duration-150",
                 !blocked &&
                   !selected &&
                   "hover:bg-primary-light hover:text-primary-dark calendar-day-available",
                 selected &&
-                  "bg-primary text-white font-bold shadow-md calendar-day-selected",
+                  "bg-primary-strong text-white font-bold shadow-md calendar-day-selected",
                 blocked &&
                   "text-gray-300 cursor-not-allowed calendar-day-blocked",
                 todayDay && !selected && "calendar-day-today font-semibold",

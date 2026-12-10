@@ -90,7 +90,7 @@ export default function AgentsTable({ initialRows }: { initialRows: Row[] }) {
                     <button
                       disabled={busyId === r.id}
                       onClick={() => patch(r.id, { markPaid: true })}
-                      className="text-xs font-semibold text-white bg-primary px-3 py-1.5 rounded-lg disabled:opacity-50"
+                      className="text-xs font-semibold text-white bg-primary-strong px-3 py-1.5 rounded-lg disabled:opacity-50"
                     >
                       סמן כשולם
                     </button>

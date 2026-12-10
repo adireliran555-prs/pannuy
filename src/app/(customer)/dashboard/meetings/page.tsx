@@ -144,7 +144,7 @@ export default function MeetingsPage() {
               key={id}
               onClick={() => setActiveTab(id)}
               className={cn(
-                "flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold transition-all duration-200",
+                "flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold transition duration-200",
                 activeTab === id
                   ? "bg-white text-text-main shadow-sm"
                   : "text-text-muted hover:text-text-main"
@@ -156,7 +156,7 @@ export default function MeetingsPage() {
                   className={cn(
                     "text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold",
                     activeTab === id
-                      ? "bg-primary text-white"
+                      ? "bg-primary-strong text-white"
                       : "bg-gray-200 text-text-muted"
                   )}
                 >
@@ -220,7 +220,7 @@ export default function MeetingsPage() {
               return (
                 <div
                   key={meeting.id}
-                  className="bg-white rounded-2xl border border-border p-5 transition-all hover:shadow-md"
+                  className="bg-white rounded-2xl border border-border p-5 transition hover:shadow-md"
                 >
                   <div className="flex items-start gap-4">
                     <Link
@@ -237,7 +237,7 @@ export default function MeetingsPage() {
 
                           />
                         ) : (
-                          <span className="w-full h-full flex items-center justify-center text-primary font-black text-xl">
+                          <span className="w-full h-full flex items-center justify-center text-primary-strong font-black text-xl">
                             {meeting.supplier.name?.charAt(0) ?? "?"}
                           </span>
                         )}
@@ -248,7 +248,7 @@ export default function MeetingsPage() {
                       <div className="flex items-start justify-between gap-2 flex-wrap">
                         <Link
                           href={`/suppliers/${meeting.supplier.slug}`}
-                          className="font-bold text-text-main hover:text-primary transition-colors"
+                          className="font-bold text-text-main hover:text-primary-strong transition-colors"
                         >
                           {meeting.supplier.name}
                         </Link>
@@ -354,7 +354,7 @@ export default function MeetingsPage() {
               רוצים להוסיף ספק?{" "}
               <Link
                 href="/search"
-                className="font-semibold text-primary hover:text-primary-dark"
+                className="font-semibold text-primary-strong hover:text-primary-dark"
               >
                 גלו ספקים פנויים
               </Link>

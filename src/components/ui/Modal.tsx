@@ -33,15 +33,12 @@ export default function Modal({
   return (
     <Dialog.Root open={open} onOpenChange={(v) => !v && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="overlay-anim fixed inset-0 z-50 bg-ink/55" />
         <Dialog.Content
           className={cn(
-            "fixed z-50 bg-white shadow-2xl",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out",
-            "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-            "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+            "dialog-anim fixed z-50 bg-white shadow-[var(--shadow-sheet)] sm:shadow-[var(--shadow-dropdown)]",
             // Mobile: bottom sheet full width
-            "inset-x-0 bottom-0 rounded-t-3xl",
+            "inset-x-0 bottom-0 rounded-t-3xl pb-[env(safe-area-inset-bottom)]",
             // Desktop: centered (reset inset-x from mobile — right-0 + left-1/2 breaks centering)
             "sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl",
             sizes[size],
@@ -51,13 +48,13 @@ export default function Modal({
         >
           {/* Drag handle on mobile */}
           <div className="flex justify-center pt-3 pb-1 sm:hidden">
-            <div className="h-1 w-10 rounded-full bg-gray-300" />
+            <div className="h-1 w-10 rounded-full bg-border-strong" />
           </div>
 
           {(title || description) && (
             <div className="px-6 pt-4 pb-2 border-b border-border">
               {title && (
-                <Dialog.Title className="text-lg font-bold text-text-main">
+                <Dialog.Title className="font-display text-xl font-bold text-text-main">
                   {title}
                 </Dialog.Title>
               )}
@@ -70,7 +67,7 @@ export default function Modal({
           )}
 
           <Dialog.Close
-            className="absolute top-4 start-4 p-1.5 rounded-full hover:bg-gray-100 transition-colors text-text-muted"
+            className="absolute top-3 start-3 flex h-10 w-10 items-center justify-center rounded-full text-text-muted hover:bg-primary-wash hover:text-text-main"
             aria-label="סגירה"
           >
             <X className="h-5 w-5" />

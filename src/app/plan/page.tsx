@@ -499,7 +499,7 @@ function ScheduleMeetings({
                       className="object-cover"
                     />
                   ) : (
-                    <span className="flex h-full w-full items-center justify-center text-lg font-black text-primary">
+                    <span className="flex h-full w-full items-center justify-center text-lg font-black text-primary-strong">
                       {supplier.name.charAt(0)}
                     </span>
                   )}

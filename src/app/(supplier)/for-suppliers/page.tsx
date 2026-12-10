@@ -52,20 +52,20 @@ export default function ForSuppliersPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-gray-900/60 via-transparent to-gray-900/30" />
 
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-          <span className="inline-block bg-primary/20 border border-primary/40 text-primary font-bold text-sm px-4 py-1.5 rounded-full mb-6">
+          <span className="inline-block bg-primary/20 border border-primary/40 text-primary-strong font-bold text-sm px-4 py-1.5 rounded-full mb-6">
             לספקי אירועים
           </span>
           <h1 className="text-4xl sm:text-6xl font-black text-white leading-tight mb-4">
             הציגו את האמנות שלכם
             <br />
-            <span className="text-primary">לאלפי לקוחות</span>
+            <span className="text-primary-strong">לאלפי לקוחות</span>
           </h1>
           <p className="text-lg text-white/80 mb-8 max-w-xl mx-auto leading-relaxed">
             הצטרפו ל־{BRAND_NAME} — הפלטפורמה לספקי האירועים מהטופ של ישראל. קבלו לידים איכותיים ונהלו פגישות בקלות.
           </p>
           <Link
             href="/supplier/join"
-            className="inline-flex items-center gap-2 bg-primary text-white font-bold text-lg px-10 py-5 rounded-full shadow-2xl hover:shadow-primary/30 hover:bg-primary-dark transition-all duration-200 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 bg-primary-strong text-white font-bold text-lg px-10 py-5 rounded-full shadow-2xl hover:shadow-primary/30 hover:bg-primary-dark transition duration-200 hover:-translate-y-0.5"
           >
             הצטרפו עכשיו
             <ChevronLeft className="h-5 w-5" />
@@ -97,7 +97,7 @@ export default function ForSuppliersPage() {
             },
           ].map(({ icon: Icon, label, sub }) => (
             <div key={label} className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-2xl bg-primary-light flex items-center justify-center text-primary mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-primary-light flex items-center justify-center text-primary-strong mb-3">
                 <Icon className="h-6 w-6" />
               </div>
               <div className="font-bold text-text-main">{label}</div>
@@ -142,7 +142,7 @@ export default function ForSuppliersPage() {
             ].map(({ icon: Icon, title, desc, color }) => (
               <div
                 key={title}
-                className="bg-white rounded-2xl border border-border p-6 hover:shadow-lg transition-all duration-200"
+                className="bg-white rounded-2xl border border-border p-6 hover:shadow-lg transition duration-200"
               >
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 ${color}`}>
                   <Icon className="h-6 w-6" />
@@ -189,13 +189,13 @@ export default function ForSuppliersPage() {
                 key={step}
                 className="flex items-start gap-6 p-6 bg-surface rounded-2xl border border-border"
               >
-                <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-white font-black text-lg flex-shrink-0">
+                <div className="w-14 h-14 rounded-2xl bg-primary-strong flex items-center justify-center text-white font-black text-lg flex-shrink-0">
                   {step}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-bold text-text-main text-lg">{title}</h3>
-                    <span className="text-xs font-bold text-primary bg-primary-light px-2.5 py-1 rounded-full whitespace-nowrap">
+                    <span className="text-xs font-bold text-primary-strong bg-primary-light px-2.5 py-1 rounded-full whitespace-nowrap">
                       {time}
                     </span>
                   </div>
@@ -235,7 +235,7 @@ export default function ForSuppliersPage() {
                 key={title}
                 className="bg-white rounded-2xl border border-border p-6 space-y-3"
               >
-                <div className="w-11 h-11 rounded-2xl bg-primary-light flex items-center justify-center text-primary">
+                <div className="w-11 h-11 rounded-2xl bg-primary-light flex items-center justify-center text-primary-strong">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="font-bold text-text-main text-lg">{title}</h3>
@@ -282,7 +282,7 @@ export default function ForSuppliersPage() {
           </p>
           <Link
             href="/supplier/join"
-            className="inline-flex items-center gap-2 bg-primary text-white font-bold text-xl px-12 py-5 rounded-full shadow-xl hover:shadow-2xl hover:bg-primary-dark transition-all duration-200 hover:-translate-y-1"
+            className="inline-flex items-center gap-2 bg-primary-strong text-white font-bold text-xl px-12 py-5 rounded-full shadow-xl hover:shadow-2xl hover:bg-primary-dark transition duration-200 hover:-translate-y-1"
           >
             הצטרפו עכשיו
             <ChevronLeft className="h-5 w-5" />

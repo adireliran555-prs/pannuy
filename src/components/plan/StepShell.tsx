@@ -46,7 +46,7 @@ export default function StepShell({
         <TopEventsLogo href="/" size="sm" />
         <div className="h-1.5 rounded-full bg-border">
           <div
-            className="h-full rounded-full bg-primary transition-[width] duration-500"
+            className="h-full rounded-full bg-primary-strong transition-[width] duration-500"
             style={{ width: `${pct}%` }}
           />
         </div>

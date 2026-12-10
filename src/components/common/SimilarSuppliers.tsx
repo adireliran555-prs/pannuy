@@ -23,12 +23,12 @@ export default function SimilarSuppliers({ currentSupplierId, category }: Simila
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <p className="text-xs font-bold text-primary uppercase tracking-widest mb-1">אולי יעניין אתכם גם</p>
+            <p className="text-xs font-bold text-primary-strong uppercase tracking-widest mb-1">אולי יעניין אתכם גם</p>
             <h2 className="text-xl font-black text-text-main">ספקים דומים</h2>
           </div>
           <Link
             href="/search"
-            className="text-sm font-semibold text-primary hover:text-primary-dark flex items-center gap-1 transition-colors"
+            className="text-sm font-semibold text-primary-strong hover:text-primary-dark flex items-center gap-1 transition-colors"
           >
             ראו הכל
             <ArrowLeft className="h-4 w-4" />

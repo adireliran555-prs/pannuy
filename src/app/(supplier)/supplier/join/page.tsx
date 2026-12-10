@@ -481,7 +481,7 @@ export default function SupplierJoinPage() {
                 />
                 <p className="text-xs text-text-muted">
                   בלחיצה על ״המשיכו״ יוצג{" "}
-                  <Link href={SUPPLIER_AGREEMENT_URL} target="_blank" className="text-primary underline">
+                  <Link href={SUPPLIER_AGREEMENT_URL} target="_blank" className="text-primary-strong underline">
                     הסכם ההתקשרות עם ספקים
                   </Link>{" "}
                   — כולל טבלת העמלות והפיצויים המוסכמים — לאישור לפני סיום ההרשמה.
@@ -553,9 +553,9 @@ export default function SupplierJoinPage() {
                         type="button"
                         onClick={() => setSelectedCategory(id)}
                         className={cn(
-                          "flex items-center gap-2 p-3 rounded-xl border-2 text-start text-sm font-semibold transition-all",
+                          "flex items-center gap-2 p-3 rounded-xl border-2 text-start text-sm font-semibold transition",
                           selectedCategory === id
-                            ? "border-primary bg-primary text-white"
+                            ? "border-primary bg-primary-strong text-white"
                             : "border-border text-text-main hover:border-primary/40"
                         )}
                       >
@@ -601,9 +601,9 @@ export default function SupplierJoinPage() {
                         type="button"
                         onClick={() => toggleArea(area)}
                         className={cn(
-                          "flex items-center gap-1.5 px-3 py-2 rounded-full border-2 text-sm font-medium transition-all",
+                          "flex items-center gap-1.5 px-3 py-2 rounded-full border-2 text-sm font-medium transition",
                           selectedAreas.includes(area)
-                            ? "border-primary bg-primary text-white"
+                            ? "border-primary bg-primary-strong text-white"
                             : "border-border text-text-main hover:border-primary/40"
                         )}
                       >
@@ -701,7 +701,7 @@ export default function SupplierJoinPage() {
                     (uploading || photos.length >= 20) && "opacity-60 pointer-events-none"
                   )}
                 >
-                  <Upload className="h-6 w-6 text-primary" />
+                  <Upload className="h-6 w-6 text-primary-strong" />
                   <span className="text-sm font-semibold text-text-main">
                     {uploading ? "מעלה…" : "העלו תמונות מהמכשיר"}
                   </span>
@@ -817,7 +817,7 @@ export default function SupplierJoinPage() {
 
               <button
                 onClick={() => setStep(4)}
-                className="w-full text-center text-sm text-text-muted hover:text-primary transition-colors"
+                className="w-full text-center text-sm text-text-muted hover:text-primary-strong transition-colors"
               >
                 דלגו לעת עתה
               </button>
@@ -928,7 +928,7 @@ export default function SupplierJoinPage() {
                         <button
                           type="button"
                           onClick={() => addInclude(pkg.id)}
-                          className="grid place-items-center h-12 w-12 shrink-0 bg-primary-light text-primary rounded-xl hover:bg-primary hover:text-white transition-colors"
+                          className="grid place-items-center h-12 w-12 shrink-0 bg-primary-light text-primary-strong rounded-xl hover:bg-primary-strong hover:text-white transition-colors"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -941,7 +941,7 @@ export default function SupplierJoinPage() {
                   <button
                     type="button"
                     onClick={addPackage}
-                    className="w-full flex items-center justify-center gap-2 py-4 border-2 border-dashed border-border rounded-2xl text-text-muted hover:border-primary hover:text-primary transition-colors font-medium text-sm"
+                    className="w-full flex items-center justify-center gap-2 py-4 border-2 border-dashed border-border rounded-2xl text-text-muted hover:border-primary hover:text-primary-strong transition-colors font-medium text-sm"
                   >
                     <Plus className="h-4 w-4" />
                     הוסיפו חבילה

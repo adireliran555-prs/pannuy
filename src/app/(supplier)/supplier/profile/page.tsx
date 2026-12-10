@@ -536,7 +536,7 @@ export default function SupplierProfilePage() {
         {/* Landing import — first step in profile setup (מידע כללי) */}
         <div className="p-5 bg-primary-light/50 border-2 border-primary/30 rounded-2xl space-y-3">
           <div>
-            <span className="inline-block text-xs font-bold text-primary mb-1">מידע כללי</span>
+            <span className="inline-block text-xs font-bold text-primary-strong mb-1">מידע כללי</span>
             <p className="text-base font-black text-text-main">ייבוא מדף נחיתה או אתר</p>
             <p className="text-sm text-text-muted mt-1">
               הדביקו קישור ונמלא אוטומטית שם, תיאור, מחירים, תמונות וחבילות.
@@ -592,7 +592,7 @@ export default function SupplierProfilePage() {
               key={id}
               onClick={() => setActiveTab(id)}
               className={cn(
-                "flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold transition-all duration-200",
+                "flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold transition duration-200",
                 activeTab === id
                   ? "bg-white text-text-main shadow-sm"
                   : "text-text-muted hover:text-text-main"
@@ -638,10 +638,10 @@ export default function SupplierProfilePage() {
                     type="button"
                     onClick={() => toggleArea(area)}
                     className={cn(
-                      "flex items-center gap-1.5 px-3 py-2 rounded-full border-2 text-sm font-medium transition-all",
+                      "flex items-center gap-1.5 px-3 py-2 rounded-full border-2 text-sm font-medium transition",
                       area === ALL_COUNTRY && "font-bold",
                       selectedAreas.includes(area)
-                        ? "border-primary bg-primary text-white"
+                        ? "border-primary bg-primary-strong text-white"
                         : "border-border text-text-main hover:border-primary/40"
                     )}
                   >
@@ -724,7 +724,7 @@ export default function SupplierProfilePage() {
                   (uploading || photos.length >= 20) && "opacity-60 pointer-events-none"
                 )}
               >
-                <Upload className="h-6 w-6 text-primary" />
+                <Upload className="h-6 w-6 text-primary-strong" />
                 <span className="text-sm font-semibold text-text-main">
                   {uploading ? "מעלה…" : "העלו תמונות מהמכשיר"}
                 </span>
@@ -920,7 +920,7 @@ export default function SupplierProfilePage() {
                           setPackages(updated);
                         }
                       }}
-                      className="grid place-items-center h-12 w-12 shrink-0 bg-primary-light text-primary rounded-xl hover:bg-primary hover:text-white transition-colors"
+                      className="grid place-items-center h-12 w-12 shrink-0 bg-primary-light text-primary-strong rounded-xl hover:bg-primary-strong hover:text-white transition-colors"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
@@ -938,7 +938,7 @@ export default function SupplierProfilePage() {
                     { name: "", price: 0, hours: 0, includes: [], isPopular: false, includeInput: "" },
                   ])
                 }
-                className="w-full flex items-center justify-center gap-2 py-4 border-2 border-dashed border-border rounded-2xl text-text-muted hover:border-primary hover:text-primary transition-colors font-medium text-sm"
+                className="w-full flex items-center justify-center gap-2 py-4 border-2 border-dashed border-border rounded-2xl text-text-muted hover:border-primary hover:text-primary-strong transition-colors font-medium text-sm"
               >
                 <Plus className="h-4 w-4" />
                 הוסיפו חבילה

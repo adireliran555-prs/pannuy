@@ -72,7 +72,7 @@ export default function AccessibilityPage() {
             <strong>דוא״ל:</strong>{" "}
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
-              className="text-primary font-semibold hover:underline"
+              className="text-primary-strong font-semibold hover:underline"
             >
               {SUPPORT_EMAIL}
             </a>
@@ -82,7 +82,7 @@ export default function AccessibilityPage() {
             <a
               href="tel:+972508263639"
               dir="ltr"
-              className="text-primary font-semibold hover:underline"
+              className="text-primary-strong font-semibold hover:underline"
             >
               050-8263639
             </a>

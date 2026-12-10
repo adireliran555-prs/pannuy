@@ -18,7 +18,7 @@ export default function ContactPage() {
         <p className="text-sm text-text-muted">דוא״ל</p>
         <a
           href={`mailto:${SUPPORT_EMAIL}`}
-          className="text-lg font-bold text-primary hover:underline"
+          className="text-lg font-bold text-primary-strong hover:underline"
         >
           {SUPPORT_EMAIL}
         </a>

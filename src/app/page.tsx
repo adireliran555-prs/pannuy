@@ -1,212 +1,321 @@
 export const revalidate = 60;
 
 import Link from "next/link";
-import { Camera, CheckCircle, ShieldCheck, Search, Calendar, Sparkles, ChevronLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft, Sparkles } from "lucide-react";
 import Navbar from "@/components/common/Navbar";
 import HeroSearch from "@/components/common/HeroSearch";
-import prisma from "@/lib/prisma";
+import SiteFooter from "@/components/common/SiteFooter";
+import SupplierCard from "@/components/common/SupplierCard";
 import TopEventsLogo from "@/components/common/TopEventsLogo";
-import { BRAND_NAME } from "@/lib/branding";
+import prisma from "@/lib/prisma";
+import { PUBLIC_PHOTO_WHERE } from "@/lib/photo-pii";
+import { cld } from "@/lib/cloudinary-image";
+import { CATEGORY_LABELS_SINGULAR } from "@/lib/categories";
+
+/** Right-size a photo for its frame (Cloudinary transform, or Unsplash width). */
+function sized(url: string, width: number, height: number): string {
+  if (url.includes("images.unsplash.com")) {
+    return url.replace(/([?&])w=\d+/, `$1w=${width}`);
+  }
+  return cld(url, `w_${width},h_${height},c_fill,g_auto,f_auto,q_auto`);
+}
+
+const STEPS = [
+  {
+    title: "בחרו תאריך ואזור",
+    desc: "ספרו לנו מתי ואיפה האירוע שלכם, ואנחנו נמצא את הספקים שפנויים עבורכם.",
+  },
+  {
+    title: "גלו ספקים פנויים",
+    desc: "עיינו בפרופילים, תיקי עבודות, חבילות ומחירים. הכל במקום אחד.",
+  },
+  {
+    title: "קבעו פגישה",
+    desc: "בחרו זמן נוח ותאמו פגישת היכרות ישירות. ללא אימיילים, ללא הפתעות.",
+  },
+];
 
 export default async function HomePage() {
-  const supplierCount = await prisma.supplier.count({ where: { isActive: true } });
+  const [supplierCount, featuredRaw] = await Promise.all([
+    prisma.supplier.count({ where: { isActive: true } }),
+    prisma.supplier.findMany({
+      where: { isActive: true, photos: { some: PUBLIC_PHOTO_WHERE } },
+      orderBy: [{ isVerified: "desc" }, { ratingAvg: "desc" }, { ratingCount: "desc" }],
+      take: 8,
+      select: {
+        id: true,
+        slug: true,
+        name: true,
+        city: true,
+        category: true,
+        basePriceFrom: true,
+        basePriceTo: true,
+        ratingAvg: true,
+        ratingCount: true,
+        isVerified: true,
+        photos: {
+          where: PUBLIC_PHOTO_WHERE,
+          orderBy: { sortOrder: "asc" },
+          select: { cloudinaryUrl: true, type: true },
+        },
+      },
+    }),
+  ]);
+
+  const featured = featuredRaw.map((s) => {
+    const cover =
+      s.photos.find((p) => p.type === "COVER") ??
+      s.photos.find((p) => p.type === "PORTFOLIO") ??
+      s.photos[0];
+    const profile = s.photos.find((p) => p.type === "PROFILE") ?? cover;
+    return { ...s, cover: cover.cloudinaryUrl, profile: profile.cloudinaryUrl };
+  });
+
+  // Hero collage: three different suppliers, different categories when possible.
+  const collage: typeof featured = [];
+  for (const s of featured) {
+    if (collage.length === 3) break;
+    if (!collage.some((c) => c.category === s.category)) collage.push(s);
+  }
+  for (const s of featured) {
+    if (collage.length === 3) break;
+    if (!collage.includes(s)) collage.push(s);
+  }
 
   return (
-    <div className="flex flex-col min-h-screen pb-16 sm:pb-0">
+    <div className="flex min-h-screen flex-col pb-16 sm:pb-0">
       <Navbar />
 
-      {/* ══════════════════════════════════════
-          HERO SECTION
-      ══════════════════════════════════════ */}
-      <section className="relative min-h-[100svh] flex items-center justify-center py-6 sm:py-10">
-        {/* Background + decorative blobs (clipped to the hero so content is never cut off) */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-rose-50 via-amber-50 to-primary-light" />
-          <div className="absolute top-20 right-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute bottom-20 left-20 w-80 h-80 rounded-full bg-rose-200/30 blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-amber-100/20 blur-3xl" />
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10 text-center px-6 max-w-md mx-auto w-full">
-          <div className="mb-3 flex justify-center">
-            <TopEventsLogo size="md" />
-          </div>
-
-          {/* Main tagline */}
-          <h1 className="text-2xl sm:text-3xl font-bold text-text-main leading-tight mb-1.5">
-            מצאו את הספקים המושלמים
-            {" "}
-            <span className="text-primary">לאירוע שלכם</span>
-          </h1>
-
-          {/* Sub-tagline */}
-          <p className="text-sm text-text-muted mb-5">
-            בדיקת זמינות בזמן אמת&nbsp;·&nbsp;קביעת פגישה ישירות&nbsp;·&nbsp;ספקים מאומתים
-          </p>
-
-          {/* ── PRIMARY path: plan with us ── */}
-          <Link
-            href="/plan"
-            className="group flex items-center gap-4 text-start rounded-2xl bg-gradient-to-br from-primary to-primary-dark p-5 text-white shadow-[var(--shadow-card-hover)] transition-all hover:-translate-y-0.5"
-          >
-            <div className="w-12 h-12 shrink-0 rounded-2xl bg-white/20 flex items-center justify-center">
-              <Sparkles className="h-6 w-6 text-white" />
+      {/* ── Hero ─────────────────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_0%,#F3E4D0_0%,transparent_60%)]"
+        />
+        <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-5 pb-14 pt-8 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,29rem)_1fr] lg:gap-16 lg:pb-24 lg:pt-20">
+          {/* Words + actions */}
+          <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
+            <div className="rise mb-6 sm:hidden">
+              <TopEventsLogo size="md" />
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="text-lg font-bold leading-tight">בואו נתכנן אירוע יחד</div>
-              <p className="text-sm text-white/85 leading-snug mt-0.5">
-                נלווה אתכם צעד־צעד — אולם, קייטרינג, צלם והכל בתקציב שלכם
-              </p>
-            </div>
-            <ChevronLeft className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-x-1" />
-          </Link>
 
-          {/* ── Fork divider ── */}
-          <div className="flex items-center gap-3 my-4">
-            <div className="flex-1 h-px bg-border" />
-            <span className="text-text-muted text-xs">או יודעים מה אתם מחפשים?</span>
-            <div className="flex-1 h-px bg-border" />
-          </div>
+            <h1
+              className="rise text-[2.5rem] font-bold leading-[1.08] text-text-main sm:text-5xl lg:text-[3.25rem]"
+              style={{ "--i": 1 } as React.CSSProperties}
+            >
+              מצאו את הספקים המושלמים{" "}
+              <span className="text-primary-strong">לאירוע שלכם</span>
+            </h1>
 
-          {/* ── SECONDARY path: quick search ── */}
-          <HeroSearch />
-          <p className="mt-2 text-xs text-text-muted">
-            נרשמים בקוד אימות תוך דקה ורואים מי פנוי
-          </p>
+            <p
+              className="rise mt-4 text-base leading-relaxed text-text-muted sm:text-lg"
+              style={{ "--i": 2 } as React.CSSProperties}
+            >
+              ספקים מאומתים, זמינות בזמן אמת וקביעת פגישה ישירות.
+            </p>
 
-          <p className="mt-4 text-sm text-text-muted">
-            כבר רשומים?{" "}
-            <Link href="/start" className="text-primary font-semibold underline underline-offset-2">
-              התחברו
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════
-          HOW IT WORKS
-      ══════════════════════════════════════ */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="text-sm font-bold text-primary uppercase tracking-widest">
-              איך זה עובד
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-text-main mt-2">
-              שלושה צעדים פשוטים
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-            {[
-              {
-                step: "1",
-                icon: Calendar,
-                title: "בחרו תאריך ואזור",
-                desc: "ספרו לנו מתי ואיפה האירוע שלכם, ואנחנו נמצא את הספקים שפנויים עבורכם",
-                color: "bg-rose-100 text-rose-600",
-              },
-              {
-                step: "2",
-                icon: Search,
-                title: "גלו ספקים פנויים",
-                desc: "עיינו בפרופילים, תיקי עבודות, חבילות ומחירים — הכל במקום אחד",
-                color: "bg-amber-100 text-amber-600",
-              },
-              {
-                step: "3",
-                icon: CheckCircle,
-                title: "קבעו פגישה",
-                desc: "בחרו זמן נוח ותאמו פגישת היכרות ישירות — ללא אימיילים, ללא הפתעות",
-                color: "bg-emerald-100 text-emerald-600",
-              },
-            ].map(({ step, icon: Icon, title, desc, color }) => (
+            {/* Mobile photo strip */}
+            {collage.length === 3 && (
               <div
-                key={step}
-                className="flex flex-col items-center text-center gap-4 p-6 rounded-2xl hover:bg-surface transition-colors"
+                className="rise mt-6 grid grid-cols-3 gap-2 lg:hidden"
+                style={{ "--i": 3 } as React.CSSProperties}
               >
-                <div className={`w-14 h-14 rounded-2xl ${color} flex items-center justify-center`}>
-                  <Icon className="h-7 w-7" />
-                </div>
-                <div className="text-xs font-black text-text-muted uppercase tracking-widest">
-                  שלב {step}
-                </div>
-                <h3 className="text-lg font-bold text-text-main">{title}</h3>
-                <p className="text-text-muted text-sm leading-relaxed">{desc}</p>
+                {collage.map((s) => (
+                  <Link
+                    key={s.id}
+                    href={`/suppliers/${s.slug}`}
+                    aria-label={s.name}
+                    className="pressable block aspect-[3/4] overflow-hidden rounded-2xl bg-primary-light"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={sized(s.cover, 400, 533)}
+                      alt=""
+                      className="h-full w-full object-cover"
+                      decoding="async"
+                    />
+                  </Link>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            )}
 
-      {/* ══════════════════════════════════════
-          STATS BAR
-      ══════════════════════════════════════ */}
-      <section className="py-16 px-6 bg-primary">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center text-white">
-            {[
-              { value: `${supplierCount}`, label: "ספקים מהטופ של ישראל", icon: Camera },
-              { value: "100%", label: "ספקים מאומתים", icon: ShieldCheck },
-              { value: "בזמן אמת", label: "זמינות אמיתית", icon: CheckCircle },
-            ].map(({ value, label, icon: Icon }) => (
-              <div key={label} className="flex flex-col items-center gap-2">
-                <Icon className="h-8 w-8 text-white/70" />
-                <div className="text-4xl font-black">{value}</div>
-                <div className="text-white/80 font-medium">{label}</div>
+            <div className="rise mt-7" style={{ "--i": 4 } as React.CSSProperties}>
+              {/* Primary path: plan with us */}
+              <Link
+                href="/plan"
+                className="pressable group flex items-center gap-4 rounded-2xl bg-ink p-4 text-start text-white shadow-[var(--shadow-card-hover)] hover:bg-ink-soft sm:p-5"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary">
+                  <Sparkles className="h-6 w-6" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-lg font-bold leading-tight">בואו נתכנן אירוע יחד</span>
+                  <span className="mt-1 block text-sm leading-snug text-white/75">
+                    נלווה אתכם צעד־צעד: אולם, קייטרינג, צלם והכל בתקציב שלכם
+                  </span>
+                </span>
+                <ChevronLeft className="h-5 w-5 shrink-0 text-white/70 transition-[translate] duration-200 group-hover:-translate-x-1" />
+              </Link>
+
+              <div className="my-5 flex items-center gap-3">
+                <div className="h-px flex-1 bg-border-strong/70" />
+                <span className="text-sm text-text-muted">או יודעים מה אתם מחפשים?</span>
+                <div className="h-px flex-1 bg-border-strong/70" />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ══════════════════════════════════════
-          FOOTER
-      ══════════════════════════════════════ */}
-      <footer className="bg-text-main text-white py-12 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-8 mb-10">
-            <div className="sm:col-span-2">
-              <TopEventsLogo size="md" onDark className="mb-2" />
-              <p className="text-white/60 text-sm leading-relaxed max-w-xs">
-                הפלטפורמה המובילה לחיפוש ספקי אירועים בישראל. מחברים בין לקוחות לספקים המושלמים עבורם.
+              {/* Secondary path: quick search */}
+              <HeroSearch />
+
+              <p className="mt-4 text-center text-sm text-text-muted">
+                נרשמים בקוד אימות תוך דקה ורואים מי פנוי.{" "}
+                <Link href="/start" className="font-semibold text-primary-strong underline">
+                  כבר רשומים? התחברו
+                </Link>
               </p>
             </div>
-            <div>
-              <h4 className="font-bold mb-3 text-sm text-white/80 uppercase tracking-widest">
-                ללקוחות
-              </h4>
-              <ul className="space-y-2 text-sm text-white/60">
-                <li><Link href="/search" className="hover:text-white transition-colors">חפשו ספקים</Link></li>
-                <li><Link href="/dashboard/meetings" className="hover:text-white transition-colors">הפגישות שלי</Link></li>
-                <li><Link href="/dashboard/saved" className="hover:text-white transition-colors">שמורים</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-bold mb-3 text-sm text-white/80 uppercase tracking-widest">
-                לספקים
-              </h4>
-              <ul className="space-y-2 text-sm text-white/60">
-                <li><Link href="/for-suppliers" className="hover:text-white transition-colors">הצטרפו ל־{BRAND_NAME}</Link></li>
-                <li><Link href="/agent/join" className="hover:text-white transition-colors">סוכנים</Link></li>
-                <li><Link href="/supplier/dashboard" className="hover:text-white transition-colors">פאנל ספקים</Link></li>
-              </ul>
-            </div>
           </div>
 
-          <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/40">
-            <span>© {new Date().getFullYear()} {BRAND_NAME}. כל הזכויות שמורות.</span>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/privacy" className="hover:text-white/70 transition-colors">פרטיות</Link>
-              <Link href="/terms" className="hover:text-white/70 transition-colors">תנאי שימוש</Link>
-              <Link href="/legal/supplier-agreement" className="hover:text-white/70 transition-colors">הסכם ספקים</Link>
-              <Link href="/accessibility" className="hover:text-white/70 transition-colors">נגישות</Link>
-              <Link href="/contact" className="hover:text-white/70 transition-colors">יצירת קשר</Link>
+          {/* Desktop collage: the suppliers themselves */}
+          {collage.length === 3 && (
+            <div className="hidden lg:sticky lg:top-24 lg:grid lg:grid-cols-5 lg:grid-rows-2 lg:gap-4" aria-label="ספקים נבחרים">
+              {collage.map((s, i) => (
+                <Link
+                  key={s.id}
+                  href={`/suppliers/${s.slug}`}
+                  className={
+                    "group relative block overflow-hidden rounded-3xl bg-primary-light shadow-[var(--shadow-card-hover)] " +
+                    (i === 0 ? "col-span-3 row-span-2 aspect-[4/5]" : "col-span-2")
+                  }
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={i === 0 ? sized(s.cover, 1000, 1250) : sized(s.cover, 700, 600)}
+                    alt={`${s.name}, ${CATEGORY_LABELS_SINGULAR[s.category] ?? s.category}`}
+                    className="reveal photo-zoom-target h-full w-full object-cover"
+                    style={{ "--i": i + 1 } as React.CSSProperties}
+                    decoding="async"
+                    fetchPriority={i === 0 ? "high" : undefined}
+                  />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 p-5 text-white">
+                    <span className="block text-xs font-medium text-white/80">
+                      {CATEGORY_LABELS_SINGULAR[s.category] ?? s.category}
+                    </span>
+                    <span className={"font-display block font-bold leading-tight " + (i === 0 ? "text-2xl" : "text-lg")}>
+                      {s.name}
+                    </span>
+                  </span>
+                </Link>
+              ))}
             </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── Featured suppliers ───────────────────────────── */}
+      {featured.length > 0 && (
+        <section className="border-t border-border bg-white px-5 py-16 sm:px-6 sm:py-24">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-8 flex items-end justify-between gap-6 sm:mb-12">
+              <div>
+                <h2 className="text-3xl font-bold text-text-main sm:text-4xl">ספקים מהטופ של ישראל</h2>
+                <p className="mt-2 max-w-md text-text-muted">
+                  קהילה סגורה של ספקים מאומתים. כל פרופיל נבדק לפני שהוא עולה.
+                </p>
+              </div>
+              <Link
+                href="/search"
+                className="group hidden shrink-0 items-center gap-1.5 text-sm font-bold text-primary-strong hover:text-primary-dark sm:inline-flex"
+              >
+                לכל הספקים
+                <ArrowLeft className="h-4 w-4 transition-[translate] duration-200 group-hover:-translate-x-1" />
+              </Link>
+            </div>
+
+            <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+              {featured.map((s) => (
+                <SupplierCard
+                  key={s.id}
+                  id={s.id}
+                  slug={s.slug}
+                  name={s.name}
+                  city={s.city ?? "כל הארץ"}
+                  profilePhoto={s.profile}
+                  coverPhoto={s.cover}
+                  rating={s.ratingAvg}
+                  ratingCount={s.ratingCount}
+                  priceFrom={s.basePriceFrom ?? 0}
+                  priceTo={s.basePriceTo ?? undefined}
+                  category={s.category}
+                  isVerified={s.isVerified}
+                  className="w-[72vw] max-w-[18rem] shrink-0 snap-start sm:w-auto sm:max-w-none"
+                />
+              ))}
+            </div>
+
+            <Link
+              href="/search"
+              className="pressable mt-8 flex h-12 items-center justify-center gap-1.5 rounded-full border border-border-strong text-sm font-bold text-primary-strong sm:hidden"
+            >
+              לכל הספקים
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* ── How it works ─────────────────────────────────── */}
+      <section className="px-5 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="max-w-lg text-3xl font-bold text-text-main sm:text-4xl">
+            שלושה צעדים, מהתאריך ועד הפגישה
+          </h2>
+
+          <ol className="mt-10 grid gap-0 sm:mt-14 sm:grid-cols-3 sm:gap-10">
+            {STEPS.map(({ title, desc }, i) => (
+              <li
+                key={title}
+                className="flex gap-5 border-t border-border-strong py-6 sm:block sm:py-0 sm:pt-6"
+              >
+                <span className="font-display tnum block text-5xl font-medium leading-none text-primary-strong sm:text-6xl">
+                  {i + 1}
+                </span>
+                <div className="sm:mt-6">
+                  <h3 className="text-lg font-bold text-text-main">{title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-text-muted">{desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── Statement ────────────────────────────────────── */}
+      <section className="bg-ink px-5 py-20 text-white sm:px-6 sm:py-28">
+        <div className="mx-auto max-w-4xl">
+          <p className="font-display text-3xl font-medium leading-[1.25] sm:text-5xl sm:leading-[1.2]">
+            <span className="tnum text-primary">{supplierCount}</span> ספקים מהטופ של ישראל.
+            כולם מאומתים, והיומן של כל אחד מהם מעודכן{" "}
+            <span className="text-primary">בזמן אמת</span>.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/plan"
+              className="pressable inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 font-bold text-ink hover:bg-primary-light"
+            >
+              בואו נתכנן אירוע יחד
+            </Link>
+            <Link
+              href="/search"
+              className="pressable inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-8 font-bold text-white hover:border-white/60"
+            >
+              חפשו ספקים פנויים
+            </Link>
           </div>
         </div>
-      </footer>
+      </section>
+
+      <SiteFooter />
     </div>
   );
 }
