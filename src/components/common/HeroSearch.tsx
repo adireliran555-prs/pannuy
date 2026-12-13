@@ -27,8 +27,9 @@ export default function HeroSearch() {
   };
 
   return (
-    <div className="w-full rounded-3xl border border-border bg-white p-5 text-start shadow-[var(--shadow-card-hover)] sm:p-6">
-      <div className="space-y-4">
+    <div className="w-full rounded-3xl border border-border bg-white p-5 text-start shadow-[var(--shadow-card-hover)] sm:p-6 lg:p-5">
+      {/* Desktop: 2×2 so the whole form sits above the fold */}
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
         {/* Event type — dropdown */}
         <FormSelect
           label="סוג האירוע"
@@ -63,7 +64,7 @@ export default function HeroSearch() {
           onClick={submit}
           fullWidth
           size="lg"
-          className="mt-2"
+          className="mt-2 lg:mt-0"
           leftIcon={<Search className="h-[18px] w-[18px]" />}
         >
           מצאו ספקים פנויים

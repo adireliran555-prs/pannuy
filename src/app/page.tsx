@@ -92,7 +92,7 @@ export default async function HomePage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(120%_80%_at_85%_0%,#F3E4D0_0%,transparent_60%)]"
         />
-        <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-5 pb-14 pt-8 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,29rem)_1fr] lg:gap-16 lg:pb-24 lg:pt-20">
+        <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-5 pb-14 pt-8 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,33rem)_1fr] lg:gap-14 lg:pb-20 lg:pt-10">
           {/* Words + actions */}
           <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
             <div className="rise mb-6 sm:hidden">
@@ -139,7 +139,7 @@ export default async function HomePage() {
               </div>
             )}
 
-            <div className="rise mt-7" style={{ "--i": 4 } as React.CSSProperties}>
+            <div className="rise mt-7 lg:mt-6" style={{ "--i": 4 } as React.CSSProperties}>
               {/* Primary path: plan with us */}
               <Link
                 href="/plan"
@@ -157,7 +157,7 @@ export default async function HomePage() {
                 <ChevronLeft className="h-5 w-5 shrink-0 text-white/70 transition-[translate] duration-200 group-hover:-translate-x-1" />
               </Link>
 
-              <div className="my-5 flex items-center gap-3">
+              <div className="my-5 flex items-center gap-3 lg:my-4">
                 <div className="h-px flex-1 bg-border-strong/70" />
                 <span className="text-sm text-text-muted">או יודעים מה אתם מחפשים?</span>
                 <div className="h-px flex-1 bg-border-strong/70" />
