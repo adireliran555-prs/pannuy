@@ -31,9 +31,9 @@ async function postJson<T>(url: string, body: unknown, timeoutMs = 20_000): Prom
       body: JSON.stringify(body),
       signal: controller.signal,
     });
-    const json = (await res.json().catch(() => ({}))) as T & { error?: string };
+    const json = (await res.json().catch(() => ({}))) as T & { error?: string; code?: string };
     if (!res.ok) {
-      throw new Error(json.error ?? "שגיאה בשרת");
+      throw Object.assign(new Error(json.error ?? "שגיאה בשרת"), { code: json.code });
     }
     return json;
   } catch (err) {
@@ -94,7 +94,7 @@ export default function SupplierLoginPage() {
     try {
       const json = await postJson<{ success: boolean; devOtp?: string; skipOtp?: boolean }>(
         "/api/supplier/auth/send-otp",
-        { phone: normalized }
+        { phone: normalized, intent: "login" }
       );
       setPhone(normalized);
       if (json.skipOtp) {
@@ -107,6 +107,11 @@ export default function SupplierLoginPage() {
       setResendCooldown(RESEND_COOLDOWN);
       setDevOtp(json.devOtp ?? null);
     } catch (err) {
+      // Not a supplier yet: continue in the signup flow with the number filled in.
+      if ((err as { code?: string }).code === "NOT_REGISTERED") {
+        window.location.assign(`/supplier/join?phone=${encodeURIComponent(rawPhone.trim())}`);
+        return;
+      }
       setOtpError(err instanceof Error ? err.message : "שגיאה בשליחת קוד");
     } finally {
       setIsLoading(false);

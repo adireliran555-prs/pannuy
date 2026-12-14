@@ -14,7 +14,10 @@ const RATE_LIMIT_MAX = 5;
 
 export async function POST(request: NextRequest) {
   try {
-    if (!(await checkOtpIpLimit(clientIp(request), 10, "send"))) {
+    // While OTP bypass is on no SMS is sent, so the tight limits only get in
+    // the way of people retrying signup.
+    const bypass = otpBypassEnabled();
+    if (!(await checkOtpIpLimit(clientIp(request), bypass ? 60 : 10, "send"))) {
       return NextResponse.json(
         { success: false, error: "יותר מדי ניסיונות. נסו שוב מאוחר יותר" },
         { status: 429 }
@@ -31,11 +34,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Login with a number that has no supplier account: send them to signup
+    // instead of issuing a code that can only end in an agreement error.
+    if (body.intent === "login") {
+      const exists = await prisma.supplier.findUnique({ where: { phone }, select: { id: true } });
+      if (!exists) {
+        return NextResponse.json(
+          { success: false, code: "NOT_REGISTERED", error: "המספר עדיין לא רשום כספק. מעבירים אתכם להרשמה." },
+          { status: 404 }
+        );
+      }
+    }
+
     const since = new Date(Date.now() - RATE_LIMIT_WINDOW_MS);
     const recent = await prisma.otp.count({
       where: { phone, createdAt: { gte: since } },
     });
-    if (recent >= RATE_LIMIT_MAX) {
+    if (recent >= (bypass ? 30 : RATE_LIMIT_MAX)) {
       return NextResponse.json(
         { success: false, error: "יותר מדי ניסיונות. נסו שוב מאוחר יותר" },
         { status: 429 }

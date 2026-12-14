@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     });
     if (!existingSupplierCheck && !agreementAccepted) {
       return NextResponse.json(
-        { success: false, error: "יש לאשר את הסכם ההתקשרות עם ספקים" },
+        { success: false, code: "NOT_REGISTERED", error: "יש לאשר את הסכם ההתקשרות עם ספקים" },
         { status: 400 }
       );
     }

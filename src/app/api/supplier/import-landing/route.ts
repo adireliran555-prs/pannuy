@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redactPii } from "@/lib/pii";
-import { getSupplierSession } from "@/lib/api-auth";
-import { checkOtpIpLimit, clientIp } from "@/lib/otp-ip-limit";
+import { requireSupplierSession } from "@/lib/api-auth";
 import { getAppUrl } from "@/lib/app-url";
 import { mirrorImagesParallel } from "@/lib/cloudinary-server";
 import { resolveSiteImport } from "@/lib/landing-import";
@@ -37,16 +36,8 @@ async function fetchHtml(url: string): Promise<{ html: string; finalUrl: string 
 }
 
 export async function POST(request: NextRequest) {
-  // Signup step 1 runs before the phone is verified, so anonymous callers may
-  // scan a site for text details. They are rate-limited per IP and get no image
-  // mirroring (that costs storage); photos are imported once a session exists.
-  const session = getSupplierSession(request);
-  if (!session && !(await checkOtpIpLimit(clientIp(request), 8, "landing-import"))) {
-    return NextResponse.json(
-      { success: false, error: "יותר מדי ניסיונות ייבוא. נסו שוב בעוד שעה או מלאו את הפרטים ידנית." },
-      { status: 429 }
-    );
-  }
+  const { error } = requireSupplierSession(request);
+  if (error) return error;
 
   const body = await request.json().catch(() => ({}));
   const url = parsePublicHttpUrl(String(body.url ?? ""));
@@ -61,7 +52,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const { parsed, followedUrls } = await resolveSiteImport(url.toString(), fetchHtml);
-    const mirrored = session ? await mirrorImagesParallel(parsed.rawImages, 3) : [];
+    const mirrored = await mirrorImagesParallel(parsed.rawImages, 3);
     const durationMs = Date.now() - startedAt;
 
     return NextResponse.json({
@@ -86,7 +77,6 @@ export async function POST(request: NextRequest) {
           })),
         images: mirrored.map((m) => m.url),
         imageUploads: mirrored.map(({ url: imageUrl, publicId }) => ({ url: imageUrl, publicId })),
-        imagesPending: !session && parsed.rawImages.length > 0,
         stats: {
           durationMs,
           imagesFound: parsed.rawImages.length,
