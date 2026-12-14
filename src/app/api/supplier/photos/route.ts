@@ -18,7 +18,8 @@ export async function POST(request: NextRequest) {
     if (error) return error;
 
     const body = await request.json();
-    const { url, publicId, type, sortOrder } = body as {
+    const { url, publicId, type, sortOrder, imported } = body as {
+      imported?: boolean;
       url?: string;
       publicId?: string;
       type?: string;
@@ -48,12 +49,16 @@ export async function POST(request: NextRequest) {
     if (scan.status === "flagged") {
       console.warn(`[photos] rejected image with phone for supplier ${session.id}: ${scan.matched}`);
       await deleteCloudinaryAsset(publicId);
-      await recordPiiViolation(session.id, {
-        field: "photo",
-        hits: [{ kind: "phone", match: scan.matched ?? "", index: 0 }],
-        source: "photo",
-        meta: requestMeta(request),
-      }).catch(() => {});
+      // Photos pulled in by our own site import are dropped without a formal
+      // warning: the supplier didn't choose them one by one.
+      if (imported !== true) {
+        await recordPiiViolation(session.id, {
+          field: "photo",
+          hits: [{ kind: "phone", match: scan.matched ?? "", index: 0 }],
+          source: "photo",
+          meta: requestMeta(request),
+        }).catch(() => {});
+      }
       return NextResponse.json(
         {
           success: false,

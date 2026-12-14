@@ -94,8 +94,9 @@ export default function SupplierJoinPage() {
   const [step2Attempted, setStep2Attempted] = useState(false);
 
   // Step 3 state
-  const [photoUrl, setPhotoUrl] = useState("");
-  const [photos, setPhotos] = useState<{ url: string; publicId: string }[]>([]);
+  const [photos, setPhotos] = useState<{ url: string; publicId: string; imported?: boolean }[]>([]);
+  // Packages already stored, so a retry never creates them twice.
+  const [savedPackageIds, setSavedPackageIds] = useState<string[]>([]);
 
   // Landing-page import
   const [importUrl, setImportUrl] = useState("");
@@ -149,7 +150,7 @@ export default function SupplierJoinPage() {
           const merged = [...prev];
           for (const item of imported) {
             if (merged.length >= 20) break;
-            if (!merged.some((p) => p.url === item.url)) merged.push(item);
+            if (!merged.some((p) => p.url === item.url)) merged.push({ ...item, imported: true });
           }
           return merged;
         });
@@ -209,7 +210,7 @@ export default function SupplierJoinPage() {
         const merged = [...prev];
         for (const item of imgs) {
           if (merged.length >= 20) break;
-          if (!merged.some((p) => p.url === item.url)) merged.push(item);
+          if (!merged.some((p) => p.url === item.url)) merged.push({ ...item, imported: true });
         }
         return merged;
       });
@@ -336,14 +337,6 @@ export default function SupplierJoinPage() {
     });
   };
 
-  const addPhoto = () => {
-    const url = photoUrl.trim();
-    if (url && photos.length < 20) {
-      setPhotos((prev) => [...prev, { url, publicId: "" }]);
-      setPhotoUrl("");
-    }
-  };
-
   const removePhoto = (idx: number) => {
     setPhotos((prev) => prev.filter((_, i) => i !== idx));
   };
@@ -390,20 +383,38 @@ export default function SupplierJoinPage() {
     setIsLoading(true);
     setSubmitError(null);
     let failed = false;
+    let failReason: string | null = null;
+    let lastCode: string | null = null;
     const safePost = async (url: string, body: unknown, method = "POST") => {
+      lastCode = null;
       try {
         const res = await fetch(url, {
           method,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
         });
-        if (!res.ok) failed = true;
+        if (!res.ok) {
+          const json = await res.json().catch(() => null);
+          lastCode = json?.code ?? null;
+          // A photo showing a phone number is dropped, not a failed signup.
+          if (lastCode !== "PHONE_IN_IMAGE") {
+            failed = true;
+            failReason = failReason ?? json?.error ?? null;
+          }
+        }
         return res.ok;
       } catch {
         failed = true;
         return false;
       }
     };
+
+    const half = packages.find((p) => Boolean(p.name.trim()) !== Boolean(p.price.trim()));
+    if (half) {
+      setSubmitError(`לחבילה ״${half.name.trim() || "ללא שם"}״ חסר ${half.name.trim() ? "מחיר" : "שם"}. השלימו או מחקו אותה.`);
+      setIsLoading(false);
+      return;
+    }
     try {
       // Core: the supplier profile itself. Without it we don't move on.
       const coreOk =
@@ -427,42 +438,54 @@ export default function SupplierJoinPage() {
 
       const savedPackages: string[] = [];
       for (const pkg of packages) {
-        if (pkg.name && pkg.price) {
+        if (savedPackageIds.includes(pkg.id)) continue;
+        const price = Math.round(Number(pkg.price.replace(/[,₪\s]/g, "")));
+        if (pkg.name.trim() && pkg.price.trim()) {
+          // Text typed in "כולל" but not added with + still counts.
+          const pending = (includeInput[pkg.id] || "").trim();
           const ok = await safePost("/api/supplier/packages", {
-            nameHe: pkg.name,
-            price: Number(pkg.price),
-            hours: Number(pkg.hours) || undefined,
-            includes: pkg.includes,
+            nameHe: pkg.name.trim(),
+            price,
+            hours: Math.round(Number(pkg.hours)) || undefined,
+            includes: pending ? [...pkg.includes, pending] : pkg.includes,
             isPopular: pkg.isPopular,
           });
           if (ok) savedPackages.push(pkg.id);
         }
       }
       // Don't re-create packages that already made it on a retry.
-      if (savedPackages.length > 0) {
-        setPackages((prev) =>
-          prev.map((p) => (savedPackages.includes(p.id) ? { ...p, name: "", price: "" } : p))
-        );
-      }
+      if (savedPackages.length > 0) setSavedPackageIds((prev) => [...prev, ...savedPackages]);
 
-      const savedPhotos: string[] = [];
+      const donePhotos: string[] = [];
+      let rejectedPhotos = 0;
       for (const [idx, photo] of photos.entries()) {
         const ok = await safePost("/api/supplier/photos", {
           url: photo.url,
           publicId: photo.publicId || `join-${Date.now()}-${idx}`,
           type: idx === 0 ? "COVER" : idx === 1 ? "PROFILE" : "PORTFOLIO",
           sortOrder: idx,
+          imported: photo.imported === true,
         });
-        if (ok) savedPhotos.push(photo.url);
+        if (ok) donePhotos.push(photo.url);
+        else if (lastCode === "PHONE_IN_IMAGE") {
+          rejectedPhotos++;
+          donePhotos.push(photo.url);
+        }
       }
-      if (savedPhotos.length > 0) {
-        setPhotos((prev) => prev.filter((p) => !savedPhotos.includes(p.url)));
+      if (donePhotos.length > 0) {
+        setPhotos((prev) => prev.filter((p) => !donePhotos.includes(p.url)));
       }
 
       if (failed) {
         // Core profile exists — surface the partial failure and let the
         // supplier retry or continue to the dashboard.
-        setSubmitError(PARTIAL_SAVE_ERROR);
+        setSubmitError(failReason ? `${PARTIAL_SAVE_ERROR} (${failReason})` : PARTIAL_SAVE_ERROR);
+        return;
+      }
+      if (rejectedPhotos > 0) {
+        setSubmitError(
+          `הפרופיל, החבילות ושאר התמונות נשמרו. ${rejectedPhotos === 1 ? "תמונה אחת לא נוספה" : `${rejectedPhotos} תמונות לא נוספו`} כי מופיע בהן מספר טלפון.`
+        );
         return;
       }
 
@@ -820,28 +843,6 @@ export default function SupplierJoinPage() {
                 )}
               </div>
 
-              {/* Manual URL input */}
-              <div className="flex gap-2">
-                <input
-                  type="url"
-                  value={photoUrl}
-                  onChange={(e) => setPhotoUrl(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addPhoto())}
-                  placeholder="https://… (הוספת תמונה בודדת)"
-                  dir="ltr"
-                  className="min-w-0 flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
-                />
-                <Button
-                  onClick={addPhoto}
-                  disabled={!photoUrl.trim() || photos.length >= 20}
-                  size="md"
-                  className="shrink-0"
-                >
-                  <Plus className="h-4 w-4" />
-                  הוסיפו
-                </Button>
-              </div>
-
               {/* Photo grid */}
               {photos.length > 0 && (
                 <div className="grid grid-cols-3 gap-2">
@@ -1029,7 +1030,7 @@ export default function SupplierJoinPage() {
                   isLoading={isLoading}
                   onClick={handleFinalSubmit}
                 >
-                  {coreSaved ? "נסו שוב" : "שלחו לאישור"}
+                  {coreSaved ? "המשיכו" : "שלחו לאישור"}
                 </Button>
               </div>
               {submitError && (
@@ -1041,7 +1042,7 @@ export default function SupplierJoinPage() {
                       onClick={() => router.push("/supplier/dashboard")}
                       className="font-bold underline underline-offset-2"
                     >
-                      המשיכו לפאנל בכל זאת
+                      המשיכו לפאנל
                     </button>
                   )}
                 </div>
