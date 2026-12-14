@@ -19,10 +19,11 @@ import { uploadToCloudinary, cloudinaryEnabled } from "@/lib/cloudinary";
 import { SUPPLIER_AGREEMENT_URL } from "@/lib/legal";
 import SupplierAgreementModal from "@/components/common/SupplierAgreementModal";
 
-// Categories offered when joining — legacy categories (FLORIST, BRIDAL_SUITE) are excluded.
+// Categories offered when joining — the legacy FLORIST category is excluded.
 const JOIN_CATEGORIES = [
   "PHOTOGRAPHER",
   "VIDEOGRAPHER",
+  "BRIDAL_SUITE",
   "DJ",
   "CATERING",
   "VENUE",

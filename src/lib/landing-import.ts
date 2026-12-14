@@ -133,10 +133,10 @@ export function inferCategory(text: string): string | null {
   if (videoHits >= 3 && videoHits > stillsHits && !/מגנט/.test(text)) return "VIDEOGRAPHER";
 
   const rules: Array<[string, RegExp]> = [
+    ["BRIDAL_SUITE", /(?:מקום|מקומות|מתחם|וילת|סוויטת|חדר|חדרי)\s+התארגנות|סוויטת כלה|חדרי? כלה/i],
     ["PHOTOGRAPHER", /צלמ|סטילס|צילום/i],
     ["VIDEOGRAPHER", /וידאו|סרט|קליפ/i],
     ["DJ", /\bדי\.?ג'?יי\b|תקליטן|מוזיקה/i],
-    ["BRIDAL_SUITE", /סלון כלות|שמלת כלה|כלה/i],
     ["FLORIST", /פרח|עיצוב אירוע|עיצוב חופה/i],
     ["CATERING", /קייטרינג|אוכל|שף|מנות/i],
     ["VENUE", /אולם|גן אירועים|מתחם אירועים/i],

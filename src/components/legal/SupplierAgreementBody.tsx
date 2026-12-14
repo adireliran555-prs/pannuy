@@ -12,6 +12,7 @@ import { BRAND_NAME } from "@/lib/branding";
 const TABLE_CATEGORIES = [
   "PHOTOGRAPHER",
   "VIDEOGRAPHER",
+  "BRIDAL_SUITE",
   "PHOTO_BOOTH",
   "DJ",
   "CATERING",

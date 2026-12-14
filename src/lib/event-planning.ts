@@ -98,8 +98,18 @@ export const PLAN_PYRAMID: PyramidStep[] = [
     tagline: "הסרט של היום הגדול",
   },
   {
-    category: "MAKEUP_ARTIST" as Category,
+    // Getting-ready venue ("מקומות התארגנות"); the enum value predates the name.
+    category: "BRIDAL_SUITE" as Category,
     order: 6,
+    allocationPct: 0.02,
+    perGuest: false,
+    essential: false,
+    emoji: "🏡",
+    tagline: "מקום להתארגן בו בנחת לפני האירוע",
+  },
+  {
+    category: "MAKEUP_ARTIST" as Category,
+    order: 7,
     allocationPct: 0.03,
     perGuest: false,
     essential: false,
@@ -108,7 +118,7 @@ export const PLAN_PYRAMID: PyramidStep[] = [
   },
   {
     category: "HAIR_STYLIST" as Category,
-    order: 7,
+    order: 8,
     allocationPct: 0.03,
     perGuest: false,
     essential: false,
@@ -117,7 +127,7 @@ export const PLAN_PYRAMID: PyramidStep[] = [
   },
   {
     category: "PHOTO_BOOTH" as Category,
-    order: 8,
+    order: 9,
     allocationPct: 0.03,
     perGuest: false,
     essential: false,
@@ -126,7 +136,7 @@ export const PLAN_PYRAMID: PyramidStep[] = [
   },
   {
     category: "EVENT_PRODUCER" as Category,
-    order: 9,
+    order: 10,
     allocationPct: 0.05,
     perGuest: false,
     essential: false,
@@ -135,7 +145,7 @@ export const PLAN_PYRAMID: PyramidStep[] = [
   },
 ];
 
-// ~4% is intentionally left unallocated as a safety buffer.
+// ~2% is intentionally left unallocated as a safety buffer.
 
 export const PLAN_CATEGORIES: Category[] = PLAN_PYRAMID.map((s) => s.category);
 

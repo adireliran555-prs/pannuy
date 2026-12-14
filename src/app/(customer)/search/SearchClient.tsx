@@ -189,6 +189,7 @@ function SearchContent({ initialData }: { initialData?: InitialData }) {
     ALL_CATEGORIES,
     "PHOTOGRAPHER",
     "VIDEOGRAPHER",
+    "BRIDAL_SUITE",
     "DJ",
     "CATERING",
     "VENUE",

@@ -1,9 +1,9 @@
 import {
+  Armchair,
   Brush,
   Camera,
   ClipboardList,
   Flower2,
-  Gem,
   Images,
   Landmark,
   Music,
@@ -26,7 +26,7 @@ const ICONS: Record<string, LucideIcon> = {
   HAIR_STYLIST: Scissors,
   MAKEUP_ARTIST: Brush,
   EVENT_PRODUCER: ClipboardList,
-  BRIDAL_SUITE: Gem,
+  BRIDAL_SUITE: Armchair,
   FLORIST: Flower2,
 };
 

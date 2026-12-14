@@ -165,7 +165,7 @@ export async function getEventPayload(
   });
   if (!event) return null;
 
-  return serializeEvent(event);
+  return serializeEvent(await ensurePlanItems(event));
 }
 
 /** The user's most recent ACTIVE event payload, or null if they have none. */
@@ -182,7 +182,7 @@ export async function getActiveEventPayload(userId: string): Promise<EventPayloa
   });
   if (!event) return null;
 
-  return serializeEvent(event);
+  return serializeEvent(await ensurePlanItems(event));
 }
 
 type EventWithItems = NonNullable<Awaited<ReturnType<typeof getEventWithItemsRaw>>>;
@@ -197,6 +197,36 @@ async function getEventWithItemsRaw(eventId: string) {
       },
     },
   });
+}
+
+/**
+ * Plans created before a category joined the pyramid lack its item. Add what's
+ * missing and re-number the steps, so old plans show the new category in place.
+ */
+async function ensurePlanItems(event: EventWithItems): Promise<EventWithItems> {
+  const missing = PLAN_PYRAMID.filter((s) => !event.items.some((i) => i.category === s.category));
+  if (missing.length === 0) return event;
+
+  const allocation = allocateBudget(computeTotalBudget(event));
+  await prisma.$transaction([
+    prisma.eventPlanItem.createMany({
+      data: missing.map((step) => ({
+        eventId: event.id,
+        category: step.category,
+        sortOrder: step.order,
+        allocatedBudget: allocation[step.category] ?? null,
+        status: "PENDING" as PlanItemStatus,
+      })),
+      skipDuplicates: true,
+    }),
+    ...PLAN_PYRAMID.map((step) =>
+      prisma.eventPlanItem.updateMany({
+        where: { eventId: event.id, category: step.category },
+        data: { sortOrder: step.order },
+      })
+    ),
+  ]);
+  return (await getEventWithItemsRaw(event.id)) ?? event;
 }
 
 async function serializeEvent(event: EventWithItems): Promise<EventPayload> {

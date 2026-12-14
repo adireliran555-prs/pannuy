@@ -5,6 +5,8 @@
 export const CATEGORY_LABELS: Record<string, string> = {
   PHOTOGRAPHER: "צלמי סטילס",
   VIDEOGRAPHER: "צלמי וידאו",
+  // Getting-ready venues. Reuses the BRIDAL_SUITE enum value (formerly "חדרי כלה").
+  BRIDAL_SUITE: "מקומות התארגנות",
   PHOTO_BOOTH: "צלמי מגנטים",
   DJ: "תקליטנים",
   CATERING: "קייטרינג ושפים",
@@ -13,7 +15,6 @@ export const CATEGORY_LABELS: Record<string, string> = {
   MAKEUP_ARTIST: "מאפרות",
   EVENT_PRODUCER: "הושבה ומפיקים",
   // Legacy categories — kept for existing records, not offered in pickers.
-  BRIDAL_SUITE: "חדרי כלה",
   FLORIST: "עיצוב פרחוני",
 };
 
@@ -21,6 +22,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
 export const CATEGORY_LABELS_SINGULAR: Record<string, string> = {
   PHOTOGRAPHER: "צלם סטילס",
   VIDEOGRAPHER: "צלם וידאו",
+  BRIDAL_SUITE: "מקום התארגנות",
   PHOTO_BOOTH: "צלם מגנטים",
   DJ: "תקליטן",
   CATERING: "קייטרינג ושפים",
@@ -28,7 +30,6 @@ export const CATEGORY_LABELS_SINGULAR: Record<string, string> = {
   HAIR_STYLIST: "מסרקת",
   MAKEUP_ARTIST: "מאפרת",
   EVENT_PRODUCER: "הושבה/מפיק",
-  BRIDAL_SUITE: "חדרי כלה",
   FLORIST: "עיצוב פרחוני",
 };
 
