@@ -199,11 +199,8 @@ export default async function HomePage() {
                   />
                   <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
                   <span className="absolute inset-x-0 bottom-0 p-5 text-white">
-                    <span className="block text-xs font-medium text-white/80">
-                      {CATEGORY_LABELS_SINGULAR[s.category] ?? s.category}
-                    </span>
                     <span className={"font-display block font-bold leading-tight " + (i === 0 ? "text-2xl" : "text-lg")}>
-                      {s.name}
+                      {CATEGORY_LABELS_SINGULAR[s.category] ?? s.category}
                     </span>
                   </span>
                 </Link>
