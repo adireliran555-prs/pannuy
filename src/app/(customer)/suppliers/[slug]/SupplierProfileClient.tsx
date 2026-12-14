@@ -467,8 +467,8 @@ export default function SupplierProfileClient({
 
                   <div className="space-y-2 border-t border-border pt-4 text-sm leading-relaxed text-text-muted">
                     <p>
-                      הקשר הראשון עם הספק נעשה דרך פגישת היכרות. לאחר אישור הפגישה תקבלו את
-                      פרטי הקשר של הספק.
+                      הקשר הראשון עם הספק נעשה דרך פגישת היכרות. לאחר אישור הפגישה הספק
+                      יתקשר אליכם, או שתיפגשו בשיחת וידאו כאן באתר.
                     </p>
                     <p className="font-semibold text-text-main">הפגישה חינמית ואינה מחייבת בחירה</p>
                   </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, Video, Phone, Users, Clock, CheckCircle, XCircle, AlertCircle, ClipboardList, MapPin, Mail, Lock, ChevronLeft } from "lucide-react";
+import { Calendar, Video, Phone, Users, Clock, CheckCircle, XCircle, AlertCircle, ClipboardList, MapPin, Lock, ChevronLeft } from "lucide-react";
 import DashboardLayout from "@/components/common/DashboardLayout";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
@@ -284,23 +284,13 @@ export default function MeetingsPage() {
                       {meeting.status === "PENDING" && (
                         <p className="mt-3 flex items-center gap-1.5 rounded-xl border border-warning/20 bg-warning-light px-3 py-2 text-xs text-warning">
                           <Lock className="h-3.5 w-3.5 flex-shrink-0" />
-                          פרטי הקשר ייחשפו לאחר שהספק יאשר את הפגישה
+                          הפגישה ממתינה לאישור הספק. לאחר האישור הספק ייצור איתכם קשר במועד שנקבע
                         </p>
                       )}
 
-                      {(meeting.status === "CONFIRMED" || meeting.status === "COMPLETED") && meeting.supplier?.phone && (
+                      {meeting.status === "CONFIRMED" && (
                         <div className="mt-3 space-y-1 rounded-xl border border-success/20 bg-success-light px-3 py-2.5">
                           <p className="text-xs font-bold text-success">פרטי הפגישה</p>
-                          <a href={`tel:${meeting.supplier.phone}`} className="tnum flex min-h-9 items-center gap-2 text-sm font-medium text-text-main hover:text-success">
-                            <Phone className="h-3.5 w-3.5 text-success" />
-                            <span className="ltr">{meeting.supplier.phone}</span>
-                          </a>
-                          {meeting.supplier.email && (
-                            <a href={`mailto:${meeting.supplier.email}`} className="flex min-h-9 items-center gap-2 text-sm font-medium text-text-main hover:text-success">
-                              <Mail className="h-3.5 w-3.5 text-success" />
-                              <span className="ltr">{meeting.supplier.email}</span>
-                            </a>
-                          )}
                           {meeting.meetingType === "IN_PERSON" && (
                             <p className="flex min-h-9 items-center gap-2 text-sm text-text-main">
                               <MapPin className="h-3.5 w-3.5 text-success" />
@@ -308,7 +298,7 @@ export default function MeetingsPage() {
                             </p>
                           )}
                           {meeting.meetingType === "PHONE" && (
-                            <p className="text-xs text-text-muted">הספק יתקשר אליכם בשעה שנקבעה</p>
+                            <p className="flex min-h-9 items-center text-sm text-text-main">הספק יתקשר אליכם בשעה שנקבעה, למספר שאיתו נרשמתם.</p>
                           )}
                           {meeting.meetingType === "VIDEO" && meeting.status === "CONFIRMED" && (
                             <Link href={`/meet/${meeting.id}`} className="block pt-2">
