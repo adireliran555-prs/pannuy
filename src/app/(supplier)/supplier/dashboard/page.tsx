@@ -92,20 +92,25 @@ export default function SupplierDashboardPage() {
   // Profile completion
   const completionItems = [
     {
-      label: "Google Calendar מחובר",
-      done: !!profile?.googleCalendarId,
+      // Phrased as tasks: an open item must not read as already done.
+      label: "חיבור יומן (Google, iPhone או Outlook)",
+      done: !!profile?.googleCalendarId || !!profile?.externalCalendarUrl,
+      href: "/supplier/calendar",
     },
     {
-      label: "לפחות 5 תמונות הועלו",
+      label: "העלאת 5 תמונות לפחות",
       done: (profile?.photos?.length ?? 0) >= 5,
+      href: "/supplier/profile",
     },
     {
-      label: "חבילות הוגדרו",
+      label: "הגדרת חבילות",
       done: (profile?.packages?.length ?? 0) > 0,
+      href: "/supplier/profile",
     },
     {
-      label: "תיאור מלא",
+      label: "כתיבת תיאור",
       done: (profile?.bioHe?.length ?? 0) >= 20,
+      href: "/supplier/profile",
     },
   ];
   const completedCount = completionItems.filter((i) => i.done).length;
@@ -398,7 +403,7 @@ export default function SupplierDashboardPage() {
             </div>
 
             <ul className="space-y-3">
-              {completionItems.map(({ label, done }) => (
+              {completionItems.map(({ label, done, href }) => (
                 <li key={label} className="flex items-center gap-3 text-sm">
                   <div
                     className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
@@ -416,7 +421,7 @@ export default function SupplierDashboardPage() {
                   </span>
                   {!done && (
                     <Link
-                      href="/supplier/profile"
+                      href={href}
                       className="ms-auto inline-flex items-center gap-1 py-2 text-xs font-semibold text-primary-strong hover:text-primary-dark"
                     >
                       השלימו

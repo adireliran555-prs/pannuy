@@ -122,7 +122,7 @@ export function extractBio(html: string, description: string): string | null {
 
   const combined = chunks.join(" ").trim();
   if (combined.length < 30) return null;
-  return cleanBioText(combined).slice(0, 500) || null;
+  return cleanBioText(combined).slice(0, 1000) || null;
 }
 
 export function inferCategory(text: string): string | null {
@@ -613,7 +613,7 @@ export function mergeLandingPages(pages: ParsedPage[], startUrl: string): Parsed
   return {
     sourceUrl: startUrl,
     name: home.name ?? richest.name,
-    bioHe: bioHe ? cleanBioText(bioHe).slice(0, 500) : null,
+    bioHe: bioHe ? cleanBioText(bioHe).slice(0, 1000) : null,
     phone: pages.map((p) => p.phone).find(Boolean) ?? null,
     email: pages.map((p) => p.email).find(Boolean) ?? null,
     category: bestQuote.category ?? home.category,

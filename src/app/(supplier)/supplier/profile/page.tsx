@@ -656,13 +656,13 @@ export default function SupplierProfilePage() {
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="text-sm font-semibold text-text-main">תיאור עצמי</label>
-                <span className={cn("text-xs", bio.length > 450 ? "text-danger" : "text-text-muted")}>
-                  {bio.length}/500
+                <span className={cn("text-xs", bio.length > 950 ? "text-danger" : "text-text-muted")}>
+                  {bio.length}/1000
                 </span>
               </div>
               <textarea
                 value={bio}
-                onChange={(e) => e.target.value.length <= 500 && setBio(e.target.value)}
+                onChange={(e) => e.target.value.length <= 1000 && setBio(e.target.value)}
                 rows={5}
                 className="w-full rounded-xl border border-border px-4 py-3 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15 resize-none"
               />

@@ -715,13 +715,13 @@ export default function SupplierJoinPage() {
                     <label className="text-sm font-semibold text-text-main">
                       קצת עליי
                     </label>
-                    <span className={cn("text-xs font-medium", bio.length > 450 ? "text-danger" : "text-text-muted")}>
-                      {bio.length}/500
+                    <span className={cn("text-xs font-medium", bio.length > 950 ? "text-danger" : "text-text-muted")}>
+                      {bio.length}/1000
                     </span>
                   </div>
                   <textarea
                     value={bio}
-                    onChange={(e) => e.target.value.length <= 500 && setBio(e.target.value)}
+                    onChange={(e) => e.target.value.length <= 1000 && setBio(e.target.value)}
                     placeholder="ספרו ללקוחות מי אתם, מה הסגנון שלכם, וכמה ניסיון יש לכם…"
                     rows={5}
                     className={cn(
