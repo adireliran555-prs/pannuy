@@ -33,6 +33,10 @@ interface Props {
   initialUrl?: string | null;
   initialSyncedAt?: string | null;
   onSynced?: () => void;
+  /** Rendered inside the unified calendar card: the parent owns the frame,
+   *  the heading and the choice of provider. */
+  embedded?: boolean;
+  onConnectionChange?: (connected: boolean, provider: Provider) => void;
 }
 
 function formatSynced(iso: string | null | undefined): string | null {
@@ -47,8 +51,12 @@ export default function ExternalCalendarCard({
   initialUrl,
   initialSyncedAt,
   onSynced,
+  embedded = false,
+  onConnectionChange,
 }: Props) {
-  const [provider, setProvider] = useState<Provider>(initialProvider ?? "ICLOUD");
+  const [ownProvider, setProvider] = useState<Provider>(initialProvider ?? "ICLOUD");
+  // Embedded: the parent's chooser decides the provider.
+  const provider = embedded ? (initialProvider ?? "ICLOUD") : ownProvider;
   const [url, setUrl] = useState(initialUrl ?? "");
   const [connected, setConnected] = useState(!!initialUrl);
   const [syncedAt, setSyncedAt] = useState<string | null>(initialSyncedAt ?? null);
@@ -72,6 +80,7 @@ export default function ExternalCalendarCard({
         setSyncedAt(new Date().toISOString());
         setMsg({ ok: true, text: `היומן חובר וסונכרן (${j.data?.synced ?? 0} אירועים)` });
         onSynced?.();
+        onConnectionChange?.(true, provider);
       } else {
         setMsg({ ok: false, text: j.error ?? "החיבור נכשל" });
       }
@@ -115,6 +124,7 @@ export default function ExternalCalendarCard({
         setShowHelp(true);
         setMsg({ ok: true, text: "היומן נותק והחסימות שלו הוסרו" });
         onSynced?.();
+        onConnectionChange?.(false, provider);
       } else {
         setMsg({ ok: false, text: j.error ?? "הניתוק נכשל" });
       }
@@ -130,10 +140,13 @@ export default function ExternalCalendarCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border p-5 space-y-4",
-        connected ? "bg-success-light border-success/20" : "bg-white border-border"
+        "space-y-4",
+        connected
+          ? "rounded-2xl border border-success/20 bg-success-light p-5"
+          : !embedded && "rounded-2xl border border-border bg-white p-5"
       )}
     >
+      {(connected || !embedded) && (
       <div className="flex items-start gap-3">
         <div
           className={cn(
@@ -161,8 +174,9 @@ export default function ExternalCalendarCard({
           )}
         </div>
       </div>
+      )}
 
-      {!connected && (
+      {!connected && !embedded && (
         <div className="grid grid-cols-2 gap-2">
           {(["ICLOUD", "OUTLOOK"] as Provider[]).map((p) => (
             <button
