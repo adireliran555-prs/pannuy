@@ -4,6 +4,7 @@
 
 import prisma from "@/lib/prisma";
 import { PUBLIC_PHOTO_WHERE } from "@/lib/photo-pii";
+import { serviceAreaLabel } from "@/lib/regions";
 import type { BudgetMode, Category, PlanItemStatus, Prisma } from "@prisma/client";
 import {
   PLAN_PYRAMID,
@@ -75,7 +76,7 @@ const SUPPLIER_MINI_SELECT = {
   id: true,
   slug: true,
   name: true,
-  city: true,
+  serviceAreas: true,
   category: true,
   photos: {
     where: { type: { in: ["PROFILE", "COVER"] }, ...PUBLIC_PHOTO_WHERE },
@@ -230,7 +231,7 @@ async function serializeEvent(event: EventWithItems): Promise<EventPayload> {
             id: supplier.id,
             slug: supplier.slug,
             name: supplier.name,
-            city: supplier.city,
+            city: serviceAreaLabel(supplier.serviceAreas),
             category: supplier.category,
             photoUrl: supplier.photos[0]?.cloudinaryUrl ?? null,
           }

@@ -126,6 +126,12 @@ export function extractBio(html: string, description: string): string | null {
 }
 
 export function inferCategory(text: string): string | null {
+  // A videographer's page says "צלם וידאו" all over; without this it would
+  // match the stills rule first.
+  const videoHits = (text.match(/וידאו|video/gi) ?? []).length;
+  const stillsHits = (text.match(/סטילס/g) ?? []).length;
+  if (videoHits >= 3 && videoHits > stillsHits && !/מגנט/.test(text)) return "VIDEOGRAPHER";
+
   const rules: Array<[string, RegExp]> = [
     ["PHOTOGRAPHER", /צלמ|סטילס|צילום/i],
     ["VIDEOGRAPHER", /וידאו|סרט|קליפ/i],
@@ -200,7 +206,105 @@ export function extractPriceRange(
   return { from: tierPrices[0], to: tierPrices[tierPrices.length - 1] };
 }
 
+/** Visible text of a page, one entry per block-level element. */
+export function htmlToLines(html: string): string[] {
+  return decodeEntities(
+    html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "\n")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "\n")
+      .replace(/<!--[\s\S]*?-->/g, "\n")
+      .replace(/<[^>]+>/g, "\n")
+  )
+    .split("\n")
+    .map((l) => l.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+
+const PRICE_LINE =
+  /^(?:(?:מחיר|החל מ)[\s:־-]*)?(?:₪\s*(\d{1,3}(?:,\d{3})+|\d{3,6})|(\d{1,3}(?:,\d{3})+|\d{3,6})\s*(?:₪|ש["״]ח|שח))$/;
+const PACKAGE_WORD = /חבילה|חבילת|מסלול|package|basic|classic|premium|standard/i;
+const PACKAGE_CTA = /^(?:בחירת|לבחירת|בחרו|להזמנה|הזמינו|לפרטים|צרו קשר|דברו|וואטסאפ|שלחו|השאירו)/;
+const PACKAGE_BADGE = /פופולרי|מומלץ|הכי נמכר|הכי משתלם|popular/i;
+
+function linePrice(line: string): number | null {
+  const m = line.match(PRICE_LINE);
+  if (!m) return null;
+  const n = Number((m[1] ?? m[2]).replace(/,/g, ""));
+  return n >= 300 && n <= 100_000 ? n : null;
+}
+
+/**
+ * Pricing cards on any site builder: a heading, a standalone price line
+ * ("₪5,000"), then the list of what's included. Add-ons priced "+₪600" are
+ * not standalone prices and are skipped.
+ */
+export function extractPricedBlocksAsPackages(html: string): ImportedPackage[] {
+  const lines = htmlToLines(html);
+  const blocks: Array<{ nameIdx: number; priceIdx: number; price: number; keyword: boolean }> = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const price = linePrice(lines[i]);
+    if (price === null) continue;
+    const floor = Math.max(blocks.length ? blocks[blocks.length - 1].priceIdx + 1 : 0, i - 4);
+    let nameIdx = -1;
+    let keyword = false;
+    for (let j = i - 1; j >= floor; j--) {
+      const l = lines[j];
+      if (l.length >= 3 && l.length <= 60 && PACKAGE_WORD.test(l) && !PACKAGE_BADGE.test(l)) {
+        nameIdx = j;
+        keyword = true;
+        break;
+      }
+    }
+    if (nameIdx < 0) {
+      for (let j = i - 1; j >= floor; j--) {
+        const l = lines[j];
+        if (l.length >= 3 && l.length <= 40 && linePrice(l) === null && !PACKAGE_CTA.test(l)) {
+          nameIdx = j;
+          break;
+        }
+      }
+    }
+    if (nameIdx < 0) continue;
+    blocks.push({ nameIdx, priceIdx: i, price, keyword });
+  }
+
+  if (blocks.length === 0 || (blocks.length === 1 && !blocks[0].keyword)) return [];
+
+  const packages: ImportedPackage[] = [];
+  const seen = new Set<string>();
+  blocks.forEach((block, n) => {
+    const name = lines[block.nameIdx].replace(/\s*[|·•]\s*/g, " ").trim().slice(0, 80);
+    if (seen.has(name)) return;
+    seen.add(name);
+
+    const end = Math.min(blocks[n + 1]?.nameIdx ?? lines.length, block.priceIdx + 13);
+    const includes: string[] = [];
+    for (let j = block.priceIdx + 1; j < end; j++) {
+      const l = lines[j];
+      if (PACKAGE_CTA.test(l) || l.length > 120 || linePrice(l) !== null || /^\+/.test(l)) break;
+      if (PACKAGE_BADGE.test(l) || /^מתאימ/.test(l)) continue;
+      if (l.length >= 4) includes.push(l);
+    }
+
+    const badgeZone = lines.slice(Math.max(0, block.nameIdx - 2), block.nameIdx + 1).join(" ");
+    packages.push({
+      nameHe: name,
+      price: block.price,
+      includes: Array.from(new Set(includes)).slice(0, 12),
+      isPopular: PACKAGE_BADGE.test(badgeZone),
+    });
+  });
+
+  return packages.slice(0, 3);
+}
+
 export function extractPackages(html: string, title: string): ImportedPackage[] {
+  const legacy = extractQuotePagePackages(html, title);
+  return legacy.length > 0 ? legacy : extractPricedBlocksAsPackages(html);
+}
+
+function extractQuotePagePackages(html: string, title: string): ImportedPackage[] {
   const packages: ImportedPackage[] = [];
 
   const mainIdx = html.search(/עלות החבילה|מחיר החבילה|חבילת חתונה/i);

@@ -12,6 +12,7 @@ import AvailabilityCalendar from "@/components/common/AvailabilityCalendar";
 import { formatHebrewDate, formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { withReturnTo } from "@/lib/return-to";
+import { serviceAreaLabel } from "@/lib/regions";
 import { CATEGORY_LABELS_SINGULAR as CATEGORY_LABELS } from "@/lib/categories";
 
 // UI meeting-type id → Prisma MeetingType enum
@@ -47,7 +48,7 @@ const supplierFetcher = async (url: string): Promise<BookSupplier | null> => {
     id: s.id,
     name: s.name,
     category: s.category,
-    city: s.city,
+    city: serviceAreaLabel(s.serviceAreas),
     profilePhoto,
     priceFrom: s.basePriceFrom ?? null,
   };

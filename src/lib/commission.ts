@@ -1,18 +1,19 @@
 // Single source of truth for platform commission rates.
-// Rates are per supplier category ("product type"); all 7% for now.
+// Rates are per supplier category ("product type"): 7% by default,
+// 6% for videographers, 4% for magnet photographers.
 import type { Category } from "@prisma/client";
 
 export const DEFAULT_COMMISSION_RATE = 0.07;
 
 export const COMMISSION_RATE_BY_CATEGORY: Record<Category, number> = {
   PHOTOGRAPHER: 0.07,
-  VIDEOGRAPHER: 0.07,
+  VIDEOGRAPHER: 0.06,
   DJ: 0.07,
   CATERING: 0.07,
   VENUE: 0.07,
   HAIR_STYLIST: 0.07,
   MAKEUP_ARTIST: 0.07,
-  PHOTO_BOOTH: 0.07,
+  PHOTO_BOOTH: 0.04,
   EVENT_PRODUCER: 0.07,
   BRIDAL_SUITE: 0.07,
   FLORIST: 0.07,

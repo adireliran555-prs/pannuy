@@ -11,7 +11,7 @@ import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import OtpInput from "@/components/ui/OtpInput";
 import StepProgress from "@/components/ui/StepProgress";
-import { validateIsraeliPhone, ISRAELI_CITIES, cn } from "@/lib/utils";
+import { validateIsraeliPhone, cn } from "@/lib/utils";
 import { CATEGORY_LABELS } from "@/lib/categories";
 import TopEventsLogo from "@/components/common/TopEventsLogo";
 import EventTypePicker from "@/components/common/EventTypePicker";
@@ -88,7 +88,6 @@ export default function SupplierJoinPage() {
 
   // Step 2 state
   const [selectedCategory, setSelectedCategory] = useState("");
-  const [selectedCity, setSelectedCity] = useState("");
   const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
   const [selectedEventTypes, setSelectedEventTypes] = useState<string[]>(["wedding"]);
   const [bio, setBio] = useState("");
@@ -101,6 +100,8 @@ export default function SupplierJoinPage() {
   // Landing-page import
   const [importUrl, setImportUrl] = useState("");
   const [importing, setImporting] = useState(false);
+  // Site scanned on step 1; its photos are pulled in right after login.
+  const [importedUrl, setImportedUrl] = useState("");
   const [importMsg, setImportMsg] = useState<string | null>(null);
 
   // Direct upload (Cloudinary)
@@ -123,20 +124,54 @@ export default function SupplierJoinPage() {
     }
   };
 
-  const handleImportLanding = async () => {
-    if (!importUrl.trim() || importing) return;
+  // "details": step 1, before login — fills every field we can find, no photos.
+  // "photos": runs quietly once the phone is verified, for the same site.
+  // "all": the import box on the photos step.
+  const handleImportLanding = async (mode: "details" | "photos" | "all" = "all") => {
+    const url = (mode === "photos" ? importedUrl : importUrl).trim();
+    if (!url || importing) return;
     setImporting(true);
-    setImportMsg(null);
+    if (mode !== "photos") setImportMsg(null);
     try {
       const res = await fetch("/api/supplier/import-landing", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: importUrl.trim() }),
+        body: JSON.stringify({ url }),
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        setImportMsg(json.error ?? "הייבוא נכשל, נסו כתובת אחרת");
+        if (mode !== "photos") setImportMsg(json.error ?? "לא הצלחנו לקרוא את האתר. אפשר למלא את הפרטים ידנית.");
         return;
+      }
+      if (mode === "photos") {
+        const imported: { url: string; publicId: string }[] = json.data?.imageUploads ?? [];
+        setPhotos((prev) => {
+          const merged = [...prev];
+          for (const item of imported) {
+            if (merged.length >= 20) break;
+            if (!merged.some((p) => p.url === item.url)) merged.push(item);
+          }
+          return merged;
+        });
+        if (imported.length > 0) setImportMsg(`ייבאנו ${imported.length} תמונות מהאתר שלכם`);
+        return;
+      }
+      setImportedUrl(url);
+      const contact: string[] = [];
+      if (mode === "details") {
+        const current = getValues();
+        if (json.data?.name && !current.name) {
+          setValue("name", json.data.name, { shouldValidate: true });
+          contact.push("שם");
+        }
+        if (json.data?.phone && !current.phone && validateIsraeliPhone(json.data.phone)) {
+          setValue("phone", json.data.phone, { shouldValidate: true });
+          contact.push("טלפון");
+        }
+        if (json.data?.email && !current.email) {
+          setValue("email", json.data.email, { shouldValidate: true });
+          contact.push("מייל");
+        }
       }
       if (json.data?.category && JOIN_CATEGORIES.includes(json.data.category)) {
         setSelectedCategory(json.data.category);
@@ -150,7 +185,8 @@ export default function SupplierJoinPage() {
       }
       if (Array.isArray(json.data?.packages) && json.data.packages.length > 0) {
         setPackages((prev) => {
-          const next = [...prev];
+          // Drop the empty starter row so all imported packages fit.
+          const next = prev.filter((p) => p.name.trim() || p.price.trim());
           for (const pkg of json.data.packages) {
             if (next.length >= 3) break;
             if (next.some((p) => p.name === pkg.nameHe)) continue;
@@ -179,18 +215,27 @@ export default function SupplierJoinPage() {
       });
       const found = json.data?.name ? ` · נמצא: ${json.data.name}` : "";
       const fields = [
+        ...contact,
         json.data?.category ? "תחום" : null,
         json.data?.bioHe ? "תיאור" : null,
         json.data?.serviceAreas?.length ? "אזורי שירות" : null,
         json.data?.packages?.length ? "חבילות" : null,
       ].filter(Boolean);
+      if (mode === "details") {
+        setImportMsg(
+          fields.length > 0
+            ? `מצאנו ומילאנו: ${fields.join(", ")}. ${json.data?.imagesPending ? "התמונות ייובאו אחרי אימות הטלפון. " : ""}בדקו את הפרטים והשלימו ידנית מה שחסר.`
+            : "לא מצאנו פרטים באתר הזה. אפשר למלא ידנית."
+        );
+        return;
+      }
       setImportMsg(
         imgs.length > 0
           ? `נוספו ${imgs.length} תמונות${fields.length ? ` · מולאו ${fields.join(", ")}` : ""}${found}`
           : `לא נמצאו תמונות חדשות${fields.length ? ` · מולאו ${fields.join(", ")}` : ""}${found}`
       );
     } catch {
-      setImportMsg("הייבוא נכשל, נסו שוב");
+      if (mode !== "photos") setImportMsg("הייבוא נכשל, נסו שוב או מלאו ידנית");
     } finally {
       setImporting(false);
     }
@@ -206,6 +251,7 @@ export default function SupplierJoinPage() {
     register,
     handleSubmit,
     getValues,
+    setValue,
     formState: { errors },
   } = useForm<Step1Data>({
     resolver: zodResolver(step1Schema),
@@ -270,6 +316,8 @@ export default function SupplierJoinPage() {
         setStep(2);
         setStage("form");
         setOtp("");
+        // Now that a session exists, pull the photos from the site scanned on step 1.
+        if (importedUrl && photos.length === 0) void handleImportLanding("photos");
       } finally {
         setIsLoading(false);
       }
@@ -364,7 +412,6 @@ export default function SupplierJoinPage() {
           "/api/supplier/profile",
           {
             category: selectedCategory || undefined,
-            city: selectedCity || undefined,
             serviceAreas: selectedAreas.length > 0 ? selectedAreas : undefined,
             supportedEventTypes:
               selectedEventTypes.length > 0 ? selectedEventTypes : undefined,
@@ -455,6 +502,48 @@ export default function SupplierJoinPage() {
                   נתחיל עם הפרטים הבסיסיים
                 </p>
               </div>
+              {/* Import from an existing site: fills the whole signup */}
+              <div className="space-y-2 rounded-xl border border-primary/30 bg-primary-light/40 p-4">
+                <p className="text-sm font-semibold text-text-main">
+                  יש לכם אתר או דף נחיתה? נמלא את הפרטים בשבילכם
+                </p>
+                <p className="text-xs text-text-muted">
+                  הדביקו קישור ונסרוק ממנו שם, פרטי קשר, תיאור, אזורי שירות, חבילות ותמונות. מה
+                  שלא נמצא תוכלו להוסיף ידנית.
+                </p>
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    inputMode="url"
+                    aria-label="כתובת האתר או דף הנחיתה"
+                    value={importUrl}
+                    onChange={(e) => setImportUrl(e.target.value)}
+                    onKeyDown={(e) =>
+                      e.key === "Enter" && (e.preventDefault(), handleImportLanding("details"))
+                    }
+                    placeholder="https://your-site.com"
+                    dir="ltr"
+                    className="h-11 min-w-0 flex-1 rounded-xl border border-border px-4 text-base text-text-main focus:border-primary-strong focus:outline-none focus:ring-4 focus:ring-primary/15"
+                  />
+                  <Button
+                    type="button"
+                    onClick={() => handleImportLanding("details")}
+                    isLoading={importing}
+                    disabled={!importUrl.trim()}
+                    size="md"
+                    className="shrink-0"
+                  >
+                    סרקו
+                  </Button>
+                </div>
+                {importing && (
+                  <p className="text-xs text-text-muted">סורקים את האתר, זה לוקח כמה שניות…</p>
+                )}
+                {importMsg && !importing && (
+                  <p role="status" className="text-xs font-semibold text-primary-dark">{importMsg}</p>
+                )}
+              </div>
+
               <form onSubmit={handleSubmit(onStep1Submit)} className="space-y-4">
                 <Input
                   label="שם מלא"
@@ -565,23 +654,6 @@ export default function SupplierJoinPage() {
                   </div>
                 </div>
 
-                {/* City */}
-                <div>
-                  <label className="text-sm font-semibold text-text-main block mb-2">
-                    עיר מגורים
-                  </label>
-                  <select
-                    value={selectedCity}
-                    onChange={(e) => setSelectedCity(e.target.value)}
-                    className="w-full h-12 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
-                  >
-                    <option value="">בחרו עיר…</option>
-                    {ISRAELI_CITIES.map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
-                </div>
-
                 <EventTypePicker
                   value={selectedEventTypes}
                   onChange={setSelectedEventTypes}
@@ -646,9 +718,6 @@ export default function SupplierJoinPage() {
                 </div>
               </div>
 
-              {step2Attempted && !selectedCity && (
-                <p className="text-danger text-xs -mt-3 font-medium">חובה לבחור עיר</p>
-              )}
               {step2Attempted && selectedAreas.length === 0 && (
                 <p className="text-danger text-xs -mt-3 font-medium">חובה לבחור לפחות אזור שירות אחד</p>
               )}
@@ -667,7 +736,6 @@ export default function SupplierJoinPage() {
                   setStep2Attempted(true);
                   if (
                     selectedCategory &&
-                    selectedCity &&
                     selectedAreas.length > 0 &&
                     selectedEventTypes.length > 0 &&
                     bio.length >= 20
@@ -731,17 +799,18 @@ export default function SupplierJoinPage() {
                     value={importUrl}
                     onChange={(e) => setImportUrl(e.target.value)}
                     onKeyDown={(e) =>
-                      e.key === "Enter" && (e.preventDefault(), handleImportLanding())
+                      e.key === "Enter" && (e.preventDefault(), handleImportLanding("all"))
                     }
                     placeholder="https://your-site.com"
                     dir="ltr"
-                    className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
+                    className="min-w-0 flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                   />
                   <Button
-                    onClick={handleImportLanding}
+                    onClick={() => handleImportLanding("all")}
                     isLoading={importing}
                     disabled={!importUrl.trim() || photos.length >= 20}
                     size="md"
+                    className="shrink-0"
                   >
                     ייבאו
                   </Button>
@@ -760,12 +829,13 @@ export default function SupplierJoinPage() {
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addPhoto())}
                   placeholder="https://… (הוספת תמונה בודדת)"
                   dir="ltr"
-                  className="flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
+                  className="min-w-0 flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15"
                 />
                 <Button
                   onClick={addPhoto}
                   disabled={!photoUrl.trim() || photos.length >= 20}
                   size="md"
+                  className="shrink-0"
                 >
                   <Plus className="h-4 w-4" />
                   הוסיפו

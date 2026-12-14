@@ -1,4 +1,5 @@
 import useSWR from "swr";
+import { serviceAreaLabel } from "@/lib/regions";
 
 export interface NormalizedSupplier {
   id: string;
@@ -43,7 +44,7 @@ function normalizeSupplier(s: any): NormalizedSupplier {
     id: s.id,
     slug: s.slug,
     name: s.name,
-    city: s.city ?? "",
+    city: serviceAreaLabel(s.serviceAreas),
     profilePhoto,
     coverPhoto,
     rating: s.ratingAvg ?? s.rating ?? 0,

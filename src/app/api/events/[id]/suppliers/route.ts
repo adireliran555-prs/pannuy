@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { requireCustomerSession } from "@/lib/api-auth";
 import { searchSuppliers } from "@/lib/searchSuppliers";
 import { isPlanCategory } from "@/lib/event-planning";
+import { serviceAreaLabel } from "@/lib/regions";
 import type { Category } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
@@ -115,7 +116,7 @@ export async function GET(
         slug: s.slug,
         name: s.name,
         category: s.category,
-        city: s.city,
+        city: serviceAreaLabel(s.serviceAreas),
         priceFrom: s.basePriceFrom,
         priceTo: s.basePriceTo,
         rating: s.ratingAvg,

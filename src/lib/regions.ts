@@ -15,3 +15,15 @@ export const REGIONS = [
 ] as const;
 
 export const REGION_IDS = REGIONS.map((r) => r.id);
+
+/**
+ * Where a supplier works, for display. We show service areas, never the
+ * supplier's home city: where they live doesn't matter to a customer.
+ */
+export function serviceAreaLabel(areas: string[] | null | undefined): string {
+  const list = (areas ?? []).filter(Boolean);
+  if (list.length === 0) return "";
+  if (list.includes("כל הארץ")) return "כל הארץ";
+  if (list.length <= 2) return list.join(", ");
+  return `${list[0]}, ${list[1]} ועוד ${list.length - 2}`;
+}

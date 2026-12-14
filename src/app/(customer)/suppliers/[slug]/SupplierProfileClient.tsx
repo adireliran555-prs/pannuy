@@ -29,7 +29,7 @@ import ProfilePlanPicker from "@/components/plan/PlanSupplierCard";
 import { pushRecentlyViewed } from "@/lib/recently-viewed";
 import { EVENT_CONTEXT_CHANGED, getEventContext } from "@/lib/event-context";
 import { withReturnTo } from "@/lib/return-to";
-import { REGIONS } from "@/lib/regions";
+import { REGIONS, serviceAreaLabel } from "@/lib/regions";
 
 const REGION_LABEL: Record<string, string> = Object.fromEntries(
   REGIONS.map((r) => [r.id, r.label])
@@ -180,6 +180,7 @@ export default function SupplierProfileClient({
   const bioShort = supplier.bio.length > 200 && !bioExpanded;
   const categoryLabel = CATEGORY_LABELS_SINGULAR[supplier.category] ?? supplier.category;
 
+  const areaLabel = serviceAreaLabel(supplier.areas as string[]);
   const goBook = () =>
     router.push(withReturnTo(`/book/${supplier.id}`, `/suppliers/${supplier.slug}`));
   const eventTypes: string[] = supplier.supportedEventTypes ?? [];
@@ -277,11 +278,15 @@ export default function SupplierProfileClient({
             <div className="rise min-w-0 text-white" style={{ "--i": 2 } as React.CSSProperties}>
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-white/85">
                 <span>{categoryLabel}</span>
-                <span aria-hidden className="text-white/50">·</span>
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {supplier.city}
-                </span>
+                {areaLabel && (
+                  <>
+                    <span aria-hidden className="text-white/50">·</span>
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="h-3.5 w-3.5" />
+                      {areaLabel}
+                    </span>
+                  </>
+                )}
               </p>
               <h1 className="mt-1 text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
                 {supplier.name}

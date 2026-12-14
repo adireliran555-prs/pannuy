@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
             slug: true,
             name: true,
             category: true,
-            city: true,
+            serviceAreas: true,
             basePriceFrom: true,
             basePriceTo: true,
             ratingAvg: true,

@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { normalizeSupplier } from "@/lib/supplier";
 import { APP_URL, BRAND_NAME, OG_IMAGE_PATH } from "@/lib/branding";
 import { CATEGORY_LABELS_SINGULAR } from "@/lib/categories";
+import { serviceAreaLabel } from "@/lib/regions";
 import SupplierProfileClient from "./SupplierProfileClient";
 
 // On-demand SSR with ISR — first hit renders + caches, subsequent hits within
@@ -23,7 +24,6 @@ const SUPPLIER_SELECT = {
   name: true,
   category: true,
   bioHe: true,
-  city: true,
   serviceAreas: true,
   supportedEventTypes: true,
   basePriceFrom: true,
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     select: {
       name: true,
       bioHe: true,
-      city: true,
+      serviceAreas: true,
       category: true,
       photos: {
         where: { type: { in: ["COVER", "PROFILE"] }, ...PUBLIC_PHOTO_WHERE },
@@ -65,10 +65,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!raw) return { title: "ספק לא נמצא" };
 
   const category = CATEGORY_LABELS_SINGULAR[raw.category] ?? raw.category;
-  const title = `${raw.name} — ${category}${raw.city ? ` · ${raw.city}` : ""}`;
+  const areaLabel = serviceAreaLabel(raw.serviceAreas);
+  const title = `${raw.name} — ${category}${areaLabel ? ` · ${areaLabel}` : ""}`;
   const description =
     raw.bioHe?.slice(0, 155) ||
-    `${raw.name}, ${category}${raw.city ? ` ב־${raw.city}` : ""}. בדקו זמינות וקבעו פגישה ב־${BRAND_NAME}.`;
+    `${raw.name}, ${category}${areaLabel ? ` · ${areaLabel}` : ""}. בדקו זמינות וקבעו פגישה ב־${BRAND_NAME}.`;
   const ogImage = raw.photos[0]?.cloudinaryUrl ?? OG_IMAGE_PATH;
   const url = `${APP_URL}/suppliers/${slug}`;
 
@@ -130,11 +131,8 @@ export default async function SupplierProfilePage({
     description: raw.bioHe || `${raw.name} — ${categoryLabel}`,
     image: coverPhoto?.startsWith("http") ? coverPhoto : `${APP_URL}${OG_IMAGE_PATH}`,
     url: `${APP_URL}/suppliers/${slug}`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: raw.city || undefined,
-      addressCountry: "IL",
-    },
+    address: { "@type": "PostalAddress", addressCountry: "IL" },
+    areaServed: raw.serviceAreas.length ? raw.serviceAreas : undefined,
     ...(raw.basePriceFrom
       ? { priceRange: `החל מ־₪${raw.basePriceFrom}` }
       : {}),

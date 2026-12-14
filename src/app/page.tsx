@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ChevronLeft, Sparkles } from "lucide-react";
 import Navbar from "@/components/common/Navbar";
 import HeroSearch from "@/components/common/HeroSearch";
+import { serviceAreaLabel } from "@/lib/regions";
 import SiteFooter from "@/components/common/SiteFooter";
 import SupplierCard from "@/components/common/SupplierCard";
 import TopEventsLogo from "@/components/common/TopEventsLogo";
@@ -46,7 +47,7 @@ export default async function HomePage() {
         id: true,
         slug: true,
         name: true,
-        city: true,
+        serviceAreas: true,
         category: true,
         basePriceFrom: true,
         basePriceTo: true,
@@ -239,7 +240,7 @@ export default async function HomePage() {
                   id={s.id}
                   slug={s.slug}
                   name={s.name}
-                  city={s.city ?? "כל הארץ"}
+                  city={serviceAreaLabel(s.serviceAreas)}
                   profilePhoto={s.profile}
                   coverPhoto={s.cover}
                   rating={s.ratingAvg}

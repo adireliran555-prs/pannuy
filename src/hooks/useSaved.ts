@@ -1,4 +1,5 @@
 import useSWR from "swr";
+import { serviceAreaLabel } from "@/lib/regions";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function normalizeSaved(item: any) {
@@ -14,7 +15,7 @@ function normalizeSaved(item: any) {
     id: s.id,
     slug: s.slug,
     name: s.name,
-    city: s.city ?? "",
+    city: serviceAreaLabel(s.serviceAreas),
     category: s.category ?? "PHOTOGRAPHER",
     profilePhoto,
     coverPhoto,

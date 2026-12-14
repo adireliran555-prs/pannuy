@@ -163,10 +163,12 @@ export default function SupplierCard({
       {/* Facts */}
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5 px-1 pt-3">
         <div className="min-w-0 space-y-1">
-          <div className="flex items-center gap-1 text-sm text-text-muted">
-            <MapPin className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">{city}</span>
-          </div>
+          {city && (
+            <div className="flex items-center gap-1 text-sm text-text-muted">
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{city}</span>
+            </div>
+          )}
           {ratingCount > 0 && <Stars rating={rating} count={ratingCount} size="sm" />}
         </div>
         <div className="shrink-0 text-end leading-tight">

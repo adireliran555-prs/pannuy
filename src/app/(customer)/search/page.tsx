@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Category } from "@prisma/client";
 import { searchSuppliers } from "@/lib/searchSuppliers";
+import { serviceAreaLabel } from "@/lib/regions";
 import SearchClient from "./SearchClient";
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ function normalizeSupplier(s: {
   slug: string;
   name: string;
   category: Category;
-  city: string | null;
+  serviceAreas: string[];
   basePriceFrom: number | null;
   basePriceTo: number | null;
   ratingAvg: number;
@@ -44,7 +45,7 @@ function normalizeSupplier(s: {
     id: s.id,
     slug: s.slug,
     name: s.name,
-    city: s.city ?? "",
+    city: serviceAreaLabel(s.serviceAreas),
     profilePhoto,
     coverPhoto,
     rating: s.ratingAvg ?? 0,
