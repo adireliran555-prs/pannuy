@@ -239,7 +239,11 @@ function linePrice(line: string): number | null {
  * not standalone prices and are skipped.
  */
 export function extractPricedBlocksAsPackages(html: string): ImportedPackage[] {
-  const lines = htmlToLines(html);
+  return packagesFromLines(htmlToLines(html));
+}
+
+/** The same card reader over plain text lines (also used for PDFs). */
+export function packagesFromLines(lines: string[]): ImportedPackage[] {
   const blocks: Array<{ nameIdx: number; priceIdx: number; price: number; keyword: boolean }> = [];
 
   for (let i = 1; i < lines.length; i++) {
@@ -276,6 +280,9 @@ export function extractPricedBlocksAsPackages(html: string): ImportedPackage[] {
   blocks.forEach((block, n) => {
     const name = lines[block.nameIdx].replace(/\s*[|·•]\s*/g, " ").trim().slice(0, 80);
     if (seen.has(name)) return;
+    // The same package repeated elsewhere (an order summary, a recap) under a
+    // shorter or longer form of its name.
+    if (packages.some((p) => p.price === block.price && (p.nameHe.includes(name) || name.includes(p.nameHe)))) return;
     seen.add(name);
 
     const end = Math.min(blocks[n + 1]?.nameIdx ?? lines.length, block.priceIdx + 13);
@@ -555,7 +562,7 @@ export async function discoverSitePageUrls(
     .slice(0, 6);
 }
 
-type ParsedPage = ReturnType<typeof parseLandingPage>;
+export type ParsedPage = ReturnType<typeof parseLandingPage>;
 
 function quotePageScore(page: ParsedPage): number {
   let score = importRichnessScore(page);

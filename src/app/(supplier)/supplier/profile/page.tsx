@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Plus, X, Check, CheckCircle, LogOut, Upload, ExternalLink, ImagePlus } from "lucide-react";
+import { Plus, X, Check, CheckCircle, LogOut, Upload, ExternalLink, ImagePlus, FileText } from "lucide-react";
 import SupplierDashboardLayout from "@/components/common/SupplierDashboardLayout";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { cn } from "@/lib/utils";
 import { cloudinaryEnabled, uploadToCloudinary } from "@/lib/cloudinary";
 import { CATEGORY_LABELS } from "@/lib/categories";
+import { landingImportBody, PDF_READ_ERROR } from "@/lib/landing-import-client";
 import EventTypePicker from "@/components/common/EventTypePicker";
 
 const ALL_COUNTRY = "כל הארץ";
@@ -47,6 +48,7 @@ interface LandingImportPackage {
 }
 
 interface LandingImportData {
+  source?: "site" | "pdf";
   name?: string | null;
   bioHe?: string | null;
   email?: string | null;
@@ -105,6 +107,8 @@ export default function SupplierProfilePage() {
   const [importUrl, setImportUrl] = useState("");
   const [uploading, setUploading] = useState(false);
   const [importing, setImporting] = useState(false);
+  // PDF picked for import, held while the "replace existing?" dialog is open.
+  const [importFile, setImportFile] = useState<File | null>(null);
   const [importStatus, setImportStatus] = useState<string | null>(null);
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [importSummary, setImportSummary] = useState<ImportSummary | null>(null);
@@ -262,28 +266,38 @@ export default function SupplierProfilePage() {
     await fetch(`/api/supplier/photos/${photo.id}`, { method: "DELETE" }).catch(() => {});
   };
 
-  const requestImportLanding = () => {
-    if (!importUrl.trim() || importing) return;
-    if (photos.length > 0 || packages.some((p) => p.id)) {
+  // A PDF only brings text (details and packages), so it never replaces photos.
+  const requestImportLanding = (file?: File) => {
+    if ((!file && !importUrl.trim()) || importing) return;
+    setImportFile(file ?? null);
+    if ((!file && photos.length > 0) || packages.some((p) => p.id)) {
       setImportConfirmOpen(true);
       return;
     }
-    void handleImportLanding();
+    void handleImportLanding(file ?? null);
   };
 
-  const handleImportLanding = async () => {
-    if (!importUrl.trim() || importing) return;
+  const handleImportLanding = async (file: File | null = importFile) => {
+    if ((!file && !importUrl.trim()) || importing) return;
     setImportConfirmOpen(false);
     setImporting(true);
     setImportMsg(null);
     setImportSummary(null);
-    setImportStatus("סורקים את האתר ומחלצים פרטים…");
+    setImportStatus(file ? "קוראים את הקובץ ומחלצים פרטים…" : "סורקים את האתר ומחלצים פרטים…");
     setActiveTab("info");
     try {
+      let body: string;
+      try {
+        body = await landingImportBody(file ? { file } : { url: importUrl.trim() });
+      } catch {
+        setImportMsg(PDF_READ_ERROR);
+        setImportStatus(null);
+        return;
+      }
       const res = await fetch("/api/supplier/import-landing", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: importUrl.trim() }),
+        body,
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
@@ -293,6 +307,7 @@ export default function SupplierProfilePage() {
       }
 
       const imported = json.data as LandingImportData;
+      const isPdf = imported.source === "pdf";
       setImportStatus("שומרים את הפרופיל, התמונות והחבילות…");
       const fields: string[] = [];
       const profilePatch: Record<string, string | number | string[] | null> = {};
@@ -325,7 +340,7 @@ export default function SupplierProfilePage() {
         setPriceFrom(String(imported.basePriceFrom));
         profilePatch.basePriceFrom = imported.basePriceFrom;
         fields.push("מחיר מינימלי");
-      } else {
+      } else if (!isPdf) {
         setPriceFrom("");
         profilePatch.basePriceFrom = null;
       }
@@ -333,7 +348,7 @@ export default function SupplierProfilePage() {
         setPriceTo(String(imported.basePriceTo));
         profilePatch.basePriceTo = imported.basePriceTo;
         fields.push("מחיר מקסימלי");
-      } else {
+      } else if (!isPdf) {
         setPriceTo("");
         profilePatch.basePriceTo = null;
       }
@@ -346,10 +361,13 @@ export default function SupplierProfilePage() {
         });
       }
 
-      for (const photo of photos) {
-        await fetch(`/api/supplier/photos/${photo.id}`, { method: "DELETE" }).catch(() => {});
+      // A PDF carries no photos: leave the existing ones alone.
+      if (!isPdf) {
+        for (const photo of photos) {
+          await fetch(`/api/supplier/photos/${photo.id}`, { method: "DELETE" }).catch(() => {});
+        }
+        setPhotos([]);
       }
-      setPhotos([]);
 
       const uploads =
         imported.imageUploads ??
@@ -364,13 +382,17 @@ export default function SupplierProfilePage() {
         saved += 1;
       }
 
-      for (const pkg of packages) {
-        if (!pkg.id) continue;
-        await fetch(`/api/supplier/packages/${pkg.id}`, { method: "DELETE" }).catch(() => {});
+      const importedPackages = imported.packages ?? [];
+      // Replace the packages unless a PDF had none to offer.
+      const replacePackages = !isPdf || importedPackages.length > 0;
+      if (replacePackages) {
+        for (const pkg of packages) {
+          if (!pkg.id) continue;
+          await fetch(`/api/supplier/packages/${pkg.id}`, { method: "DELETE" }).catch(() => {});
+        }
       }
 
       let packageCount = 0;
-      const importedPackages = imported.packages ?? [];
       const nextPackages: PackageState[] = [];
       for (const pkg of importedPackages.slice(0, 3)) {
         const resPkg = await fetch("/api/supplier/packages", {
@@ -401,7 +423,7 @@ export default function SupplierProfilePage() {
       if (packageCount > 0) {
         setPackages(nextPackages);
         fields.push("חבילות");
-      } else {
+      } else if (replacePackages) {
         setPackages([]);
       }
 
@@ -420,12 +442,17 @@ export default function SupplierProfilePage() {
       }
 
       setImportUrl("");
+      setImportFile(null);
       setImportSummary({ fields, imageCount: saved, packageCount, warning });
       const seconds = stats ? Math.max(1, Math.round(stats.durationMs / 1000)) : null;
       setImportMsg(
         fields.length > 0 || saved > 0 || packageCount > 0
-          ? `הפרופיל עודכן · ${saved} תמונות · ${packageCount} חבילות${seconds ? ` · ${seconds} שניות` : ""}`
-          : "לא נמצאו פרטים חדשים באתר"
+          ? isPdf
+            ? `הפרופיל עודכן מהקובץ · ${packageCount} חבילות. את התמונות מעלים בנפרד.`
+            : `הפרופיל עודכן · ${saved} תמונות · ${packageCount} חבילות${seconds ? ` · ${seconds} שניות` : ""}`
+          : isPdf
+            ? "לא מצאנו פרטים בקובץ הזה"
+            : "לא נמצאו פרטים חדשים באתר"
       );
       if (imported.followedUrl) {
         setImportStatus(`נמצא דף מחירון: ${imported.followedUrl}`);
@@ -539,7 +566,7 @@ export default function SupplierProfilePage() {
             <h2 className="text-lg font-bold text-text-main">ייבוא מדף נחיתה או אתר</h2>
             <p className="text-sm text-text-muted mt-1">
               הדביקו קישור ונמלא אוטומטית שם, תיאור, מחירים, תמונות וחבילות.
-              לתוצאה מלאה השתמשו בקישור ישיר לדף הצעת מחיר.
+              לתוצאה מלאה השתמשו בקישור ישיר לדף הצעת מחיר. אפשר גם להעלות מחירון או הצעת מחיר כקובץ PDF.
             </p>
           </div>
           <div className="flex gap-2">
@@ -556,14 +583,35 @@ export default function SupplierProfilePage() {
               className="min-w-0 flex-1 h-11 rounded-xl border border-border px-4 text-base text-text-main focus:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/15 disabled:opacity-60"
             />
             <Button
-              onClick={requestImportLanding}
+              onClick={() => requestImportLanding()}
               isLoading={importing}
               disabled={!importUrl.trim()}
               size="md"
+              className="shrink-0"
             >
               ייבאו
             </Button>
           </div>
+          <label
+            className={cn(
+              "flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-primary/40 px-4 text-sm font-semibold text-primary-strong hover:bg-white/60",
+              importing && "pointer-events-none opacity-60"
+            )}
+          >
+            <FileText className="h-4 w-4" />
+            או העלו מחירון כקובץ PDF
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              className="hidden"
+              disabled={importing}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) requestImportLanding(file);
+              }}
+            />
+          </label>
           {importStatus && (
             <p className="text-sm font-semibold text-primary-dark">{importStatus}</p>
           )}
@@ -974,13 +1022,15 @@ export default function SupplierProfilePage() {
         size="sm"
       >
         <p className="text-sm text-text-main leading-relaxed">
-          הייבוא יחליף {photos.length} תמונות ו־{packages.filter((p) => p.id).length} חבילות קיימות. להמשיך?
+          {importFile
+            ? `הייבוא יחליף ${packages.filter((p) => p.id).length} חבילות קיימות. התמונות יישארו כמו שהן. להמשיך?`
+            : `הייבוא יחליף ${photos.length} תמונות ו־${packages.filter((p) => p.id).length} חבילות קיימות. להמשיך?`}
         </p>
         <div className="mt-5 flex gap-3">
           <Button variant="secondary" fullWidth onClick={() => setImportConfirmOpen(false)}>
             ביטול
           </Button>
-          <Button fullWidth onClick={handleImportLanding}>
+          <Button fullWidth onClick={() => handleImportLanding()}>
             כן, ייבאו
           </Button>
         </div>

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Phone, User, Plus, X, Check, ChevronRight, Upload, ImagePlus } from "lucide-react";
+import { Plus, X, Check, ChevronRight, Upload, ImagePlus, FileText } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import OtpInput from "@/components/ui/OtpInput";
@@ -18,6 +18,7 @@ import EventTypePicker from "@/components/common/EventTypePicker";
 import { uploadToCloudinary, cloudinaryEnabled } from "@/lib/cloudinary";
 import { SUPPLIER_AGREEMENT_URL } from "@/lib/legal";
 import SupplierAgreementModal from "@/components/common/SupplierAgreementModal";
+import { landingImportBody, PDF_READ_ERROR } from "@/lib/landing-import-client";
 
 // Categories offered when joining — the legacy FLORIST category is excluded.
 const JOIN_CATEGORIES = [
@@ -126,16 +127,23 @@ export default function SupplierJoinPage() {
 
   // Runs after the phone is verified (a session exists), so one scan fills the
   // profile, the packages and the photos.
-  const handleImportLanding = async () => {
+  const handleImportLanding = async (file?: File) => {
     const url = importUrl.trim();
-    if (!url || importing) return;
+    if ((!file && !url) || importing) return;
     setImporting(true);
     setImportMsg(null);
     try {
+      let body: string;
+      try {
+        body = await landingImportBody(file ? { file } : { url });
+      } catch {
+        setImportMsg(PDF_READ_ERROR);
+        return;
+      }
       const res = await fetch("/api/supplier/import-landing", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
+        body,
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
@@ -581,7 +589,7 @@ export default function SupplierJoinPage() {
                   יש לכם אתר או דף נחיתה? נמלא את הפרטים בשבילכם
                 </p>
                 <p className="text-xs text-text-muted">
-                  הדביקו קישור ונסרוק ממנו תחום, תיאור, אזורי שירות, חבילות ותמונות. מה
+                  הדביקו קישור או העלו PDF ונסרוק ממנו תחום, תיאור, אזורי שירות, חבילות ותמונות. מה
                   שלא נמצא תוכלו להוסיף ידנית.
                 </p>
                 <div className="flex gap-2">
@@ -609,8 +617,28 @@ export default function SupplierJoinPage() {
                     סרקו
                   </Button>
                 </div>
+                <label
+                  className={cn(
+                    "flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-primary/40 px-4 text-sm font-semibold text-primary-strong hover:bg-white/60",
+                    importing && "pointer-events-none opacity-60"
+                  )}
+                >
+                  <FileText className="h-4 w-4" />
+                  או העלו מחירון כקובץ PDF
+                  <input
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    className="hidden"
+                    disabled={importing}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = "";
+                      if (file) void handleImportLanding(file);
+                    }}
+                  />
+                </label>
                 {importing && (
-                  <p className="text-xs text-text-muted">סורקים את האתר ומייבאים תמונות, זה יכול לקחת עד דקה…</p>
+                  <p className="text-xs text-text-muted">סורקים ומייבאים, זה יכול לקחת עד דקה…</p>
                 )}
                 {importMsg && !importing && (
                   <p role="status" className="text-xs font-semibold text-primary-dark">{importMsg}</p>
