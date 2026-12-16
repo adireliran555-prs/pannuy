@@ -26,7 +26,7 @@ export const AGENT_REFERRAL_RATE = 0.02;
 // Contractual penalties (must match the supplier agreement).
 export const CIRCUMVENTION_PENALTY_ILS = 40_000;
 export const LATE_PAYMENT_MONTHLY_INTEREST = 0.015;
-export const CIRCUMVENTION_PRESUMPTION_MONTHS = 24;
+export const CIRCUMVENTION_PRESUMPTION_MONTHS = 12;
 export const DEAL_REPORT_DAYS = 7;
 export const COMMISSION_PAYMENT_DAYS = 14;
 
