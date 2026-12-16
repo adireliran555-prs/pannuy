@@ -171,13 +171,15 @@ export default function SupplierCard({
           )}
           {ratingCount > 0 && <Stars rating={rating} count={ratingCount} size="sm" />}
         </div>
-        <div className="shrink-0 text-end leading-tight">
-          <span className="block text-xs text-text-muted">החל מ־</span>
-          <span className="tnum font-bold text-text-main">{formatPrice(priceFrom)}</span>
-          {priceTo ? (
-            <span className="tnum block text-xs text-text-muted">עד {formatPrice(priceTo)}</span>
-          ) : null}
-        </div>
+        {priceFrom > 0 && (
+          <div className="shrink-0 text-end leading-tight">
+            <span className="block text-xs text-text-muted">החל מ־</span>
+            <span className="tnum font-bold text-text-main">{formatPrice(priceFrom)}</span>
+            {priceTo ? (
+              <span className="tnum block text-xs text-text-muted">עד {formatPrice(priceTo)}</span>
+            ) : null}
+          </div>
+        )}
       </div>
     </Link>
   );

@@ -406,15 +406,17 @@ export default function SupplierProfileClient({
           <aside id="plan-picker" className="w-full shrink-0 scroll-mt-20 lg:w-[22rem]">
             <div className="space-y-5 rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card-hover)] lg:sticky lg:top-24">
               {/* Price */}
-              <div>
-                <p className="text-sm text-text-muted">מחיר לחבילת בסיס</p>
-                <p className="font-display tnum mt-1 text-4xl font-bold leading-none text-text-main">
-                  {formatPrice(supplier.priceFrom)}
-                </p>
-                {supplier.priceTo && (
-                  <p className="tnum mt-1.5 text-sm text-text-muted">עד {formatPrice(supplier.priceTo)}</p>
-                )}
-              </div>
+              {supplier.priceFrom > 0 && (
+                <div>
+                  <p className="text-sm text-text-muted">מחיר לחבילת בסיס</p>
+                  <p className="font-display tnum mt-1 text-4xl font-bold leading-none text-text-main">
+                    {formatPrice(supplier.priceFrom)}
+                  </p>
+                  {supplier.priceTo && (
+                    <p className="tnum mt-1.5 text-sm text-text-muted">עד {formatPrice(supplier.priceTo)}</p>
+                  )}
+                </div>
+              )}
 
               {/* Availability indicator */}
               {eventDate && dateAvailability !== null && (
@@ -491,8 +493,12 @@ export default function SupplierProfileClient({
         ) : (
           <Button size="lg" fullWidth onClick={goBook}>
             <span>קבעו פגישה</span>
-            <span aria-hidden className="text-white/60">·</span>
-            <span className="tnum font-medium">החל מ־{formatPrice(supplier.priceFrom)}</span>
+            {supplier.priceFrom > 0 && (
+              <>
+                <span aria-hidden className="text-white/60">·</span>
+                <span className="tnum font-medium">החל מ־{formatPrice(supplier.priceFrom)}</span>
+              </>
+            )}
           </Button>
         )}
       </div>

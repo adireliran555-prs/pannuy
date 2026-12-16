@@ -18,8 +18,26 @@ export function normalizeSupplier(s: any) {
       ?.filter((p: { type: string }) => p.type === "PORTFOLIO")
       .map((p: { cloudinaryUrl: string }) => p.cloudinaryUrl) ?? [];
 
+  // Packages are stored with `nameHe`; the profile reads `name`.
+  const packages = (s.packages ?? []).map(
+    (p: { nameHe?: string; name?: string; [key: string]: unknown }) => ({
+      ...p,
+      name: p.nameHe ?? p.name ?? "",
+    })
+  );
+  // No base price saved → fall back to the cheapest package, never "0 ₪".
+  const packagePrices: number[] = packages
+    .map((p: { price?: number }) => p.price ?? 0)
+    .filter((n: number) => n > 0);
+  const cheapest = packagePrices.length > 0 ? Math.min(...packagePrices) : 0;
+  const priciest = packagePrices.length > 0 ? Math.max(...packagePrices) : 0;
+  const priceFrom = s.basePriceFrom || s.priceFrom || cheapest;
+  const priceTo =
+    s.basePriceTo ?? s.priceTo ?? (priciest > priceFrom ? priciest : undefined);
+
   return {
     ...s,
+    packages,
     profilePhoto,
     coverPhoto,
     portfolio: portfolioPhotos,
@@ -27,8 +45,8 @@ export function normalizeSupplier(s: any) {
     bio: s.bioHe ?? s.bio ?? "",
     areas: s.serviceAreas ?? s.areas ?? [],
     rating: s.ratingAvg ?? s.rating ?? 0,
-    priceFrom: s.basePriceFrom ?? s.priceFrom ?? 0,
-    priceTo: s.basePriceTo ?? s.priceTo,
+    priceFrom,
+    priceTo,
     responseTime: s.responseTime ?? 2,
     isAvailable: s.isAvailable ?? null,
     reviews: (s.reviews ?? []).map(

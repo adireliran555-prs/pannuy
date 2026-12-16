@@ -7,6 +7,7 @@ import { z } from "zod";
 import { scanFields, PII_ERROR_MESSAGE } from "@/lib/pii";
 import { recordPiiViolation } from "@/lib/pii-warning";
 import { requestMeta } from "@/lib/activity";
+import { fillBasePriceFromPackages } from "@/lib/base-price";
 
 const createSchema = z.object({
   nameHe: z.string().trim().min(1).max(200),
@@ -49,6 +50,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
+    await fillBasePriceFromPackages(session.id);
     await delCache(`supplier:${session.slug}`);
     revalidatePath(`/suppliers/${session.slug}`);
 

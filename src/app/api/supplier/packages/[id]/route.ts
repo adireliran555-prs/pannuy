@@ -6,6 +6,7 @@ import { delCache } from "@/lib/redis";
 import { scanFields, PII_ERROR_MESSAGE } from "@/lib/pii";
 import { recordPiiViolation } from "@/lib/pii-warning";
 import { requestMeta } from "@/lib/activity";
+import { fillBasePriceFromPackages } from "@/lib/base-price";
 
 async function getOwnedPackage(id: string, supplierId: string) {
   const pkg = await prisma.supplierPackage.findUnique({ where: { id } });
@@ -56,6 +57,7 @@ export async function PATCH(
       },
     });
 
+    await fillBasePriceFromPackages(session.id);
     await delCache(`supplier:${session.slug}`);
     revalidatePath(`/suppliers/${session.slug}`);
 

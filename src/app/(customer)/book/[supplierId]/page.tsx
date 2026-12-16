@@ -239,7 +239,7 @@ export default function BookPage({ params }: PageProps) {
             <p className="mt-0.5 text-sm text-text-muted">
               {CATEGORY_LABELS[supplier.category] ?? supplier.category}
               {supplier.city ? ` · ${supplier.city}` : ""}
-              {supplier.priceFrom != null && (
+              {supplier.priceFrom != null && supplier.priceFrom > 0 && (
                 <span className="tnum"> · החל מ־{formatPrice(supplier.priceFrom)}</span>
               )}
             </p>

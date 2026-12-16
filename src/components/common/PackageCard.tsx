@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 interface PackageCardProps {
   name: string;
   price: number;
-  hours: number;
+  hours?: number | null;
   includes: string[];
   isPopular?: boolean;
   onSelect?: () => void;
@@ -42,7 +42,9 @@ export default function PackageCard({
 
       <div>
         <h3 className="text-lg font-bold text-text-main">{name}</h3>
-        <p className="tnum mt-0.5 text-sm text-text-muted">{hours} שעות</p>
+        {hours ? (
+          <p className="tnum mt-0.5 text-sm text-text-muted">{hours} שעות</p>
+        ) : null}
       </div>
 
       <p className="font-display tnum mt-4 text-4xl font-bold leading-none text-text-main">
