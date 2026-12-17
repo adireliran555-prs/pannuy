@@ -20,6 +20,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
 
   useEffect(() => {
     // Admin button only when the admin cookie belongs to the logged-in customer.
@@ -29,6 +30,7 @@ export default function Navbar() {
     ]).then(([me, admin]) => {
       const loggedIn = me?.success === true;
       setIsLoggedIn(loggedIn);
+      setAuthChecked(true);
       const userPhone: string | undefined = me?.user?.phone ?? me?.data?.phone;
       setIsAdmin(loggedIn && !!admin?.admin?.phone && admin.admin.phone === userPhone);
     });
@@ -128,7 +130,19 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Bottom Navbar */}
+      {/* Mobile, signed out: the tab bar leads only to account pages, so it
+          stays hidden; the home page gets a plain sign-in link instead. */}
+      {authChecked && !isLoggedIn && pathname === "/" && (
+        <Link
+          href="/start"
+          className="pressable absolute end-5 top-7 z-30 inline-flex h-11 items-center rounded-full border border-border-strong bg-white/80 px-5 text-sm font-semibold text-primary-strong backdrop-blur-sm sm:hidden"
+        >
+          כניסה
+        </Link>
+      )}
+
+      {/* Mobile Bottom Navbar — signed-in customers only */}
+      {isLoggedIn && (
       <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border/70 bg-white/92 backdrop-blur-md safe-area-pb">
         <div className="flex items-center justify-around h-16">
           {MOBILE_NAV.map(({ href, label, icon: Icon }) => {
@@ -157,6 +171,7 @@ export default function Navbar() {
           })}
         </div>
       </nav>
+      )}
 
       {/* Supplier mobile nav */}
     </>
