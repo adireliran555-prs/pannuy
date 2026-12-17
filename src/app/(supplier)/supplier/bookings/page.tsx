@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import useSWR from "swr";
 import Link from "next/link";
-import { Video, Phone, Users, Calendar, Clock, CheckCircle, X } from "lucide-react";
+import { Video, Phone, Users, Calendar, Clock, CheckCircle, X, CalendarPlus } from "lucide-react";
 import SupplierDashboardLayout from "@/components/common/SupplierDashboardLayout";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
@@ -330,6 +330,13 @@ export default function SupplierBookingsPage() {
                           </Button>
                         </Link>
                       )}
+                      <a
+                        href={`/api/supplier/meetings/${meeting.id}/ics`}
+                        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-4 text-sm font-semibold text-primary-strong hover:bg-primary-wash"
+                      >
+                        <CalendarPlus className="h-4 w-4" />
+                        הוסיפו ליומן
+                      </a>
                       <Button
                         size="sm"
                         variant="secondary"

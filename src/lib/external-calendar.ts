@@ -7,6 +7,7 @@ import { AvailabilitySource, ExternalCalendarProvider } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { jerusalemParts, israelWallClockToInstant } from "@/lib/timezone";
 import { invalidateAvailabilityCache } from "@/lib/availability";
+import { OWN_FEED_UID_SUFFIX } from "@/lib/meeting-ics";
 
 const FETCH_TIMEOUT_MS = 10_000;
 const MAX_BYTES = 2 * 1024 * 1024;
@@ -255,6 +256,9 @@ function buildEvent(p: Record<string, Prop>): IcsEvent | null {
   const uid = (p.UID?.value ?? "").trim();
   const start = p.DTSTART ? parseDateValue(p.DTSTART) : null;
   if (!uid || !start) return null;
+  // Our own meetings feed, if the supplier re-published it: the meeting already
+  // holds its slot, so it must not come back in as a blocked day.
+  if (uid.endsWith(OWN_FEED_UID_SUFFIX)) return null;
   let end: Date;
   if (p.DTEND) {
     const e = parseDateValue(p.DTEND);

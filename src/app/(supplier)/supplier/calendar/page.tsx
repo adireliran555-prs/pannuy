@@ -7,6 +7,7 @@ import SupplierDashboardLayout from "@/components/common/SupplierDashboardLayout
 import Button from "@/components/ui/Button";
 import Modal from "@/components/ui/Modal";
 import ExternalCalendarCard from "@/components/supplier/ExternalCalendarCard";
+import MeetingsFeedCard from "@/components/supplier/MeetingsFeedCard";
 import { HEBREW_DAYS, HEBREW_MONTHS, getDaysInMonth, getFirstDayOfMonth } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { BRAND_CALENDAR_NAME, BRAND_NAME } from "@/lib/branding";
@@ -295,6 +296,10 @@ function CalendarConnections({ onSynced }: { onSynced?: () => void }) {
           חברו יומן נוסף
         </button>
       )}
+
+      {/* Google writes confirmed meetings into its own calendar; iPhone and
+          Outlook get them through a subscription link instead. */}
+      {loaded && (!googleConnected || externalConnected) && <MeetingsFeedCard />}
 
       {/* First connection: explain, in large text, how the new calendar works */}
       <Modal open={howToOpen} onClose={closeHowTo} title="היומן מחובר!">

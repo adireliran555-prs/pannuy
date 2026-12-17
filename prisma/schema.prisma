@@ -84,6 +84,8 @@ model Supplier {
   externalCalendarUrl      String?
   externalCalendarProvider ExternalCalendarProvider?
   externalCalendarSyncedAt DateTime?
+  // Secret token of the supplier's outgoing meetings feed (iPhone / Outlook subscribe to it)
+  calendarFeedToken        String?                   @unique
   referredByAgentId        String?
   meetingAddress           String? // where in-person intro meetings happen; revealed to the customer only after confirmation
 
